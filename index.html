@@ -171,6 +171,30 @@ p{margin:0}
 .plan:not(.pick) .btn:hover{background:var(--ink);color:#fff;box-shadow:none}
 .plan.pick .btn{background:var(--blue)}
 .plan.pick .btn:hover{background:#fff;color:var(--ink)}
+.design{margin-top:72px;padding-top:64px;border-top:1px solid var(--line);scroll-margin-top:80px}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.dhead>div{max-width:620px}
+.dhead h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;margin-top:12px}
+.dhead p{color:var(--soft);font-size:16px;margin-top:12px}
+.dplans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.dplan{border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;background:transparent}
+.dplan .top{display:flex;justify-content:space-between;align-items:center}
+.dplan .name{font-size:12.5px;font-weight:800;letter-spacing:.16em}
+.dplan .days{font-size:12.5px;font-weight:700;color:var(--blue);background:var(--tint);padding:3px 10px;border-radius:999px}
+.dplan .for{font-size:15px;font-weight:700;margin-top:14px}
+.dplan .price{display:flex;align-items:baseline;gap:4px;margin-top:10px}
+.dplan .price b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:46px;line-height:1}
+.dplan .price span{font-size:16px;font-weight:700}
+.dplan .price small{font-size:12.5px;color:var(--faint);margin-left:8px}
+.dplan ul{list-style:none;margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.dplan li{display:flex;gap:9px;font-size:14.5px;color:var(--soft)}
+.dplan li svg{flex:none;width:16px;height:16px;margin-top:4px;color:var(--blue)}
+.credit{display:flex;gap:16px;align-items:center;margin-top:16px;padding:20px 24px;border-radius:18px;background:var(--tint)}
+.credit .ic{width:40px;height:40px;flex:none;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.credit .ic svg{width:18px;height:18px}
+.credit b{display:block;font-size:15.5px}
+.credit span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+@media (max-width:900px){.dplans{grid-template-columns:1fr}}
 .extras{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px}
 .extras .t{padding:28px 4px}
 .extras .t h3{font-size:20px}
@@ -328,6 +352,7 @@ footer .r{display:flex;gap:24px;flex-wrap:wrap}
       <a href="#why">서비스</a>
       <a href="#work">포트폴리오</a>
       <a href="#pricing">가격</a>
+      <a href="#design">디자인</a>
       <a href="#process">진행 과정</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
@@ -532,6 +557,42 @@ footer .r{display:flex;gap:24px;flex-wrap:wrap}
       </div>
     </div>
     <p class="note">사진이 없어도 괜찮습니다. 분위기에 맞는 상업용 무료 이미지로 먼저 구성하고, 이후 실제 사진으로 교체해 드립니다.</p>
+
+    <div class="design" id="design">
+      <div class="dhead">
+        <div>
+          <span class="eyebrow rv">Design only</span>
+          <h3 class="rv d1x">홈페이지가 아직 부담된다면, 디자인만 먼저</h3>
+          <p class="rv d2x">코딩 없이 가게에 맞춘 홈페이지 시안을 PC와 모바일 화면 모두 이미지 파일로 드립니다. 네이버 모두, 아임웹 등 이미 쓰는 사이트에 활용하셔도 됩니다.</p>
+        </div>
+        <a class="btn ghost rv d2x" href="https://forms.gle/atmNKxjaFPB86mUXA" target="_blank" rel="noopener">디자인 문의하기</a>
+      </div>
+      <div class="dplans">
+      <article class="dplan rv">
+        <div class="top"><span class="name">STANDARD</span><span class="days">2일 완성</span></div>
+        <p class="for">첫 화면 시안</p>
+        <div class="price"><b>7</b><span>만원</span><small>VAT 포함</small></div>
+        <ul><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>첫 화면 시안 1안 (PC + 모바일)</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>PNG 파일</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>무료 수정 2회</li></ul>
+      </article>
+      <article class="dplan d1x rv">
+        <div class="top"><span class="name">DELUXE</span><span class="days">3일 완성</span></div>
+        <p class="for">한 페이지 전체 시안</p>
+        <div class="price"><b>12</b><span>만원</span><small>VAT 포함</small></div>
+        <ul><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>모든 섹션 시안 (PC + 모바일)</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>색, 글꼴 가이드 1장</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>PNG, PDF 파일</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>무료 수정 3회</li></ul>
+      </article>
+      <article class="dplan d2x rv">
+        <div class="top"><span class="name">PREMIUM</span><span class="days">4일 완성</span></div>
+        <p class="for">전체 시안과 홍보 이미지 세트</p>
+        <div class="price"><b>18</b><span>만원</span><small>VAT 포함</small></div>
+        <ul><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>모든 섹션 시안, 첫 화면은 2안 중 선택</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>인스타 피드 3장, 스토리 1장, 가로 배너 1장</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>PNG, PDF + 시안 HTML 원본</li><li><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8"/></svg>무료 수정 5회</li></ul>
+      </article>
+      </div>
+      <div class="credit rv">
+        <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></div>
+        <p><b>30일 안에 홈페이지로 이어서 맡기시면 디자인 비용을 전액 빼 드립니다.</b><span>예) 디자인 DELUXE 12만원을 받으신 뒤 홈페이지 DELUXE 25만원을 신청하시면 13만원만 추가됩니다.</span></p>
+      </div>
+      <p class="note">추가 옵션: 메뉴판(가격표) 이미지 1장 3만원 · 홍보 이미지 1장 추가 1만원 · 빠른 작업(1일 단축) 2만원</p>
+    </div>
   </div>
 </section>
 
