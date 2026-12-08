@@ -11,7 +11,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://pagemate82.com/">
 <link rel="canonical" href="https://pagemate82.com/">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#f1f6f4">
 <meta name="naver-site-verification" content="2528a496aa6e07e545458ca3136408d93056a55e" />
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f5f3ee;--paper:#fffefb;--ink:#121417;--soft:#5d6068;--faint:#8b8e95;--line:#e3e0d8;--blue:#1e8a66;--blue2:#17704f;--tint:#e2f3eb}
+:root{color-scheme:light;--bg:#f1f6f4;--paper:#ffffff;--ink:#0b221d;--soft:#3a4d47;--faint:#5c6e68;--line:#d4e2dc;--blue:#17704f;--blue2:#0f5a42;--tint:#dcefe7}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
@@ -51,7 +51,7 @@ p{margin:0}
 :focus-visible{outline:3px solid rgba(30,138,102,.45);outline-offset:3px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;background:rgba(245,243,238,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav{position:sticky;top:0;z-index:30;background:rgba(241,246,244,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:32px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
@@ -199,7 +199,7 @@ p{margin:0}
 .extras .t{padding:28px 4px}
 .extras .t h3{font-size:20px}
 .extras .t p{color:var(--soft);font-size:15px;margin-top:8px}
-.extra{border:1px dashed #cfcbc1;border-radius:20px;padding:28px 30px}
+.extra{border:1px dashed #b9cdc5;border-radius:20px;padding:28px 30px}
 .extra .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .extra h4{margin:0;font-size:17px}
 .extra .p{font-weight:800;font-size:17px}
@@ -318,6 +318,8 @@ footer .r{display:flex;gap:24px;flex-wrap:wrap}
 .plan.pick{overflow:hidden}
 .plan.pick::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(111,227,187,.35) 80%,transparent 90%);animation:spin 6s linear infinite;pointer-events:none}
 .plan.pick>*{position:relative}
+.plan.pick>.flag{position:absolute}
+.plan.pick .vat{color:#9fb5ad}
 @keyframes spin{to{transform:rotate(1turn)}}
 .plan{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .plan:hover{transform:translateY(-8px)}
