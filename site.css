@@ -280,3 +280,6 @@ a.pb:hover{background:var(--tint)}
 @media (max-width:520px){.kfab{right:14px;bottom:14px;height:48px}}
 .scr.live{background:#eef3f1}
 .scr.live iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0}
+.addons.a3{grid-template-columns:1.25fr repeat(3,1fr)}
+@media (max-width:1060px){.addons.a3{grid-template-columns:repeat(3,1fr)}.addons.a3 .ad:nth-child(2){border-left:0}.addons.a3 .ad:nth-child(n+3){border-left:1px solid var(--line)}.addons.a3 .ad{border-top:0}}
+@media (max-width:640px){.addons.a3{grid-template-columns:1fr}.addons.a3 .ad{border-left:0!important;border-top:1px solid var(--line)}}
