@@ -269,9 +269,9 @@ a.pb:hover{background:var(--tint)}
 
 /* footer */
 .ft{padding:34px 0 46px;font-size:14px;color:var(--faint);border-top:1px solid var(--line)}
-.ft .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .ft b{color:var(--ink)}
-.ft .r{display:flex;gap:18px;flex-wrap:wrap}
+.ft .r{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .ft a{padding:10px 0}
 .ft a:hover{color:var(--ink)}
 .kfab{position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 20px 0 16px;border-radius:999px;background:#FEE500;color:#191919;font-weight:700;font-size:14.5px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
