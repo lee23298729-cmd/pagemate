@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>봄결 꽃방 | 평촌 꽃집, 꽃다발 예약</title>
+<meta name="description" content="안양 평촌 학원가 꽃집. 그날 들어온 계절 꽃으로 예산에 맞춰 꽃다발을 묶어 드려요. 카톡 예약, 평촌·범계 배달.">
+<meta property="og:title" content="봄결 꽃방 | 평촌 꽃집, 꽃다발 예약">
+<meta property="og:description" content="그날 들어온 계절 꽃으로, 예산에 맞춰 묶어 드려요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f1e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2323352b'/%3E%3Cg fill='%23f6f1e6' transform='translate(16 16)'%3E%3Cellipse ry='6' rx='3.6' cy='-6'/%3E%3Cellipse ry='6' rx='3.6' cy='-6' transform='rotate(72)'/%3E%3Cellipse ry='6' rx='3.6' cy='-6' transform='rotate(144)'/%3E%3Cellipse ry='6' rx='3.6' cy='-6' transform='rotate(216)'/%3E%3Cellipse ry='6' rx='3.6' cy='-6' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23b4553a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+/* VOICE   골목 꽃집 사장님이 직접 건네는 차분하고 따뜻한 안내장
+   IDEA    꽃다발에 매다는 크라프트 가격 꼬리표와 면 보자기 포장
+   PICTURE 크림 바탕 왼쪽에 큰 명조 제목과 카톡 버튼, 오른쪽에 선으로 그린 계절 꽃다발과 매달린 꼬리표
+   COLOUR  크림 #f6f1e6 바탕, 숲 잉크 #23352b 글자, 세이지 #8aa38b 선과 면, 테라코타 #b4553a 강조 하나, 크라프트 #d9c3a0 꼬리표
+   TYPE    Gowun Batang 700 제목 + Pretendard 본문
+   LAYOUT  첫 화면 2단, 장점 3단, 가격 꼬리표 4장 가로 줄, 구독 숲색 띠, 예약 4단계, 오시는 길 2단; 폰은 모두 1단, 꼬리표 2열 */
+:root{--cream:#f6f1e6;--paper:#fffdf8;--ink:#23352b;--soft:#5d6b61;--sage:#8aa38b;--sagebg:#e6ece2;--forest:#23352b;--terra:#b4553a;--terra2:#9b4630;--kraft:#d9c3a0;--kakao:#fee500;--line:#e2dccd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num,.price{font-family:"Gowun Batang",Georgia,serif;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,58px);line-height:1.24}
+h1 span{white-space:nowrap}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3}
+h3{font-size:20px;line-height:1.4}
+p{margin:0}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--terra)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+.muted{color:var(--soft)}
+.head{max-width:620px;margin-bottom:clamp(36px,5vw,56px)}
+.head h2{margin-top:12px}
+.head p{margin-top:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.kakao{background:var(--kakao);color:#191600}
+.kakao:hover{background:#f5dc00}
+.ghost{border-color:var(--ink);color:var(--ink)}
+.ghost:hover{background:var(--ink);color:var(--cream)}
+.terra{background:var(--terra);color:#fff}
+.terra:hover{background:var(--terra2)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:"Gowun Batang",serif;font-size:21px;font-weight:700}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:26px}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--soft)}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{margin:18px 0 22px}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hours{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--soft)}
+.hours span{display:inline-flex;align-items:center;gap:8px}
+.hours span+span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--sage)}
+.art{position:relative;aspect-ratio:5/6;max-height:600px;width:100%}
+.art::before{content:"";position:absolute;inset:8% 4% 2%;border-radius:48% 52% 46% 54%/55% 50% 50% 45%;background:var(--sagebg)}
+.art svg{position:relative;width:100%;height:100%}
+.tag-swing{transform-origin:332px 418px;animation:swing 4.5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+
+/* reasons */
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 28px 32px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}
+.num{font-size:40px;color:var(--terra);line-height:1}
+.card svg{width:52px;height:52px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--soft);font-size:16px}
+
+/* prices */
+.prices{background:var(--sagebg)}
+.tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding-top:34px}
+.tag{position:relative;background:var(--paper);padding:52px 24px 28px;text-align:center;clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%);border-radius:0 0 14px 14px;filter:drop-shadow(0 1px 0 var(--line))}
+.tagwrap{position:relative}
+.tagwrap::before{content:"";position:absolute;left:50%;top:-34px;width:1.5px;height:52px;background:var(--kraft);transform:rotate(8deg);transform-origin:top;z-index:1}
+.tag::before{content:"";position:absolute;left:50%;top:18px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sagebg);box-shadow:inset 0 0 0 2px var(--kraft)}
+.tag .icons{display:flex;justify-content:center;gap:2px;height:44px;margin-bottom:14px}
+.tag .icons svg{width:30px;height:44px}
+.tag h3{font-size:18px}
+.price{display:block;font-size:34px;color:var(--terra);margin:8px 0 10px;font-variant-numeric:tabular-nums}
+.price small{font-size:17px;margin-left:2px}
+.tag p{font-size:15px;color:var(--soft);line-height:1.6}
+.note{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:var(--soft)}
+.note b{color:var(--ink)}
+
+/* subscribe */
+.sub{background:var(--forest);color:var(--cream)}
+.sub .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.sub .eyebrow{color:var(--kraft)}
+.sub h2{margin:12px 0 16px}
+.sub .muted{color:#c3cdc4}
+.plans{display:grid;gap:14px}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px;border:1px solid rgba(246,241,230,.25);border-radius:18px}
+.plan h3{font-size:19px}
+.plan p{font-size:15px;color:#c3cdc4}
+.plan .price{color:var(--kraft);margin:0;font-size:30px;white-space:nowrap}
+.sub .btn{margin-top:28px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s;position:relative}
+.steps::before{content:"";position:absolute;top:24px;left:12%;right:12%;border-top:1.5px dashed var(--sage)}
+.step{position:relative;text-align:center;padding:0 6px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;margin:0 auto 18px;border-radius:50%;background:var(--paper);border:1.5px solid var(--terra);color:var(--terra);font-family:"Gowun Batang",serif;font-weight:700;font-size:20px;position:relative}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{font-size:15px;color:var(--soft)}
+.solo{margin-top:48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between;padding:24px 28px;border:1.5px solid color-mix(in srgb,var(--terra) 45%,transparent);border-radius:18px;background:var(--paper)}
+.solo p{max-width:40em}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.addr{font-size:19px;font-weight:600;margin:18px 0 26px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td{padding:11px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.today td{color:var(--terra);font-weight:700}
+tr.today td:first-child::after{content:"오늘";margin-left:8px;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--terra);color:#fff;vertical-align:2px}
+tr.off td:last-child{color:var(--soft)}
+.visit .cta{margin-top:28px}
+.map{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;aspect-ratio:1/1}
+.map svg{width:100%;height:100%}
+
+footer{background:var(--forest);color:#c3cdc4;padding:48px 0 calc(48px + env(safe-area-inset-bottom));font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:var(--cream);margin-bottom:10px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--cream)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+
+.bar{display:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag-swing{animation:none}.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+@media(max-width:960px){
+  .hero .wrap,.sub .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}
+  .art{max-width:440px;margin:0 auto;aspect-ratio:1/1}
+  .reasons{grid-template-columns:minmax(0,1fr)}
+  .tags{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  .steps::before{display:none}
+  .map{aspect-ratio:16/10}
+}
+@media(max-width:720px){
+  .nav nav{display:none}
+  .nav .btn{display:none}
+  .card .top{margin-bottom:14px}
+  .bar{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--cream) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+  .bar.show{transform:none}
+  .bar .btn{min-height:48px;padding:0 12px}
+  footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
+@media(max-width:480px){
+  body{font-size:16.5px}
+  .cta .btn{flex:1 1 100%}
+  .tags{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 12px}
+  .tag{padding:46px 12px 22px}
+  .price{font-size:27px}
+  .tag p{font-size:14px}
+  .plan{padding:20px}
+  .plan .price{font-size:25px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:16px;text-align:left}
+  .step::before{grid-row:1/3;margin:0}
+  .solo .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-kakao" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-.9 3.4c-.1.3.3.6.6.4l4-2.6c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.3-9-7.3z"/></symbol>
+    <symbol id="ic-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 4h3.5l1.6 4.2-2.2 1.4a11 11 0 0 0 6.5 6.5l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></symbol>
+    <symbol id="bloom" viewBox="-12 -12 24 24"><g fill="#fffdf8" stroke="#8aa38b" stroke-width="1.1"><ellipse rx="4.2" ry="6.4" cy="-5.6"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(72)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(144)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(216)"/><ellipse rx="4.2" ry="6.4" cy="-5.6" transform="rotate(288)"/></g><circle r="3" fill="#b4553a"/></symbol>
+    <symbol id="stem" viewBox="0 0 30 44"><path d="M15 43V18" stroke="#8aa38b" stroke-width="1.6" fill="none"/><path d="M15 32c-5-1-8-5-8-8 4 0 7 3 8 8zM15 27c4-1 7-4 7-7-4 0-6 3-7 7z" fill="#e6ece2" stroke="#8aa38b" stroke-width="1.2"/><use href="#bloom" x="3" y="0" width="24" height="24"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="봄결 꽃방 처음으로">
+    <svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="#8aa38b"><ellipse rx="5" ry="8" cy="-7"/><ellipse rx="5" ry="8" cy="-7" transform="rotate(72)"/><ellipse rx="5" ry="8" cy="-7" transform="rotate(144)"/><ellipse rx="5" ry="8" cy="-7" transform="rotate(216)"/><ellipse rx="5" ry="8" cy="-7" transform="rotate(288)"/></g><circle r="4" fill="#b4553a"/></svg>
+    봄결 꽃방
+  </a>
+  <nav aria-label="주요 메뉴"><a href="#why">봄결의 꽃</a><a href="#price">가격</a><a href="#sub">정기구독</a><a href="#how">예약 방법</a><a href="#visit">오시는 길</a></nav>
+  <a class="btn kakao" href="https://pf.kakao.com/" data-kakao><svg aria-hidden="true"><use href="#ic-kakao"/></svg>카톡 예약</a>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">평촌 학원가 골목 꽃집</span>
+      <h1><span>오늘 들어온 꽃으로,</span><br><span>예산에 맞춰 묶어 드려요</span></h1>
+      <p class="lead">봄결 꽃방은 그날 시장에서 들어온 계절 꽃만 씁니다. 원하는 날짜와 예산만 알려 주시면 나머지는 저희가 고릅니다.</p>
+      <div class="cta">
+        <a class="btn kakao" href="https://pf.kakao.com/" data-kakao><svg aria-hidden="true"><use href="#ic-kakao"/></svg>카톡으로 예약하기</a>
+        <a class="btn ghost" href="tel:031-000-0000"><svg aria-hidden="true"><use href="#ic-tel"/></svg>전화하기</a>
+      </div>
+      <p class="hours"><span>화~토 10:00~20:00</span><span>일 11:00~17:00</span><span>월 휴무</span></p>
+    </div>
+    <div class="art" role="img" aria-label="면 보자기로 감싼 계절 꽃다발과 오늘의 꽃이라고 적힌 크라프트 꼬리표 그림">
+      <svg viewBox="0 0 500 600" aria-hidden="true">
+        <g fill="none" stroke="#8aa38b" stroke-width="2" stroke-linecap="round">
+          <path d="M250 430C240 340 200 260 150 190"/><path d="M252 430C250 330 252 230 250 130"/><path d="M255 430C268 340 300 260 350 180"/>
+          <path d="M248 430C225 360 180 320 110 300"/><path d="M258 430C285 370 330 330 395 300"/><path d="M251 430C246 360 220 290 205 120"/><path d="M254 430C262 360 290 290 300 110"/>
+        </g>
+        <g fill="#e6ece2" stroke="#8aa38b" stroke-width="1.6">
+          <path d="M175 225c-30-4-48-22-52-44 26 2 45 18 52 44z"/><path d="M325 220c30-6 46-25 48-46-26 4-44 20-48 46z"/>
+          <path d="M140 296c-24 10-50 6-64-10 20-10 46-6 64 10z"/><path d="M362 296c24 10 50 6 64-10-20-10-46-6-64 10z"/>
+          <path d="M250 250c-14-20-14-44 0-60 14 16 14 40 0 60z"/><path d="M214 300c-22-8-34-26-34-44 20 4 32 22 34 44z"/><path d="M290 300c22-8 34-26 34-44-20 4-32 22-34 44z"/>
+        </g>
+        <g fill="#d9c3a0" stroke="#8aa38b" stroke-width="1.2">
+          <circle cx="205" cy="112" r="9"/><circle cx="300" cy="102" r="9"/><circle cx="110" cy="298" r="8"/><circle cx="398" cy="298" r="8"/>
+          <circle cx="190" cy="98" r="6"/><circle cx="316" cy="92" r="6"/>
+        </g>
+        <use href="#bloom" x="110" y="150" width="80" height="80"/>
+        <use href="#bloom" x="210" y="90" width="80" height="80"/>
+        <use href="#bloom" x="310" y="140" width="80" height="80"/>
+        <use href="#bloom" x="160" y="215" width="60" height="60"/>
+        <use href="#bloom" x="280" y="215" width="60" height="60"/>
+        <use href="#bloom" x="228" y="178" width="44" height="44"/>
+        <path d="M168 395L250 560l82-165c-28-12-56-18-82-18s-54 6-82 18z" fill="#fffdf8" stroke="#8aa38b" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M200 388l50 172M300 388l-50 172M178 410c44 8 100 8 144 0" fill="none" stroke="#e2dccd" stroke-width="1.6"/>
+        <path d="M206 452c18-14 30-12 44 2 14-14 26-16 44-2-14 14-28 16-44 6-16 10-30 8-44-6z" fill="#b4553a"/>
+        <path d="M244 460c-8 20-20 40-34 52M256 460c8 20 20 40 34 52" stroke="#b4553a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g class="tag-swing">
+          <path d="M290 455c14 0 30-10 42-37" stroke="#b9a07a" stroke-width="1.6" fill="none"/>
+          <g transform="translate(332 418) rotate(14)">
+            <path d="M-36 0h50l22 22v68H-36z" transform="translate(0 0)" fill="#d9c3a0"/>
+            <circle cx="20" cy="18" r="5" fill="#f6f1e6"/>
+            <text x="-6" y="52" text-anchor="middle" font-family="Gowun Batang, serif" font-weight="700" font-size="15" fill="#23352b">오늘의</text>
+            <text x="-6" y="72" text-anchor="middle" font-family="Gowun Batang, serif" font-weight="700" font-size="15" fill="#23352b">꽃</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" style="padding-top:clamp(24px,4vw,48px)">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">봄결이 꽃을 고르는 방법</span>
+      <h2>꽃집이 작아서 할 수 있는 것</h2>
+    </div>
+    <div class="reasons">
+      <article class="card reveal">
+        <div class="top"><span class="num">01</span>
+          <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 50V24" stroke="#8aa38b" stroke-width="1.8"/><path d="M26 38c-7-1-11-6-11-11 6 0 10 5 11 11z" fill="#e6ece2" stroke="#8aa38b" stroke-width="1.4"/><use href="#bloom" x="12" y="2" width="28" height="28"/></svg>
+        </div>
+        <h3>그날 들어온 꽃만</h3>
+        <p>냉장고에 오래 둔 꽃은 쓰지 않습니다. 같은 가격이어도 계절마다 꽃다발 얼굴이 달라요.</p>
+      </article>
+      <article class="card reveal">
+        <div class="top"><span class="num">02</span>
+          <svg viewBox="0 0 52 52" fill="none" stroke="#8aa38b" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M26 8v34M14 46h24M10 16h32"/><path d="M10 16l-6 14h12zM42 16l-6 14h12z" fill="#e6ece2"/><circle cx="26" cy="8" r="3" fill="#b4553a" stroke="none"/></svg>
+        </div>
+        <h3>예산을 먼저 말씀하세요</h3>
+        <p>3만원이든 10만원이든, 그 안에서 가장 풍성해 보이게 묶습니다.</p>
+      </article>
+      <article class="card reveal">
+        <div class="top"><span class="num">03</span>
+          <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M8 22l18 26 18-26c-6-4-12-6-18-6s-12 2-18 6z" fill="#e6ece2" stroke="#8aa38b" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 22c4-10 8-14 10-14s6 4 10 14" fill="none" stroke="#8aa38b" stroke-width="1.8"/><path d="M19 30c4-4 6-4 7-1 1-3 3-3 7 1-3 3-5 3-7 2-2 1-4 1-7-2z" fill="#b4553a"/></svg>
+        </div>
+        <h3>천으로 감싸는 포장</h3>
+        <p>비닐, 포장지 대신 다시 쓸 수 있는 면 보자기로 포장할 수 있어요. 추가 요금 없음.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band prices" id="price">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">가격대별 꽃다발</span>
+      <h2>가격으로 고르세요</h2>
+      <p class="muted">꽃 종류는 그날 들어온 꽃에 따라 바뀝니다. 크기와 풍성함은 가격대가 정해요.</p>
+    </div>
+    <div class="tags">
+      <div class="tagwrap reveal"><div class="tag">
+        <div class="icons" aria-hidden="true"><svg><use href="#stem"/></svg></div>
+        <h3>한 손 꽃다발</h3><span class="price">25,000<small>원</small></span>
+        <p>선물 포장 그대로 들고 가기 좋은 크기</p>
+      </div></div>
+      <div class="tagwrap reveal"><div class="tag">
+        <div class="icons" aria-hidden="true"><svg><use href="#stem"/></svg><svg><use href="#stem"/></svg></div>
+        <h3>기본 꽃다발</h3><span class="price">45,000<small>원</small></span>
+        <p>생일, 기념일에 가장 많이 고르는 크기</p>
+      </div></div>
+      <div class="tagwrap reveal"><div class="tag">
+        <div class="icons" aria-hidden="true"><svg><use href="#stem"/></svg><svg><use href="#stem"/></svg><svg><use href="#stem"/></svg></div>
+        <h3>풍성한 꽃다발</h3><span class="price">75,000<small>원</small></span>
+        <p>졸업식, 프러포즈처럼 사진에 남는 날</p>
+      </div></div>
+      <div class="tagwrap reveal"><div class="tag">
+        <div class="icons" aria-hidden="true"><svg viewBox="0 0 30 44" style="width:44px"><path d="M3 24h24l-3 18H6z" fill="#d9c3a0" stroke="#8aa38b" stroke-width="1.2"/><path d="M6 24c0-10 18-10 18 0" fill="none" stroke="#8aa38b" stroke-width="1.4"/><use href="#bloom" x="1" y="10" width="14" height="14"/><use href="#bloom" x="15" y="10" width="14" height="14"/><use href="#bloom" x="8" y="6" width="14" height="14"/></svg></div>
+        <h3>꽃바구니</h3><span class="price">60,000<small>원~</small></span>
+        <p>개업, 병문안, 감사 인사</p>
+      </div></div>
+    </div>
+    <p class="note reveal"><span><b>당일 픽업</b> 2시간 전까지 주문</span><span><b>평촌·범계 배달</b> 5,000원</span></p>
+  </div>
+</section>
+
+<section class="band sub" id="sub">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">정기구독</span>
+      <h2>식탁에 꽃이<br>떨어지지 않게</h2>
+      <p class="muted">한 달에 두 번, 또는 매주. 그 계절에 가장 좋은 꽃을 골라 화병에 바로 꽂을 수 있게 손질해 드려요.</p>
+      <a class="btn kakao" href="https://pf.kakao.com/" data-kakao><svg aria-hidden="true"><use href="#ic-kakao"/></svg>카톡으로 구독 문의</a>
+    </div>
+    <div class="plans reveal">
+      <div class="plan"><div><h3>월 2회</h3><p>격주 한 번</p></div><span class="price">59,000<small>원</small></span></div>
+      <div class="plan"><div><h3>월 4회</h3><p>매주 한 번</p></div><span class="price">109,000<small>원</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">예약 방법</span>
+      <h2>카톡 한 번이면 예약 끝</h2>
+    </div>
+    <ol class="steps reveal" style="list-style:none;margin:0;padding:0">
+      <li class="step"><h3>날짜와 시간</h3><p>픽업 또는 배달 받을 때</p></li>
+      <li class="step"><h3>예산과 용도</h3><p>누구에게, 어떤 날인지</p></li>
+      <li class="step"><h3>좋아하는 색</h3><p>선택 사항. 없으면 계절에 맞게</p></li>
+      <li class="step"><h3>완성 사진 확인</h3><p>묶은 뒤 사진을 보내 드려요</p></li>
+    </ol>
+    <div class="solo reveal">
+      <p>혼자 운영해서 작업 중엔 전화를 못 받을 때가 많아요. 카톡을 남겨 주시면 가장 빨리 답합니다.</p>
+      <a class="btn kakao" href="https://pf.kakao.com/" data-kakao><svg aria-hidden="true"><use href="#ic-kakao"/></svg>카톡 남기기</a>
+    </div>
+  </div>
+</section>
+
+<section class="band visit" id="visit" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">오시는 길</span>
+      <h2 style="margin-top:12px">학원가 골목, 1층</h2>
+      <p class="addr">경기 안양시 동안구 평촌대로 223번길 14, 1층</p>
+      <table aria-label="영업시간">
+        <tbody id="hours">
+          <tr data-d="1" class="off"><td>월</td><td>휴무</td></tr>
+          <tr data-d="2"><td>화</td><td>10:00 ~ 20:00</td></tr>
+          <tr data-d="3"><td>수</td><td>10:00 ~ 20:00</td></tr>
+          <tr data-d="4"><td>목</td><td>10:00 ~ 20:00</td></tr>
+          <tr data-d="5"><td>금</td><td>10:00 ~ 20:00</td></tr>
+          <tr data-d="6"><td>토</td><td>10:00 ~ 20:00</td></tr>
+          <tr data-d="0"><td>일</td><td>11:00 ~ 17:00</td></tr>
+        </tbody>
+      </table>
+      <div class="cta">
+        <a class="btn terra" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%ED%8F%89%EC%B4%8C%EB%8C%80%EB%A1%9C%20223%EB%B2%88%EA%B8%B8%2014" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+        <a class="btn ghost" href="https://www.instagram.com/bomgyeol.flower/" target="_blank" rel="noopener">인스타그램</a>
+      </div>
+    </div>
+    <div class="map reveal" role="img" aria-label="평촌대로에서 223번길 골목으로 들어와 오른쪽 1층에 있는 봄결 꽃방 약도">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <rect width="400" height="400" fill="#fffdf8"/>
+        <g fill="#f1ece0"><rect x="20" y="20" width="120" height="110" rx="8"/><rect x="20" y="210" width="120" height="170" rx="8"/><rect x="220" y="20" width="160" height="110" rx="8"/><rect x="290" y="210" width="90" height="170" rx="8"/><rect x="220" y="210" width="50" height="170" rx="8"/></g>
+        <rect x="0" y="146" width="400" height="48" fill="#e6ece2"/>
+        <rect x="160" y="194" width="40" height="206" fill="#e6ece2"/>
+        <path d="M0 170h400" stroke="#fffdf8" stroke-width="2" stroke-dasharray="10 10"/>
+        <text x="300" y="138" font-family="Pretendard,sans-serif" font-size="13" font-weight="600" fill="#5d6b61">평촌대로</text>
+        <text x="152" y="300" font-family="Pretendard,sans-serif" font-size="12" font-weight="600" fill="#5d6b61" transform="rotate(-90 152 300)">223번길</text>
+        <text x="70" y="85" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="12" fill="#8a948c">학원가</text>
+        <g transform="translate(245 255)"><circle r="24" fill="#b4553a" opacity=".14"/><path d="M0 12c-10-12-14-18-14-24a14 14 0 0 1 28 0c0 6-4 12-14 24z" fill="#b4553a"/><circle cy="-12" r="5" fill="#fffdf8"/></g>
+        <rect x="200" y="290" width="92" height="30" rx="15" fill="#23352b"/>
+        <text x="246" y="310" text-anchor="middle" font-family="Gowun Batang,serif" font-weight="700" font-size="14" fill="#f6f1e6">봄결 꽃방</text>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo">봄결 꽃방</div>
+      <p>그날 들어온 계절 꽃으로 묶는 평촌 골목 꽃집</p>
+    </div>
+    <ul>
+      <li>경기 안양시 동안구 평촌대로 223번길 14, 1층</li>
+      <li><a href="tel:031-000-0000">031-000-0000</a> · <a href="https://www.instagram.com/bomgyeol.flower/" target="_blank" rel="noopener">@bomgyeol.flower</a> · <a href="https://pf.kakao.com/" data-kakao>카카오톡 채널</a></li>
+      <li>© 봄결 꽃방</li>
+    </ul>
+  </div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn kakao" href="https://pf.kakao.com/" data-kakao><svg aria-hidden="true"><use href="#ic-kakao"/></svg>카톡 예약</a>
+  <a class="btn ghost" href="tel:031-000-0000"><svg aria-hidden="true"><use href="#ic-tel"/></svg>전화</a>
+</div>
+
+<script>
+{
+  const d = new Date().getDay();
+  document.querySelector(`#hours tr[data-d="${d}"]`)?.classList.add('today');
+  const nav = document.getElementById('nav'), bar = document.getElementById('bar'), hero = document.getElementById('top');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 8);
+    bar.classList.toggle('show', scrollY > hero.offsetHeight * .6);
+  };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>

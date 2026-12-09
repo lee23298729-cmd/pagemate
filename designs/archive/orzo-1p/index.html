@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비스트로 오르조</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap">
+<style>
+/* VOICE  occasion: a bright, lively neighbourhood Italian bistro
+   IDEA   the bistro's printed one-sheet menu with tomato-red ruled bands
+   PICTURE photo mosaic under a wide typed headline; menu board with a sticky dish photo
+   COLOUR white ground, ink #1d1c1a, tomato #d2412c bands, olive #5d6b3b support
+   TYPE   DM Serif Display for Latin names and numbers + Pretendard for Korean
+   LAYOUT title across the top, mosaic below, red fact strip; phone stacks every block */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#141312);--ink:light-dark(#1d1c1a,#f2efe9);--soft:light-dark(#66625c,#b3ada4);--line:light-dark(#e6e2dc,#2e2b28);--card:light-dark(#f7f5f2,#1c1b19);--tom:#d2412c;--tom2:#b53422;--olive:#5d6b3b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0}
+.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+.muted{color:var(--soft)}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"DM Serif Display",serif;font-size:30px;text-decoration:none;line-height:1;margin-right:auto;display:flex;align-items:baseline;gap:8px}
+.logo small{font-family:Pretendard,sans-serif;font-size:13px;color:var(--soft);font-weight:600}
+.logo b{color:var(--tom);font-weight:400}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--soft)}
+.nav nav a:hover{color:var(--tom)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:4px;background:var(--tom);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--tom2)}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--tom) 55%,transparent);outline-offset:2px}
+.hero{padding:clamp(36px,5vw,64px) max(5vw,16px) 0}
+.htop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
+.hero h1{font-size:clamp(38px,5.6vw,76px);line-height:1.08;min-height:2.16em}
+.hero h1 .ch{visibility:hidden}
+.hero h1 .ch.on{visibility:visible}
+.cur{display:inline-block;width:4px;height:.85em;margin-left:5px;background:var(--tom);vertical-align:-.06em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hside p{font-size:17.5px;max-width:30em}
+.hside .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mosaic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:clamp(360px,46vw,600px)}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:var(--card)}
+.mosaic figure:first-child{grid-row:1/3}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figcaption{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.92);color:#1d1c1a;font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:3px}
+.strip{background:var(--tom);color:#fff;margin-top:clamp(36px,5vw,64px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:26px max(5vw,16px)}
+.strip div{padding-right:16px}
+.strip b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;white-space:nowrap}
+.strip span{font-size:14px;color:#ffe3dc}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,96px);align-items:start}
+.about .q{font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(24px,2.6vw,32px);line-height:1.35;color:var(--tom);margin-top:22px}
+.about p+p{margin-top:14px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.pillars div{border-top:2px solid var(--ink);padding-top:12px}
+.pillars b{display:block;margin-bottom:4px}
+.pillars span{font-size:14.5px;color:var(--soft);line-height:1.55;display:block}
+.menuband{background:var(--card)}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 16px;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font:inherit;font-weight:700;font-size:15.5px;cursor:pointer}
+.tab .serif{font-size:17px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--tom)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:start}
+.dish{position:sticky;top:90px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--line)}
+.dish img{width:100%;height:100%;object-fit:cover;transition:opacity .35s,transform .7s ease}
+.dish:hover img{transform:scale(1.04)}
+.dish p{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-weight:700}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:18px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:3px}
+.list li:hover,.list li.on{background:color-mix(in srgb,var(--tom) 7%,transparent)}
+.row1{display:flex;align-items:baseline;gap:10px}
+.row1 h3{font-size:19px;font-weight:700}
+.row1 .it{font-family:"DM Serif Display",serif;font-style:italic;color:var(--soft);font-size:16px;white-space:nowrap}
+.row1 i{flex:1;border-bottom:1.5px dotted color-mix(in srgb,var(--ink) 35%,transparent);transform:translateY(-5px);min-width:20px}
+.row1 .pr{font-family:"DM Serif Display",serif;font-size:20px;white-space:nowrap}
+.list p{font-size:14.5px;color:var(--soft);margin-top:4px}
+.badge{font-size:12.5px;font-weight:700;color:var(--olive);border:1px solid var(--olive);border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.mnote{margin-top:18px;font-size:14px}
+.course{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(28px,4vw,64px)}
+.course .price{font-family:"DM Serif Display",serif;font-size:clamp(44px,5vw,64px);line-height:1;margin:18px 0 6px}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.step{padding:18px 18px 20px 0;border-bottom:1px solid var(--line)}
+.step .serif{font-size:22px;color:var(--tom);display:block;line-height:1.2}
+.step b{display:block;margin-top:6px;font-size:16.5px}
+.step span{font-size:14px;color:var(--soft);display:block;line-height:1.5;margin-top:2px}
+.wine{margin-top:26px;font-size:15px;display:flex;gap:10px 28px;flex-wrap:wrap;color:var(--soft)}
+.wine b{color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);gap:12px}
+.gal figure{margin:0;border-radius:4px;overflow:hidden;position:relative;background:var(--card)}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13.5px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.rsv{background:var(--card);color:var(--ink)}
+.rsv .muted{color:var(--soft)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.pick{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px)}
+.lbl{font-size:14px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;gap:10px}
+.lbl:first-child{margin-top:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.chip{flex:none;scroll-snap-align:start;min-width:62px;min-height:62px;border-radius:6px;border:1px solid #d9d3ca;background:transparent;color:var(--ink);font:inherit;cursor:pointer;display:grid;place-items:center;line-height:1.2;padding:6px 8px}
+.chip small{font-size:12.5px;color:var(--soft)}
+.chip b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px}
+.chip[aria-pressed=true]{background:var(--tom);border-color:var(--tom);color:#fff}
+.chip[aria-pressed=true] small{color:#ffe3dc}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{min-height:44px;border-radius:4px;border:1px solid #d9d3ca;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.slot[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.step2{display:flex;align-items:center;gap:14px}
+.step2 button{width:44px;height:44px;border-radius:50%;border:1px solid #d9d3ca;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.step2 output{font-family:"DM Serif Display",serif;font-size:28px;min-width:3ch;text-align:center}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.fields input{font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border-radius:4px;border:1px solid #d9d3ca;background:#fff;color:var(--ink);width:100%}
+.sum{margin-top:20px;padding-top:18px;border-top:1px solid #d9d3ca;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sum p{font-size:15px}
+.msg{margin-top:14px;font-size:14.5px;min-height:1.4em}
+.msg.ok{color:#3f7a2a}
+.msg.err{color:var(--tom2)}
+.info dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px 12px;margin:22px 0 0;font-size:15.5px}
+.info dt{color:var(--soft)}
+.info dd{margin:0}
+.hours{margin-top:26px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours div span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours .today{color:var(--tom);font-weight:700}
+footer{padding:44px max(5vw,16px) 34px;font-size:14.5px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+footer .logo{font-size:26px;margin-bottom:8px;color:var(--ink)}
+footer b{display:block;color:var(--ink);margin-bottom:6px}
+footer .note{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;font-size:13px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:960px){.htop,.about,.board,.course,.rgrid{grid-template-columns:minmax(0,1fr)}.dish{position:relative;top:0;aspect-ratio:16/10}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}}
+@media(max-width:720px){.nav nav{display:none}.mosaic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.6fr) minmax(0,1fr);height:clamp(380px,110vw,520px)}.mosaic figure:first-child{grid-row:auto;grid-column:1/3}.pillars,.track{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}.row1 .it{display:none}.hero h1{min-height:3.24em}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="비스트로 오르조 홈">Orzo<b>.</b><small>비스트로 오르조</small></a>
+  <nav aria-label="주요 메뉴"><a href="#about">소개</a><a href="#menu">메뉴</a><a href="#course">코스</a><a href="#gallery">공간</a><a href="#reserve">예약</a></nav>
+  <a class="btn" href="#reserve">테이블 예약</a>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="htop">
+      <h1 id="ht" aria-label="생면 파스타와 장작 화덕, 한남동 작은 비스트로">생면 파스타와 장작 화덕,<br>한남동 작은 비스트로</h1>
+      <div class="hside">
+        <p class="muted">매일 아침 직접 뽑는 생면과 제철 채소, 장작 화덕에서 구운 고기로 이탈리아 가정식을 차립니다. 열네 석의 오픈 키친에서 셰프가 바로 앞에서 마무리합니다.</p>
+        <div class="cta"><a class="btn" href="#reserve">오늘 자리 확인</a><a class="btn line" href="#menu">메뉴 보기</a></div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure><img src="https://lee23298729-cmd.github.io/orzo-bistro/images/h-pasta.jpg" alt="생면 탈리아텔레 위에 파르미지아노를 갈아 올린 접시"><figcaption>오늘의 생면 탈리아텔레</figcaption></figure>
+      <figure><img src="https://lee23298729-cmd.github.io/orzo-bistro/images/h-room.jpg" alt="따뜻한 조명 아래 테이블이 놓인 비스트로 실내"><figcaption>열네 석 오픈 키친</figcaption></figure>
+      <figure><img src="https://lee23298729-cmd.github.io/orzo-bistro/images/h-wine.jpg" alt="잔에 레드 와인을 따르는 모습"><figcaption>내추럴 와인 40종</figcaption></figure>
+    </div>
+  </div>
+  <div class="strip"><div class="wrap">
+    <div><b>06:30</b><span>매일 아침 생면 반죽</span></div>
+    <div><b>14석</b><span>오픈 키친 카운터 포함</span></div>
+    <div><b>40종</b><span>이탈리아 내추럴 와인</span></div>
+    <div><b>7코스</b><span>셰프 테이스팅 디너</span></div>
+  </div></div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>격식은 덜고,<br>맛은 정직하게</h2>
+      <p class="q">"Pasta fresca, ogni mattina."</p>
+    </div>
+    <div>
+      <p style="font-size:18px">오르조는 셰프가 볼로냐의 작은 트라토리아에서 배운 방식 그대로, 반죽부터 소스까지 모두 주방에서 만듭니다.</p>
+      <p class="muted">밀가루는 이탈리아산 세몰리나와 국산 유기농 밀을 섞어 쓰고, 채소는 경기 양평의 계약 농가에서 매주 두 번 받아옵니다. 남는 재료 없이 그날 준비한 만큼만 판매합니다.</p>
+      <div class="pillars">
+        <div><b>매일 뽑는 생면</b><span>탈리아텔레, 라비올리, 파파르델레 세 가지를 매일 아침 반죽합니다</span></div>
+        <div><b>장작 화덕</b><span>참나무 장작으로 400도까지 올려 고기와 채소를 굽습니다</span></div>
+        <div><b>계약 농가 채소</b><span>양평 농가에서 주 2회, 그 주에 나온 채소로 메뉴를 바꿉니다</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band menuband" id="menu">
+  <div class="wrap">
+    <div class="mhead">
+      <h2>메뉴</h2>
+      <div class="tabs" role="tablist" aria-label="메뉴 분류" id="tabs"></div>
+    </div>
+    <div class="board">
+      <div class="dish" id="dish"><img id="dimg" src="https://lee23298729-cmd.github.io/orzo-bistro/images/m-burrata.jpg" alt=""><p id="dcap"></p></div>
+      <div>
+        <ul class="list" id="list"></ul>
+        <p class="mnote muted">메뉴 이름에 마우스를 올리거나 누르면 사진이 바뀝니다. 모든 파스타는 글루텐 프리 면으로 변경 가능합니다(+3,000원).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="course">
+  <div class="wrap course">
+    <div>
+      <h2>셰프 테이스팅 코스</h2>
+      <p class="price">89,000<span style="font-size:.4em">원</span></p>
+      <p class="muted">저녁 6시, 8시 두 타임만 운영합니다. 하루 전까지 예약해 주세요. 와인 페어링 추가 55,000원.</p>
+      <div style="margin-top:22px"><a class="btn" href="#reserve">코스 예약하기</a></div>
+    </div>
+    <div>
+      <div class="track" id="track"></div>
+      <div class="wine"><span><b>화이트</b> 소아베 클라시코</span><span><b>오렌지</b> 프리울리 리볼라 잘라</span><span><b>레드</b> 랑게 네비올로</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="mhead"><h2>공간</h2><p class="muted" style="max-width:28em">벽돌 벽과 원목 테이블, 주방이 훤히 보이는 카운터 자리가 있는 작은 공간입니다.</p></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="band rsv" id="reserve">
+  <div class="wrap rgrid">
+    <div>
+      <h2 style="margin-bottom:24px">테이블 예약</h2>
+      <div class="pick">
+        <div class="lbl"><span>날짜</span><span class="muted" id="mon"></span></div>
+        <div class="chips" id="days"></div>
+        <div class="lbl"><span>시간</span><span class="muted">취소선은 마감된 시간입니다</span></div>
+        <div class="slots" id="slots"></div>
+        <div class="lbl"><span>인원</span><span class="muted">7명 이상은 전화 문의</span></div>
+        <div class="step2"><button type="button" id="minus" aria-label="인원 줄이기">-</button><output id="ppl">2명</output><button type="button" id="plus" aria-label="인원 늘리기">+</button></div>
+        <div class="fields">
+          <input id="nm" placeholder="예약자 이름" autocomplete="name" aria-label="예약자 이름">
+          <input id="ph" placeholder="010-1234-5678" type="tel" autocomplete="tel" aria-label="연락처">
+        </div>
+        <div class="sum"><p id="sum"></p><button class="btn" id="go" type="button">예약 요청</button></div>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+    </div>
+    <div class="info">
+      <h2 style="margin-bottom:6px">오시는 길</h2>
+      <p class="muted">한남동 주민센터 뒷골목, 빨간 차양이 있는 1층입니다.</p>
+      <dl>
+        <dt>주소</dt><dd>서울 용산구 한남대로 00길 00, 1층</dd>
+        <dt>전화</dt><dd>02-000-0000</dd>
+        <dt>지하철</dt><dd>6호선 한강진역 3번 출구 도보 7분</dd>
+        <dt>주차</dt><dd>발레 주차 가능 (3,000원)</dd>
+      </dl>
+      <div class="hours" id="hours"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo">Orzo<b style="color:var(--tom)">.</b></div>생면 파스타와 장작 화덕의 작은 비스트로<br>서울 용산구 한남대로 00길 00, 1층</div>
+    <div><b>영업시간</b>화-일 11:30 - 22:00<br>브레이크 15:00 - 17:30<br>매주 월요일 휴무</div>
+    <div><b>문의</b>02-000-0000<br>hello@orzo.example</div>
+    <p class="note">이 사이트는 포트폴리오용으로 제작한 가상의 레스토랑입니다. 상호, 주소, 연락처, 가격은 예시이며 사진은 Unsplash 무료 라이선스 이미지를 사용했습니다.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const menu={
+  "Antipasti":[["부라타와 제철 토마토","Burrata","19,000","m-burrata.jpg","크리미한 부라타 치즈에 완숙 토마토와 바질 오일.","인기"],["소고기 카르파초","Carpaccio","22,000","m-carpaccio.jpg","얇게 저민 한우 우둔에 루콜라, 파르미지아노, 레몬.",""]],
+  "Pasta":[["트러플 탈리아텔레","Tagliatelle","26,000","m-tagliatelle.jpg","생면 탈리아텔레에 버터, 파르미지아노, 블랙 트러플.","대표"],["정통 카르보나라","Carbonara","23,000","m-carbonara.jpg","관찰레와 달걀 노른자, 페코리노로만 만드는 로마식.",""],["라구 파파르델레","Pappardelle","25,000","m-ragu.jpg","여섯 시간 끓인 소고기 라구와 넓은 생면.",""]],
+  "Secondi":[["화덕 채끝 스테이크","Bistecca","48,000","m-steak.jpg","장작 화덕에 구운 한우 채끝 300g, 구운 채소 곁들임.","2인 추천"],["포르치니 리소토","Risotto","27,000","m-risotto.jpg","포르치니 버섯과 카르나롤리 쌀, 숙성 파르미지아노.",""]],
+  "Dolci":[["클래식 티라미수","Tiramisù","11,000","m-tiramisu.jpg","에스프레소에 적신 사보이아르디와 마스카포네.",""],["바닐라 판나코타","Panna cotta","10,000","m-pannacotta.jpg","마다가스카르 바닐라와 제철 과일 콤포트.",""]]
+};
+const tabs=$("tabs"),list=$("list"),dimg=$("dimg"),dcap=$("dcap");
+const setDish=it=>{dimg.style.opacity=0;setTimeout(()=>{dimg.src="https://lee23298729-cmd.github.io/orzo-bistro/images/"+it[3];dimg.alt=it[0];dcap.textContent=it[0]+" · "+it[2]+"원";dimg.style.opacity=1},150)};
+const show=k=>{
+  tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k===k));
+  list.innerHTML=menu[k].map(([n,it,p,img,d,b],i)=>`<li tabindex="0" data-i="${i}" class="${i?"":"on"}"><div class="row1"><h3>${n}${b?`<span class="badge">${b}</span>`:""}</h3><span class="it">${it}</span><i></i><span class="pr">${p}</span></div><p>${d}</p></li>`).join("");
+  list.dataset.k=k;setDish(menu[k][0]);
+};
+tabs.innerHTML=Object.keys(menu).map(k=>`<button class="tab" role="tab" data-k="${k}"><span class="serif">${k}</span></button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.k)});
+const pick=li=>{if(!li||li.classList.contains("on"))return;list.querySelectorAll("li").forEach(x=>x.classList.remove("on"));li.classList.add("on");setDish(menu[list.dataset.k][li.dataset.i])};
+list.addEventListener("mouseover",e=>pick(e.target.closest("li")));
+list.addEventListener("click",e=>pick(e.target.closest("li")));
+list.addEventListener("focusin",e=>pick(e.target.closest("li")));
+show("Pasta");
+$("track").innerHTML=[["Amuse","화덕 포카치아","올리브오일과 로즈마리"],["Antipasto","부라타와 토마토","바질 오일, 말돈 소금"],["Primo","트러플 탈리아텔레","블랙 트러플, 숙성 치즈"],["Primo","시금치 라비올리","리코타, 세이지 버터"],["Secondo","화덕 한우 채끝","구운 제철 채소"],["Dolce","티라미수","에스프레소, 마스카포네"]].map(([a,b,c])=>`<div class="step"><span class="serif">${a}</span><b>${b}</b><span>${c}</span></div>`).join("");
+$("gal").innerHTML=[["g-room.jpg","햇살 드는 메인 홀"],["g-kitchen.jpg","셰프가 마무리하는 오픈 키친"],["g-table.jpg","창가 2인석"],["g-bar.jpg","와인잔이 놓인 바 테이블"],["g-pasta.jpg","아침마다 뽑는 생면"]].map(([s,c])=>`<figure><img src="https://lee23298729-cmd.github.io/orzo-bistro/images/${s}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("");
+const wk=["일","월","화","수","목","금","토"];
+const today=new Date();today.setHours(0,0,0,0);
+const days=[...Array(10)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const times=["11:30","12:00","12:30","13:00","13:30","17:30","18:00","18:30","19:00","19:30","20:00","20:30"];
+const full=(d,t)=>((d.getDate()*7+times.indexOf(t)*3)%5===0);
+let st={d:days.find(d=>d.getDay()!==1),t:null,p:2};
+const fmt=d=>`${d.getMonth()+1}월 ${d.getDate()}일 (${wk[d.getDay()]})`;
+const render=()=>{
+  $("mon").textContent=`${st.d.getFullYear()}년 ${st.d.getMonth()+1}월`;
+  $("days").innerHTML=days.map((d,i)=>`<button class="chip" data-i="${i}" aria-pressed="${+d===+st.d}" ${d.getDay()===1?"disabled title='월요일 휴무'":""}><small>${i===0?"오늘":wk[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("");
+  const now=new Date();
+  $("slots").innerHTML=times.map(t=>{const [h,m]=t.split(":");const past=+st.d===+today&&(h*60+ +m)<=now.getHours()*60+now.getMinutes();const off=past||full(st.d,t);return `<button class="slot" data-t="${t}" aria-pressed="${st.t===t}" ${off?"disabled":""}>${t}</button>`}).join("");
+  if(st.t&&$("slots").querySelector(`[data-t="${st.t}"]`).disabled)st.t=null;
+  $("ppl").textContent=st.p+"명";
+  $("sum").textContent=`${fmt(st.d)} ${st.t||"시간 선택"} · ${st.p}명`;
+};
+$("days").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b&&!b.disabled){st.d=days[b.dataset.i];render()}});
+$("slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(b&&!b.disabled){st.t=b.dataset.t;render()}});
+$("minus").onclick=()=>{st.p=Math.max(1,st.p-1);render()};
+$("plus").onclick=()=>{st.p=Math.min(6,st.p+1);render()};
+$("go").onclick=()=>{
+  const m=$("msg"),nm=$("nm").value.trim(),ph=$("ph").value.trim();
+  if(!st.t){m.className="msg err";m.textContent="방문 시간을 선택해 주세요.";return}
+  if(!nm||!/^[0-9\-\s]{9,14}$/.test(ph)){m.className="msg err";m.textContent="이름과 연락처를 정확히 입력해 주세요.";return}
+  m.className="msg ok";m.textContent=`${nm}님, ${fmt(st.d)} ${st.t} ${st.p}명 예약 요청이 접수되었습니다. (포트폴리오 예시 화면으로 실제 예약은 전송되지 않습니다.)`;
+};
+render();
+const hrs=[["월요일","휴무"],["화요일","11:30 - 22:00"],["수요일","11:30 - 22:00"],["목요일","11:30 - 22:00"],["금요일","11:30 - 23:00"],["토요일","11:30 - 23:00"],["일요일","11:30 - 21:00"]];
+const ti=(new Date().getDay()+6)%7;
+$("hours").innerHTML=hrs.map(([d,h],i)=>`<div class="${i===ti?"today":""}"><span>${d}${i===ti?" (오늘)":""}</span><span>${h}</span></div>`).join("");
+const h=$("ht");const cs=[];[...h.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const s=document.createElement("span");s.className="ch";s.setAttribute("aria-hidden","true");s.textContent=c;cs.push(s);f.appendChild(s)});n.replaceWith(f)});
+const cur=document.createElement("span");cur.className="cur";cur.setAttribute("aria-hidden","true");h.insertBefore(cur,cs[0]);
+let k=0;const tick=()=>{const s=cs[k++];s.classList.add("on");s.after(cur);if(k<cs.length)setTimeout(tick,s.textContent===","?380:120);else setTimeout(()=>cur.remove(),2400)};setTimeout(tick,500);
+}
+</script>
+</body>
+</html>

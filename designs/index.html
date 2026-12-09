@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>디자인 모음 | pagemate82</title>
+<meta name="theme-color" content="#f1f6f4">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f1f6f4;--paper:#fff;--ink:#0b221d;--soft:#3a4d47;--faint:#5c6e68;--line:#d4e2dc;--ac:#17704f;--tint:#dcefe7;--forest:#0f2d26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.22;font-weight:800}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4.5vw,18px)}
+header{position:sticky;top:0;z-index:5;background:rgba(241,246,244,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Plus Jakarta Sans",Pretendard,sans-serif;letter-spacing:-.02em}.logo img{width:30px;height:30px}
+.kbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:99px;background:#fee500;color:#191600;font-weight:700;font-size:14.5px}
+.hero{padding:clamp(48px,7vw,96px) 0 28px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--ac)}
+.hero h1{font-size:clamp(32px,5vw,58px);margin:14px 0 18px}
+.hero p{color:var(--soft);font-size:17px;max-width:38em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px;color:var(--soft);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--forest);color:#fff;font-weight:800;font-size:13px;margin-bottom:10px}
+.steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.note{margin-top:18px;font-size:13.5px;color:var(--faint)}
+.chips{position:sticky;top:64px;z-index:4;background:var(--bg);padding:14px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;font:inherit;font-size:14.5px;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--soft);border-radius:99px;padding:8px 16px;cursor:pointer}
+.chips button.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding:10px 0 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:130px}
+.card[hidden]{display:none}
+.vis{position:relative;display:block;background:linear-gradient(160deg,#e3eee9,#cfe0d8);padding:28px 64px 34px 26px}
+.pc{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(11,34,29,.45)}
+.bar{height:20px;background:#eef2f0;display:flex;gap:5px;align-items:center;padding:0 9px}.bar i{width:7px;height:7px;border-radius:50%;background:#c9d6d0}
+.scr{position:relative;aspect-ratio:16/10;overflow:hidden}.scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+.mo{position:absolute;right:20px;bottom:18px;width:23%;border:5px solid #0b221d;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.mo .scr{aspect-ratio:390/844}
+.scr.live iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+.body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.top{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.no{font:800 13px "Plus Jakarta Sans",sans-serif;background:var(--tint);color:var(--ac);padding:4px 10px;border-radius:99px}
+.biz{color:var(--faint);font-weight:600}
+.card h3{font-size:25px}
+.scope{font-size:14.5px;color:var(--ac);font-weight:700;margin-top:-6px}
+.mood{color:var(--soft)}
+.sw{list-style:none;padding:0;margin:4px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw li{font-size:12.5px;line-height:1.35}.sw span{display:block;height:38px;border-radius:9px;border:1px solid rgba(0,0,0,.08);margin-bottom:6px}
+.sw b{display:block;font-weight:700}.sw code{color:var(--faint);font:12px ui-monospace,Menlo,monospace}
+dl{display:grid;grid-template-columns:44px 1fr;gap:6px 12px;margin:4px 0 0;font-size:14.5px}dt{color:var(--faint);font-weight:700}dd{margin:0}
+.lay{margin:0;padding-left:16px}.lay li{margin:1px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--soft);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;background:var(--forest);color:#fff;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.deliver{padding:56px 0 20px}.deliver h2{font-size:clamp(26px,3.4vw,38px);margin:12px 0 10px}.deliver>p{color:var(--soft)}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.dg figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}.dg img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e6eeea;padding:12px}
+.dg figcaption{padding:10px 14px;font-size:14px;color:var(--soft);font-weight:600}
+.end{margin:56px 0 64px;background:var(--forest);color:#fff;border-radius:24px;padding:clamp(32px,5vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end h2{font-size:clamp(24px,3.2vw,36px)}.end p{color:#b9d2c8;margin-top:8px}
+footer{padding:0 0 40px;color:var(--faint);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.dg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.vis{padding:18px 48px 24px 16px}.mo{right:12px;bottom:12px;border-width:4px;border-radius:14px}.body{padding:20px}.card h3{font-size:22px}.steps li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;padding:14px 16px}.steps li::before{margin:0;grid-row:span 2}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/"><img src="/mark.svg" alt="">pagemate82</a><a class="kbtn" href="https://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카톡 문의</a></div></header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">DESIGN COLLECTION</p>
+<h1>이런 느낌, 어떠세요?</h1>
+<p>pagemate82가 직접 만든 디자인을 한곳에 모았습니다. 마음에 드는 번호를 알려 주시면 그 색과 구성을 바탕으로 가게에 맞게 다시 만들어 드립니다. 업종이 달라도 괜찮습니다.</p>
+<ol class="steps">
+<li><b>번호 고르기</b>마음에 드는 디자인 번호를 카톡으로 보내 주세요. 두세 개 섞어도 됩니다.</li>
+<li><b>시안 5개 받기</b>고른 느낌을 바탕으로 우리 가게 첫 화면 시안을 5개 만들어 한 장씩 보내 드립니다.</li>
+<li><b>골라서 제작</b>시안 번호를 고르시면 그대로 홈페이지를 완성합니다.</li>
+</ol>
+<p class="note">모든 예시는 가상의 가게로 만든 디자인입니다. 가게 이름, 메뉴, 가격, 문구는 예시이며 실제 매장이 아닙니다.</p>
+</section>
+<nav class="chips" aria-label="업종 필터"><button class="on" data-f="all">전체</button><button data-f="food">음식 · 카페</button><button data-f="edu">교육</button><button data-f="beauty">뷰티 · 운동</button><button data-f="shop">수리 · 판매</button><button data-f="flower">꽃 · 소매</button></nav>
+<section class="grid">
+<article class="card" id="no01" data-cat="food">
+<a class="vis" href="https://lee23298729-cmd.github.io/ongyeol-coffee/" target="_blank" rel="noopener" aria-label="온결 커피 로스터스 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/cafe3-pc.jpg" alt="온결 커피 로스터스 PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/cafe3-mo.jpg" alt="온결 커피 로스터스 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.01</span><span class="biz">카페 · 로스터리</span></div>
+<h3>온결 커피 로스터스</h3>
+<p class="scope">3페이지 (홈, 메뉴, 방문·예약)</p>
+<p class="mood">어두운 로스팅 톤 위에 명조 제목. 사진이 먼저 말하는 차분한 카페.</p>
+<ul class="sw"><li><span style="background:#2b1b14"></span><b>로스트</b><code>#2b1b14</code></li><li><span style="background:#b8332a"></span><b>체리</b><code>#b8332a</code></li><li><span style="background:#f6efe7"></span><b>크림</b><code>#f6efe7</code></li><li><span style="background:#fbf8f4"></span><b>바탕</b><code>#fbf8f4</code></li></ul>
+<dl><dt>글꼴</dt><dd>나눔명조 + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>화면 가득 사진 위에 한 글자씩 나타나는 제목</li><li>탭으로 바뀌는 메뉴판, 이번 주 원두</li><li>방문, 지도, 예약 안내를 따로 한 페이지로</li></ul></dd></dl>
+<div class="tags"><em>사진 중심</em><em>어두운 첫 화면</em></div>
+<div class="acts"><a class="btn" href="https://lee23298729-cmd.github.io/ongyeol-coffee/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/cafe3-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no02" data-cat="food">
+<a class="vis" href="archive/ongyeol-1p/" target="_blank" rel="noopener" aria-label="온결 커피 1페이지판 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/cafe1-pc.jpg" alt="온결 커피 1페이지판 PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/cafe1-mo.jpg" alt="온결 커피 1페이지판 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.02</span><span class="biz">카페</span></div>
+<h3>온결 커피 1페이지판</h3>
+<p class="scope">1페이지</p>
+<p class="mood">같은 브랜드를 한 페이지에 담은 버전. 첫 화면 아래 숫자 세 개로 가게 특징을 보여 줍니다.</p>
+<ul class="sw"><li><span style="background:#2b1b14"></span><b>로스트</b><code>#2b1b14</code></li><li><span style="background:#b8332a"></span><b>체리</b><code>#b8332a</code></li><li><span style="background:#f6efe7"></span><b>크림</b><code>#f6efe7</code></li><li><span style="background:#ffffff"></span><b>흰 바탕</b><code>#ffffff</code></li></ul>
+<dl><dt>글꼴</dt><dd>나눔명조 + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>흰 상단 메뉴, 사진 위 큰 제목과 숫자 3개</li><li>메뉴, 원두, 공간, 오시는 길을 한 번에 스크롤</li><li>오른쪽 위 고정 자리 예약 버튼</li></ul></dd></dl>
+<div class="tags"><em>사진 중심</em><em>1페이지</em></div>
+<div class="acts"><a class="btn" href="archive/ongyeol-1p/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/cafe1-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no03" data-cat="edu">
+<a class="vis" href="/portfolio/yunseul-academy/" target="_blank" rel="noopener" aria-label="윤슬 수학영어학원 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr live" data-w="1280"><iframe src="/portfolio/yunseul-academy/" title="윤슬 수학영어학원 PC 화면" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div><div class="mo"><div class="scr live" data-w="390"><iframe src="/portfolio/yunseul-academy/" title="윤슬 수학영어학원 폰 화면" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.03</span><span class="biz">학원 · 교육</span></div>
+<h3>윤슬 수학영어학원</h3>
+<p class="scope">6페이지 (홈, 소개, 수업, 성과, 공지, 상담)</p>
+<p class="mood">네이비와 코랄의 또렷한 대비, 굵은 제목. 학부모가 믿고 상담을 신청하게 만드는 구성.</p>
+<ul class="sw"><li><span style="background:#13235b"></span><b>네이비</b><code>#13235b</code></li><li><span style="background:#ff6b4a"></span><b>코랄</b><code>#ff6b4a</code></li><li><span style="background:#ffc93c"></span><b>선</b><code>#ffc93c</code></li><li><span style="background:#f5f7fc"></span><b>바탕</b><code>#f5f7fc</code></li></ul>
+<dl><dt>글꼴</dt><dd>Black Han Sans + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>학생 사진과 굵은 제목의 첫 화면</li><li>학년별 수업 과정, 관리 방식 페이지</li><li>상담 신청 폼과 오시는 길</li></ul></dd></dl>
+<div class="tags"><em>사진 중심</em><em>페이지 많음</em></div>
+<div class="acts"><a class="btn" href="/portfolio/yunseul-academy/" target="_blank" rel="noopener">사이트 열어 보기</a></div>
+</div></article>
+<article class="card" id="no04" data-cat="food">
+<a class="vis" href="https://lee23298729-cmd.github.io/orzo-bistro/" target="_blank" rel="noopener" aria-label="비스트로 오르조 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/orzo6-pc.jpg" alt="비스트로 오르조 PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/orzo6-mo.jpg" alt="비스트로 오르조 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.04</span><span class="biz">레스토랑</span></div>
+<h3>비스트로 오르조</h3>
+<p class="scope">6페이지 (홈, 메뉴, 코스, 이야기, 갤러리, 예약)</p>
+<p class="mood">흰 바탕에 토마토 레드 포인트, 세리프 이탤릭. 밝고 경쾌한 레스토랑.</p>
+<ul class="sw"><li><span style="background:#d2412c"></span><b>토마토</b><code>#d2412c</code></li><li><span style="background:#5d6b3b"></span><b>올리브</b><code>#5d6b3b</code></li><li><span style="background:#fbf3e8"></span><b>크림</b><code>#fbf3e8</code></li><li><span style="background:#1d1c1a"></span><b>잉크</b><code>#1d1c1a</code></li></ul>
+<dl><dt>글꼴</dt><dd>DM Serif Display + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>아치형 대표 사진과 회전 배지</li><li>흐르는 메뉴 이름 띠</li><li>사진에 마우스를 올리면 부드럽게 확대</li></ul></dd></dl>
+<div class="tags"><em>사진 중심</em><em>밝은 톤</em></div>
+<div class="acts"><a class="btn" href="https://lee23298729-cmd.github.io/orzo-bistro/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/orzo6-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no05" data-cat="food">
+<a class="vis" href="archive/orzo-1p/" target="_blank" rel="noopener" aria-label="오르조 1페이지판 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/orzo1-pc.jpg" alt="오르조 1페이지판 PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/orzo1-mo.jpg" alt="오르조 1페이지판 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.05</span><span class="biz">레스토랑</span></div>
+<h3>오르조 1페이지판</h3>
+<p class="scope">1페이지</p>
+<p class="mood">큰 제목 아래 사진 세 장을 모자이크로. 한 페이지로 끝나는 레스토랑.</p>
+<ul class="sw"><li><span style="background:#d2412c"></span><b>토마토</b><code>#d2412c</code></li><li><span style="background:#5d6b3b"></span><b>올리브</b><code>#5d6b3b</code></li><li><span style="background:#ffffff"></span><b>흰 바탕</b><code>#ffffff</code></li><li><span style="background:#1d1c1a"></span><b>잉크</b><code>#1d1c1a</code></li></ul>
+<dl><dt>글꼴</dt><dd>DM Serif Display + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>제목과 사진 모자이크 첫 화면</li><li>메뉴, 코스, 공간, 예약이 한 페이지</li><li>예약 폼과 오시는 길로 마무리</li></ul></dd></dl>
+<div class="tags"><em>사진 중심</em><em>1페이지</em></div>
+<div class="acts"><a class="btn" href="archive/orzo-1p/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/orzo1-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no06" data-cat="beauty">
+<a class="vis" href="https://lee23298729-cmd.github.io/salon-ciel/" target="_blank" rel="noopener" aria-label="살롱 시엘 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/salon-pc.jpg" alt="살롱 시엘 PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/salon-mo.jpg" alt="살롱 시엘 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.06</span><span class="biz">미용실</span></div>
+<h3>살롱 시엘</h3>
+<p class="scope">1페이지</p>
+<p class="mood">리넨과 모카의 부드러운 중간톤, 얇은 세리프. 조용한 예약제 살롱.</p>
+<ul class="sw"><li><span style="background:#8a6a52"></span><b>모카</b><code>#8a6a52</code></li><li><span style="background:#f1ece6"></span><b>리넨</b><code>#f1ece6</code></li><li><span style="background:#e3d6c6"></span><b>샌드</b><code>#e3d6c6</code></li><li><span style="background:#2a211c"></span><b>잉크</b><code>#2a211c</code></li></ul>
+<dl><dt>글꼴</dt><dd>Noto Serif KR + Cormorant Garamond</dd><dt>구성</dt><dd><ul class="lay"><li>사진 없이 그린 아치 창 일러스트</li><li>시술 가격을 전부 보여 주는 표</li><li>네이버 예약 버튼 중심</li></ul></dd></dl>
+<div class="tags"><em>사진 없이 가능</em><em>중간 톤</em></div>
+<div class="acts"><a class="btn" href="https://lee23298729-cmd.github.io/salon-ciel/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/salon-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no07" data-cat="shop">
+<a class="vis" href="https://lee23298729-cmd.github.io/bareun-laptop/" target="_blank" rel="noopener" aria-label="바른노트북 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/laptop-pc.jpg" alt="바른노트북 PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/laptop-mo.jpg" alt="바른노트북 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.07</span><span class="biz">노트북 수리 · 중고 판매</span></div>
+<h3>바른노트북</h3>
+<p class="scope">1페이지</p>
+<p class="mood">네이비와 그린, 진단 리포트 모양 카드. 견적이 투명해 보이는 정비소 느낌.</p>
+<ul class="sw"><li><span style="background:#132a4a"></span><b>네이비</b><code>#132a4a</code></li><li><span style="background:#14a37f"></span><b>그린</b><code>#14a37f</code></li><li><span style="background:#eef2f7"></span><b>클라우드</b><code>#eef2f7</code></li><li><span style="background:#fee500"></span><b>카카오</b><code>#fee500</code></li></ul>
+<dl><dt>글꼴</dt><dd>Pretendard + IBM Plex Mono</dd><dt>구성</dt><dd><ul class="lay"><li>진단 리포트 카드가 있는 첫 화면</li><li>증상별 안내, 부품비 포함 가격표, 중고 재고</li><li>카톡으로 사진 보내고 견적 받기</li></ul></dd></dl>
+<div class="tags"><em>사진 없이 가능</em><em>밝은 톤</em></div>
+<div class="acts"><a class="btn" href="https://lee23298729-cmd.github.io/bareun-laptop/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/laptop-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no08" data-cat="flower">
+<a class="vis" href="samples/bomgyeol/" target="_blank" rel="noopener" aria-label="봄결 꽃방 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/bom-pc.jpg" alt="봄결 꽃방 PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/bom-mo.jpg" alt="봄결 꽃방 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.08</span><span class="biz">꽃집</span></div>
+<h3>봄결 꽃방</h3>
+<p class="scope">1페이지</p>
+<p class="mood">크림 바탕에 세이지와 테라코타, 바탕체 제목. 손으로 쓴 듯 따뜻한 꽃집.</p>
+<ul class="sw"><li><span style="background:#8aa38b"></span><b>세이지</b><code>#8aa38b</code></li><li><span style="background:#b4553a"></span><b>테라코타</b><code>#b4553a</code></li><li><span style="background:#f6f1e6"></span><b>크림</b><code>#f6f1e6</code></li><li><span style="background:#23352b"></span><b>포레스트</b><code>#23352b</code></li></ul>
+<dl><dt>글꼴</dt><dd>고운바탕 + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>그린 꽃다발 일러스트 첫 화면</li><li>예산으로 고르는 꽃다발 가격</li><li>카톡 예약과 전화 버튼</li></ul></dd></dl>
+<div class="tags"><em>사진 없이 가능</em><em>따뜻한 톤</em></div>
+<div class="acts"><a class="btn" href="samples/bomgyeol/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/bom-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no09" data-cat="beauty">
+<a class="vis" href="samples/sum-pilates/" target="_blank" rel="noopener" aria-label="숨 필라테스 시안 A 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/pila-pc.jpg" alt="숨 필라테스 시안 A PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/pila-mo.jpg" alt="숨 필라테스 시안 A 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.09</span><span class="biz">필라테스</span></div>
+<h3>숨 필라테스 시안 A</h3>
+<p class="scope">첫 화면 시안 (디자인만)</p>
+<p class="mood">스톤 그레이와 애프리콧, 숨 쉬는 원 그래픽. 왼쪽 정렬의 깔끔한 구성.</p>
+<ul class="sw"><li><span style="background:#d9714a"></span><b>애프리콧</b><code>#d9714a</code></li><li><span style="background:#f2efea"></span><b>스톤</b><code>#f2efea</code></li><li><span style="background:#1c2738"></span><b>잉크</b><code>#1c2738</code></li><li><span style="background:#dfe4ea"></span><b>미스트</b><code>#dfe4ea</code></li></ul>
+<dl><dt>글꼴</dt><dd>Instrument Serif + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>왼쪽 문구, 오른쪽 원형 그래픽</li><li>체험 수업 버튼 강조</li><li>수업료, 정원, 강사 정보 3칸</li></ul></dd></dl>
+<div class="tags"><em>사진 없이 가능</em><em>시안</em></div>
+<div class="acts"><a class="btn" href="samples/sum-pilates/" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/pila-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+<article class="card" id="no10" data-cat="beauty">
+<a class="vis" href="samples/sum-pilates/hero-b.html" target="_blank" rel="noopener" aria-label="숨 필라테스 시안 B 열기"><div class="pc"><div class="bar"><i></i><i></i><i></i></div><div class="scr"><img src="shots/pilb-pc.jpg" alt="숨 필라테스 시안 B PC 첫 화면" loading="lazy" width="1200" height="750"></div></div><div class="mo"><div class="scr"><img src="shots/pilb-mo.jpg" alt="숨 필라테스 시안 B 폰 첫 화면" loading="lazy" width="480" height="1039"></div></div></a>
+<div class="body">
+<div class="top"><span class="no">No.10</span><span class="biz">필라테스</span></div>
+<h3>숨 필라테스 시안 B</h3>
+<p class="scope">첫 화면 시안 (디자인만)</p>
+<p class="mood">같은 색과 글꼴을 가운데 정렬로. 문구 하나에 집중하는 첫 화면.</p>
+<ul class="sw"><li><span style="background:#d9714a"></span><b>애프리콧</b><code>#d9714a</code></li><li><span style="background:#f2efea"></span><b>스톤</b><code>#f2efea</code></li><li><span style="background:#1c2738"></span><b>잉크</b><code>#1c2738</code></li><li><span style="background:#dfe4ea"></span><b>미스트</b><code>#dfe4ea</code></li></ul>
+<dl><dt>글꼴</dt><dd>Instrument Serif + Pretendard</dd><dt>구성</dt><dd><ul class="lay"><li>가운데 큰 제목과 배경 원</li><li>버튼 두 개를 나란히</li><li>아래쪽 정보 띠</li></ul></dd></dl>
+<div class="tags"><em>사진 없이 가능</em><em>시안</em></div>
+<div class="acts"><a class="btn" href="samples/sum-pilates/hero-b.html" target="_blank" rel="noopener">사이트 열어 보기</a><a class="btn ghost" href="shots/pilb-mofull.jpg" target="_blank" rel="noopener">폰 화면 전체 이미지</a></div>
+</div></article>
+</section>
+<section class="deliver" id="deliver">
+<p class="eyebrow">DESIGN ONLY</p>
+<h2>디자인만 맡기시면 이렇게 받습니다</h2>
+<p>숨 필라테스(No.09, 10) 예시. 첫 화면 시안과 함께 색, 글꼴 가이드와 SNS용 이미지를 파일로 드립니다.</p>
+<div class="dg"><figure><img src="shots/pilates-hero-a.jpg" alt="숨 필라테스 첫 화면 시안" loading="lazy"><figcaption>첫 화면 시안</figcaption></figure><figure><img src="shots/pilates-guide.jpg" alt="숨 필라테스 디자인 가이드 (색, 글꼴)" loading="lazy"><figcaption>디자인 가이드 (색, 글꼴)</figcaption></figure><figure><img src="shots/pilates-feed-1.jpg" alt="숨 필라테스 인스타 피드" loading="lazy"><figcaption>인스타 피드</figcaption></figure><figure><img src="shots/pilates-feed-2.jpg" alt="숨 필라테스 인스타 피드" loading="lazy"><figcaption>인스타 피드</figcaption></figure><figure><img src="shots/pilates-story.jpg" alt="숨 필라테스 스토리" loading="lazy"><figcaption>스토리</figcaption></figure><figure><img src="shots/pilates-banner.jpg" alt="숨 필라테스 배너" loading="lazy"><figcaption>배너</figcaption></figure></div>
+</section>
+<section class="end"><div><h2>번호 하나면 시작할 수 있습니다</h2><p>카톡으로 "No.03 느낌으로" 처럼 보내 주세요. 결제 전 무료 구성안을 먼저 드립니다.</p></div><a class="kbtn" href="https://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카톡으로 번호 보내기</a></section>
+</main>
+<footer><div class="wrap">pagemate82 · <a href="/">pagemate82.com</a></div></footer>
+<script>
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.card').forEach(c=>c.hidden=f!=='all'&&c.dataset.cat!==f)});
+(()=>{const fit=()=>document.querySelectorAll('.scr.live').forEach(s=>{const f=s.querySelector('iframe'),w=+s.dataset.w,k=s.clientWidth/w;if(!k)return;f.style.width=w+'px';f.style.height=Math.ceil(s.clientHeight/k)+'px';f.style.transform=`scale(${k})`});addEventListener('resize',fit);fit();setTimeout(fit,600)})();
+</script>
+</body>
+</html>

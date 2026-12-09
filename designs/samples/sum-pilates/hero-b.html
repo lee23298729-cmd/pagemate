@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨 필라테스 | 범계 1:1 필라테스, 체험 수업</title>
+<meta name="description" content="범계역 앞 1:1, 소그룹 필라테스. 첫 수업 전 체형, 통증 상담 20분 무료. 담당 강사 고정, 최대 4명.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VOICE   몸을 처음 맡기는 사람에게 차분하게 설명하는 상담실 같은 사이트
+   IDEA    숨이 들고 나는 동심원과 리포머 스프링의 부드러운 곡선
+   PICTURE 밝은 돌색 바탕 오른쪽에 천천히 커졌다 작아지는 남색 동심원, 왼쪽에 큰 제목과 살구색 예약 버튼
+   COLOUR  돌색 #f2efea 바탕, 남색 잉크 #1c2738 글자와 띠, 안개 #dfe4ea 면, 살구 #d9714a 강조 하나, 회색 #5f6776 보조
+   TYPE    Pretendard 700 제목 + Pretendard 본문, 숫자와 영문 포인트 Instrument Serif 이탤릭
+   LAYOUT  첫 화면 2단, 장점 3열, 가격 리스트, 체험 흐름 타임라인, 강사 2단, 위치 2단; 폰은 1단 */
+:root{--stone:#f2efea;--paper:#fbfaf7;--ink:#1c2738;--gray:#5f6776;--mist:#dfe4ea;--apricot:#d9714a;--line:#e2ded6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1.14}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.28}
+h3{font-size:20px;line-height:1.4;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,9vw,128px) 0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--apricot)}
+.gray{color:var(--gray)}
+.head{max-width:640px;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent}
+.pri{background:var(--apricot);color:var(--ink)}
+.sec{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+
+.nav .wrap{display:flex;align-items:center;gap:30px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.nav nav{display:flex;gap:28px;font-size:15px;color:var(--gray)}
+.nav nav a{text-decoration:none}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+
+.hero{padding:clamp(32px,5vw,64px) 0 0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{margin:18px 0 24px}
+.hero .lead{font-size:clamp(17px,1.4vw,19px);color:var(--gray);max-width:29em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.rings{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:end}
+.rings svg{width:100%;height:100%;animation:breathe 8s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.rings .cap{position:absolute;left:0;bottom:8%;font-size:22px;color:var(--gray)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.facts div{padding:24px 0 28px}
+.facts div+div{padding-left:28px;border-left:1px solid var(--line)}
+.facts b{display:block;font-size:30px;letter-spacing:-.03em}
+.facts span{font-size:15px;color:var(--gray)}
+
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border-radius:20px;padding:30px 30px 34px;position:relative;overflow:hidden}
+.card .n{font-size:56px;line-height:1;color:var(--apricot);display:block;margin-bottom:26px}
+.card svg{position:absolute;right:-10px;top:18px;width:150px;height:60px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--gray);font-size:16px}
+
+.price{background:var(--paper)}
+.list{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 4px;border-bottom:1px solid var(--line)}
+.row h3{font-size:21px}
+.row p{font-size:15.5px;color:var(--gray);margin-top:4px}
+.row .won{font-size:26px;font-weight:700;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.row .won small{display:block;font-size:14px;font-weight:500;color:var(--gray);letter-spacing:0}
+.row.trial{margin:14px 0;padding:28px 26px;border:1.5px solid var(--apricot);border-radius:16px;background:color-mix(in srgb,var(--apricot) 7%,var(--paper))}
+.row.trial .won{color:var(--apricot)}
+.tagline{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--apricot);color:var(--ink);vertical-align:4px;letter-spacing:0}
+.fine{margin-top:22px;font-size:14.5px;color:var(--gray)}
+
+.flow{background:var(--ink);color:var(--stone)}
+.flow .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
+.flow .eyebrow{color:#f0a283}
+.steps{list-style:none;margin:40px 0 0;padding:0;border-left:1.5px solid rgba(242,239,234,.25)}
+.steps li{position:relative;padding:0 0 30px 34px}
+.steps li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #f0a283}
+.steps h3{font-size:19px}
+.steps p{color:#b9c0cc;font-size:16px}
+.big{font-size:clamp(120px,16vw,220px);line-height:.9;color:#f0a283;text-align:center}
+.big small{display:block;font-family:Pretendard,sans-serif;font-style:normal;font-size:17px;color:#b9c0cc;margin-top:18px}
+
+.coach .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:24px;background:var(--mist);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo svg{width:80%}
+.photo span{position:absolute;bottom:18px;left:20px;font-size:13px;color:var(--gray);background:var(--paper);padding:4px 12px;border-radius:999px}
+blockquote{margin:22px 0 0;font-size:clamp(22px,2.2vw,28px);line-height:1.5;font-weight:600;letter-spacing:-.03em}
+.ph{margin-top:28px;display:grid;gap:10px}
+.ph i{display:block;height:14px;border-radius:7px;background:var(--mist)}
+
+.visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.addr{font-size:19px;font-weight:600;margin:18px 0 22px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:16px}
+.hrs dt{color:var(--gray)}
+.hrs dd{margin:0;font-variant-numeric:tabular-nums}
+.map{aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:var(--paper)}
+.map svg{width:100%;height:100%}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:14.5px;color:var(--gray)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(prefers-reduced-motion:reduce){.rings svg{animation:none}}
+@media(max-width:960px){
+  .hero .grid,.flow .grid,.coach .grid,.visit .grid{grid-template-columns:minmax(0,1fr)}
+  .rings{max-width:380px;justify-self:center;margin-top:8px}
+  .why{grid-template-columns:minmax(0,1fr)}
+  .big{text-align:left}
+  .photo{max-width:420px}
+}
+@media(max-width:720px){
+  .nav nav{display:none}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .facts div{padding:16px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .facts b{font-size:22px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row .won{text-align:left}
+  .cta .btn{flex:1 1 100%}
+  .rings .cap{display:none}
+}
+
+.heroB{position:relative;min-height:calc(900px - 76px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:40px 20px 120px}
+.heroB .bg{position:absolute;left:50%;top:46%;width:min(1100px,150vw);aspect-ratio:1;transform:translate(-50%,-50%)}
+.heroB .in{position:relative;max-width:760px}
+.heroB h1{font-size:clamp(48px,7vw,104px);margin:22px 0 26px;line-height:1.08}
+.heroB .lead{color:var(--gray);font-size:19px;max-width:30em;margin:0 auto}
+.heroB .cta{justify-content:center}
+.heroB .strip{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:40px;padding:22px;border-top:1px solid var(--line);font-size:15px;color:var(--gray);background:color-mix(in srgb,var(--stone) 85%,transparent)}
+.heroB .strip b{color:var(--ink);margin-right:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 28 28"><g fill="none" stroke="#1c2738" stroke-width="1.6"><circle cx="14" cy="14" r="12.5"/><circle cx="14" cy="14" r="8"/></g><circle cx="14" cy="14" r="3.5" fill="#d9714a"/></symbol>
+  <symbol id="spring" viewBox="0 0 150 60"><path d="M0 40c12-28 24-28 30 0s18 28 30 0 18-28 30 0 18 28 30 0 18-28 30 0" fill="none" stroke="#dfe4ea" stroke-width="2"/></symbol>
+</defs></svg><header class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg aria-hidden="true"><use href="#mark"/></svg>숨 필라테스</a>
+  <nav><a href="#">숨이 다른 점</a><a href="#">수업과 가격</a><a href="#">체험 수업</a><a href="#">강사</a><a href="#">오시는 길</a></nav>
+  <a class="btn pri" href="#">체험 수업 예약</a>
+</div></header>
+<section class="heroB">
+  <svg class="bg" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#1c2738"><circle cx="200" cy="200" r="196" opacity=".07"/><circle cx="200" cy="200" r="160" opacity=".1"/><circle cx="200" cy="200" r="124" opacity=".14"/><circle cx="200" cy="200" r="88" opacity=".2"/></g><circle cx="200" cy="4" r="3" fill="#d9714a"/></svg>
+  <div class="in">
+    <span class="eyebrow">범계역 앞 1:1 필라테스</span>
+    <h1>숨부터 다시<br>쉬는 <span class="it" style="font-weight:400;color:var(--apricot)">50</span>분</h1>
+    <p class="lead">첫 수업 전에 20분 동안 체형과 통증부터 봅니다. 그다음에 움직입니다.</p>
+    <div class="cta"><a class="btn pri" href="#">체험 수업 예약</a><a class="btn sec" href="#">전화 상담</a></div>
+  </div>
+  <div class="strip"><span><b>30,000원</b>체험 수업 1회</span><span><b>최대 4명</b>소그룹 정원</span><span><b>강사 고정</b>처음부터 끝까지</span></div>
+</section>
+</body></html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨 필라테스 | 범계 1:1 필라테스, 체험 수업</title>
+<meta name="description" content="범계역 앞 1:1, 소그룹 필라테스. 첫 수업 전 체형, 통증 상담 20분 무료. 담당 강사 고정, 최대 4명.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* VOICE   몸을 처음 맡기는 사람에게 차분하게 설명하는 상담실 같은 사이트
+   IDEA    숨이 들고 나는 동심원과 리포머 스프링의 부드러운 곡선
+   PICTURE 밝은 돌색 바탕 오른쪽에 천천히 커졌다 작아지는 남색 동심원, 왼쪽에 큰 제목과 살구색 예약 버튼
+   COLOUR  돌색 #f2efea 바탕, 남색 잉크 #1c2738 글자와 띠, 안개 #dfe4ea 면, 살구 #d9714a 강조 하나, 회색 #5f6776 보조
+   TYPE    Pretendard 700 제목 + Pretendard 본문, 숫자와 영문 포인트 Instrument Serif 이탤릭
+   LAYOUT  첫 화면 2단, 장점 3열, 가격 리스트, 체험 흐름 타임라인, 강사 2단, 위치 2단; 폰은 1단 */
+:root{--stone:#f2efea;--paper:#fbfaf7;--ink:#1c2738;--gray:#5f6776;--mist:#dfe4ea;--apricot:#d9714a;--line:#e2ded6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.75 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,76px);line-height:1.14}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.28}
+h3{font-size:20px;line-height:1.4;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding:clamp(72px,9vw,128px) 0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--apricot)}
+.gray{color:var(--gray)}
+.head{max-width:640px;margin-bottom:clamp(36px,5vw,60px)}
+.head h2{margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid transparent}
+.pri{background:var(--apricot);color:var(--ink)}
+.sec{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+
+.nav .wrap{display:flex;align-items:center;gap:30px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo svg{width:28px;height:28px}
+.nav nav{display:flex;gap:28px;font-size:15px;color:var(--gray)}
+.nav nav a{text-decoration:none}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+
+.hero{padding:clamp(32px,5vw,64px) 0 0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{margin:18px 0 24px}
+.hero .lead{font-size:clamp(17px,1.4vw,19px);color:var(--gray);max-width:29em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.rings{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;justify-self:end}
+.rings svg{width:100%;height:100%;animation:breathe 8s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.rings .cap{position:absolute;left:0;bottom:8%;font-size:22px;color:var(--gray)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.facts div{padding:24px 0 28px}
+.facts div+div{padding-left:28px;border-left:1px solid var(--line)}
+.facts b{display:block;font-size:30px;letter-spacing:-.03em}
+.facts span{font-size:15px;color:var(--gray)}
+
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border-radius:20px;padding:30px 30px 34px;position:relative;overflow:hidden}
+.card .n{font-size:56px;line-height:1;color:var(--apricot);display:block;margin-bottom:26px}
+.card svg{position:absolute;right:-10px;top:18px;width:150px;height:60px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--gray);font-size:16px}
+
+.price{background:var(--paper)}
+.list{border-top:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 4px;border-bottom:1px solid var(--line)}
+.row h3{font-size:21px}
+.row p{font-size:15.5px;color:var(--gray);margin-top:4px}
+.row .won{font-size:26px;font-weight:700;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.row .won small{display:block;font-size:14px;font-weight:500;color:var(--gray);letter-spacing:0}
+.row.trial{margin:14px 0;padding:28px 26px;border:1.5px solid var(--apricot);border-radius:16px;background:color-mix(in srgb,var(--apricot) 7%,var(--paper))}
+.row.trial .won{color:var(--apricot)}
+.tagline{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--apricot);color:var(--ink);vertical-align:4px;letter-spacing:0}
+.fine{margin-top:22px;font-size:14.5px;color:var(--gray)}
+
+.flow{background:var(--ink);color:var(--stone)}
+.flow .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}
+.flow .eyebrow{color:#f0a283}
+.steps{list-style:none;margin:40px 0 0;padding:0;border-left:1.5px solid rgba(242,239,234,.25)}
+.steps li{position:relative;padding:0 0 30px 34px}
+.steps li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #f0a283}
+.steps h3{font-size:19px}
+.steps p{color:#b9c0cc;font-size:16px}
+.big{font-size:clamp(120px,16vw,220px);line-height:.9;color:#f0a283;text-align:center}
+.big small{display:block;font-family:Pretendard,sans-serif;font-style:normal;font-size:17px;color:#b9c0cc;margin-top:18px}
+
+.coach .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:24px;background:var(--mist);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo svg{width:80%}
+.photo span{position:absolute;bottom:18px;left:20px;font-size:13px;color:var(--gray);background:var(--paper);padding:4px 12px;border-radius:999px}
+blockquote{margin:22px 0 0;font-size:clamp(22px,2.2vw,28px);line-height:1.5;font-weight:600;letter-spacing:-.03em}
+.ph{margin-top:28px;display:grid;gap:10px}
+.ph i{display:block;height:14px;border-radius:7px;background:var(--mist)}
+
+.visit .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.addr{font-size:19px;font-weight:600;margin:18px 0 22px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;font-size:16px}
+.hrs dt{color:var(--gray)}
+.hrs dd{margin:0;font-variant-numeric:tabular-nums}
+.map{aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:var(--paper)}
+.map svg{width:100%;height:100%}
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:14.5px;color:var(--gray)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(prefers-reduced-motion:reduce){.rings svg{animation:none}}
+@media(max-width:960px){
+  .hero .grid,.flow .grid,.coach .grid,.visit .grid{grid-template-columns:minmax(0,1fr)}
+  .rings{max-width:380px;justify-self:center;margin-top:8px}
+  .why{grid-template-columns:minmax(0,1fr)}
+  .big{text-align:left}
+  .photo{max-width:420px}
+}
+@media(max-width:720px){
+  .nav nav{display:none}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .facts div{padding:16px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .facts b{font-size:22px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row .won{text-align:left}
+  .cta .btn{flex:1 1 100%}
+  .rings .cap{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 28 28"><g fill="none" stroke="#1c2738" stroke-width="1.6"><circle cx="14" cy="14" r="12.5"/><circle cx="14" cy="14" r="8"/></g><circle cx="14" cy="14" r="3.5" fill="#d9714a"/></symbol>
+  <symbol id="spring" viewBox="0 0 150 60"><path d="M0 40c12-28 24-28 30 0s18 28 30 0 18-28 30 0 18 28 30 0 18-28 30 0" fill="none" stroke="#dfe4ea" stroke-width="2"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><svg aria-hidden="true"><use href="#mark"/></svg>숨 필라테스</a>
+  <nav><a href="#">숨이 다른 점</a><a href="#">수업과 가격</a><a href="#">체험 수업</a><a href="#">강사</a><a href="#">오시는 길</a></nav>
+  <a class="btn pri" href="#">체험 수업 예약</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="grid">
+    <div>
+      <span class="eyebrow">범계역 앞 1:1 필라테스</span>
+      <h1>숨부터 다시 쉬는<br>50분</h1>
+      <p class="lead">오래 앉아 굳은 몸, 출산 후 달라진 몸. 숨 필라테스는 첫 수업 전에 20분 동안 체형과 통증부터 봅니다. 그다음에 움직입니다.</p>
+      <div class="cta"><a class="btn pri" href="#">체험 수업 예약</a><a class="btn sec" href="#">전화 상담</a></div>
+    </div>
+    <div class="rings">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#1c2738"><circle cx="200" cy="200" r="190" stroke-width="1" opacity=".18"/><circle cx="200" cy="200" r="150" stroke-width="1.2" opacity=".3"/><circle cx="200" cy="200" r="110" stroke-width="1.4" opacity=".5"/><circle cx="200" cy="200" r="72" stroke-width="1.6" opacity=".75"/><circle cx="200" cy="200" r="38" stroke-width="1.8"/></g><circle cx="200" cy="200" r="15" fill="#d9714a"/><circle cx="200" cy="10" r="5" fill="#1c2738"/><circle cx="350" cy="200" r="4" fill="#1c2738" opacity=".5"/></svg>
+      <span class="cap it">breathe in, breathe out</span>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b><span class="it" style="font-size:36px">30,000</span>원</b><span>체험 수업 1회, 상담 포함</span></div>
+    <div><b>최대 4명</b><span>소그룹도 4명까지만</span></div>
+    <div><b>강사 고정</b><span>처음부터 끝까지 한 사람</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><span class="eyebrow">숨이 다른 점</span><h2>작아서 꼼꼼할 수 있습니다</h2></div>
+  <div class="why">
+    <article class="card"><svg aria-hidden="true"><use href="#spring"/></svg><span class="n it">01</span><h3>상담 20분 무료</h3><p>첫 수업 전에 앉는 자세, 걷는 모양, 아픈 곳을 확인하고 수업 계획을 세웁니다.</p></article>
+    <article class="card"><svg aria-hidden="true"><use href="#spring"/></svg><span class="n it">02</span><h3>강사가 바뀌지 않아요</h3><p>처음 만난 강사가 마지막 수업까지 맡습니다. 지난주 몸 상태를 기억하는 사람이 가르칩니다.</p></article>
+    <article class="card"><svg aria-hidden="true"><use href="#spring"/></svg><span class="n it">03</span><h3>한 번에 최대 4명</h3><p>소그룹도 4명까지만 받습니다. 동작마다 손이 닿는 거리입니다.</p></article>
+  </div>
+</div></section>
+
+<section class="band price"><div class="wrap">
+  <div class="head"><span class="eyebrow">수업과 가격</span><h2>몸 상태에 맞는 수업을 고르세요</h2></div>
+  <div class="list">
+    <div class="row trial"><div><h3>체험 수업<span class="tagline">처음 오시는 분</span></h3><p>1:1, 50분 · 상담 20분 포함 · 1회</p></div><div class="won">30,000원</div></div>
+    <div class="row"><div><h3>1:1 개인</h3><p>통증, 재활, 산후 회복에 권합니다</p></div><div class="won">650,000원<small>10회 · 20회 1,200,000원</small></div></div>
+    <div class="row"><div><h3>2:1 듀엣</h3><p>친구, 가족과 함께</p></div><div class="won">450,000원<small>10회, 1인 기준</small></div></div>
+    <div class="row"><div><h3>소그룹 4인</h3><p>기본 동작에 익숙해진 분</p></div><div class="won">240,000원<small>월 8회</small></div></div>
+  </div>
+  <p class="fine">모든 수업은 50분입니다.</p>
+</div></section>
+
+<section class="band flow"><div class="wrap"><div class="grid">
+  <div>
+    <span class="eyebrow">체험 수업</span>
+    <h2 style="margin-top:12px">첫날은 이렇게 진행돼요</h2>
+    <ol class="steps">
+      <li><h3>상담 20분</h3><p>생활 습관, 아픈 곳, 목표를 듣습니다</p></li>
+      <li><h3>체형 확인</h3><p>서 있는 자세와 움직임을 봅니다</p></li>
+      <li><h3>맛보기 수업 50분</h3><p>호흡과 기본 동작부터</p></li>
+      <li><h3>수업 계획 안내</h3><p>몇 회, 어떤 수업이 맞는지 알려 드려요. 등록은 천천히 결정하셔도 됩니다.</p></li>
+    </ol>
+  </div>
+  <div class="big it">50<small>상담 20분 + 수업 50분, 30,000원</small></div>
+</div></div></section>
+
+<section class="band coach"><div class="wrap"><div class="grid">
+  <div class="photo"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#1c2738" opacity=".35"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="30"/></g><circle cx="100" cy="100" r="8" fill="#d9714a"/></svg><span>대표 강사 사진 자리</span></div>
+  <div>
+    <span class="eyebrow">강사 소개</span>
+    <h2 style="margin-top:12px">한 사람이 끝까지 맡습니다</h2>
+    <blockquote>"몸이 편해지는 순서를<br>함께 찾겠습니다."</blockquote>
+    <div class="ph" aria-label="강사 이름과 경력이 들어갈 자리"><i style="width:40%"></i><i style="width:75%"></i><i style="width:62%"></i></div>
+  </div>
+</div></div></section>
+
+<section class="band visit" style="padding-top:0"><div class="wrap"><div class="grid">
+  <div>
+    <span class="eyebrow">오시는 길</span>
+    <h2 style="margin-top:12px">범계역에서 걸어서 3분</h2>
+    <p class="addr">경기 안양시 동안구 동안로 130, 5층</p>
+    <dl class="hrs"><dt>평일</dt><dd>07:00 ~ 22:00</dd><dt>토요일</dt><dd>09:00 ~ 15:00</dd><dt>일요일</dt><dd>휴무</dd></dl>
+    <div class="cta"><a class="btn pri" href="#">네이버 지도</a><a class="btn sec" href="#">인스타그램</a></div>
+  </div>
+  <div class="map"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <rect width="400" height="400" fill="#fbfaf7"/>
+    <g fill="#efece6"><rect x="20" y="20" width="150" height="130" rx="10"/><rect x="230" y="20" width="150" height="130" rx="10"/><rect x="20" y="230" width="150" height="150" rx="10"/><rect x="230" y="230" width="150" height="150" rx="10"/></g>
+    <rect x="0" y="160" width="400" height="60" fill="#dfe4ea"/><rect x="180" y="0" width="40" height="400" fill="#dfe4ea"/>
+    <g transform="translate(95 190)"><rect x="-38" y="-16" width="76" height="32" rx="16" fill="#1c2738"/><text y="5" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="13" font-weight="700" fill="#f2efea">범계역</text></g>
+    <path d="M133 190h60v-80h75" fill="none" stroke="#d9714a" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <g transform="translate(300 90)"><circle r="26" fill="#d9714a" opacity=".15"/><circle r="10" fill="#d9714a"/></g>
+    <text x="300" y="138" text-anchor="middle" font-family="Pretendard,sans-serif" font-size="14" font-weight="700" fill="#1c2738">숨 필라테스 5층</text>
+    <text x="210" y="300" font-family="Pretendard,sans-serif" font-size="12" fill="#5f6776" transform="rotate(-90 210 300)">동안로</text>
+  </svg></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>숨 필라테스 · 경기 안양시 동안구 동안로 130, 5층 · 031-000-0001</span><span>@sum.pilates.ay</span></div></footer>
+</body>
+</html>
