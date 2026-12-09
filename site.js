@@ -11,3 +11,4 @@ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.f
 secs.forEach(s=>s&&so.observe(s));
 $$(".qa").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)$$(".qa").forEach(o=>{if(o!==d)o.open=false})}));
 })();
+(()=>{const fit=()=>document.querySelectorAll(".scr.live").forEach(s=>{const f=s.querySelector("iframe"),w=+s.dataset.w,k=s.clientWidth/w;f.style.width=w+"px";f.style.height=Math.ceil(s.clientHeight/k)+"px";f.style.transform=`scale(${k})`});addEventListener("resize",fit);fit();setTimeout(fit,500)})();

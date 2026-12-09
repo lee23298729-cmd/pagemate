@@ -278,3 +278,5 @@ a.pb:hover{background:var(--tint)}
 .kfab svg{width:18px;height:18px}
 .kfab.on{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:520px){.kfab{right:14px;bottom:14px;height:48px}}
+.scr.live{background:#eef3f1}
+.scr.live iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;transform-origin:0 0}
