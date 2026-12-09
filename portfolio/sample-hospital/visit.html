@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진료시간 · 오시는 길 | 샘플병원 (예시)</title>
+<meta name="description" content="샘플병원 진료시간, 예약, 오시는 길">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="진료시간 · 오시는 길 | 샘플병원 (예시)">
+<meta property="og:description" content="샘플병원 진료시간, 예약, 오시는 길">
+<meta property="og:image" content="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=1200&q=80&h=630">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230f766e'/%3E%3Cpath d='M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><p><b>예시 사이트</b> pagemate82가 병원 홈페이지 제작 예시로 만든 가상의 병원입니다. 실제 진료하지 않습니다.</p><a href="https://pagemate82.com/#work">pagemate82로 돌아가기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="샘플병원 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f766e"/><path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#fff"/><circle cx="20" cy="20" r="3.2" fill="#5eead4"/></svg><span>샘플병원<small>내과 · 건강검진센터</small></span></a>
+    <nav class="gnav" aria-label="주요 메뉴"><ul><li><a href="about.html">병원 소개</a><ul><li><a href="about.html">인사말 · 병원 소개</a></li><li><a href="doctors.html">의료진</a></li><li><a href="facility.html">병원 둘러보기</a></li></ul></li><li><a href="clinic.html">진료 안내</a><ul><li><a href="clinic.html">진료 과목</a></li><li><a href="checkup.html">건강검진</a></li><li><a href="endoscopy.html">내시경 · 초음파</a></li><li><a href="price.html">비급여 안내</a></li></ul></li><li><a href="notice.html">소식</a><ul><li><a href="notice.html">공지 · 건강정보</a></li></ul></li><li class="on"><a href="visit.html">예약 · 오시는 길</a><ul><li><a href="visit.html" aria-current="page">진료시간 · 오시는 길</a></li></ul></li></ul></nav>
+    <div class="hact"><a class="tel" href="tel:0310000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 6.1A1.5 1.5 0 0 1 5 4.5z"/></svg><span>031-000-0000</span></a><a class="btn" href="visit.html#reserve">진료 예약</a></div>
+    <button class="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mega" aria-hidden="true"></div>
+</header>
+<main>
+<section class="sv">
+  <div class="ph bg"><img src="https://images.unsplash.com/photo-1771574204208-b47e2d863bc5?auto=format&fit=crop&w=1800&q=80&h=700" alt=""></div>
+  <div class="wrap"><span class="kick">Visit</span><h1>진료시간 · 오시는 길</h1><p>예약하고 오시면 기다림이 줄어듭니다</p><div class="crumb"><a href="index.html">홈</a><i></i>예약 · 오시는 길<i></i><b>진료시간 · 오시는 길</b></div></div>
+  <div class="pgno">09 <small>/ 09</small></div>
+</section>
+
+
+<section class="band">
+  <div class="wrap two">
+    <div class="hours big rv">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>진료 시간 <span class="live" id="nowState2"></span></h3>
+      <table><tbody>
+        <tr data-d="1,2,4,5"><th>월 · 화 · 목 · 금</th><td>09:00 - 18:30</td></tr>
+        <tr data-d="3"><th>수요일</th><td>09:00 - 20:30 <small>야간</small></td></tr>
+        <tr data-d="6"><th>토요일</th><td>09:00 - 13:00 <small>점심시간 없음</small></td></tr>
+        <tr><th>점심시간</th><td>13:00 - 14:00</td></tr>
+        <tr data-d="0"><th>일요일 · 공휴일</th><td class="off">휴진</td></tr>
+      </tbody></table>
+      <p>접수 마감은 진료 종료 30분 전입니다. 내시경 검사는 예약제로 운영합니다.</p>
+    </div>
+    <form class="rform rv d1" id="reserve" novalidate>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0"/></svg>온라인 예약 <small>예시 화면, 실제로 전송되지 않습니다</small></h3>
+      <div class="row"><label>이름<input name="name" required placeholder="홍길동"></label><label>연락처<input name="tel" required inputmode="tel" placeholder="010-0000-0000"></label></div>
+      <fieldset><legend>진료 종류</legend><div class="chips"><label><input type="radio" name="kind" value="일반 진료" checked><span>일반 진료</span></label><label><input type="radio" name="kind" value="만성질환"><span>만성질환</span></label><label><input type="radio" name="kind" value="건강검진"><span>건강검진</span></label><label><input type="radio" name="kind" value="내시경"><span>내시경</span></label><label><input type="radio" name="kind" value="예방접종"><span>예방접종</span></label></div></fieldset>
+      <div class="row"><label>희망 날짜<input type="date" name="date" required></label><label>희망 시간<select name="time"><option>오전 (09-13시)</option><option>오후 (14-18시)</option><option>수요일 야간 (18-20시)</option></select></label></div>
+      <label>증상 또는 요청 <textarea name="memo" rows="3" placeholder="예: 건강검진 결과 상담을 받고 싶어요"></textarea></label>
+      <label class="agree"><input type="checkbox" required> 개인정보 수집, 이용에 동의합니다 (예시)</label>
+      <button class="btn" type="submit">예약 요청 보내기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <div class="done" hidden><b>예약 요청이 접수되었습니다 (예시)</b><p id="donemsg"></p></div>
+    </form>
+  </div>
+</section>
+<section class="band" style="padding-top:0">
+  <div class="wrap faqw"><div><span class="kick rv">FAQ</span><h2 class="h2 rv d1">자주 묻는 질문</h2><p class="fine">답변은 예시 문구입니다.</p></div><div class="faqs"><details class="fq rv"><summary>예약 없이 가도 진료받을 수 있나요?</summary><p>네. 일반 진료는 접수 순서대로 봅니다. 예약하시면 예약 시간에 먼저 안내해 드립니다.</p></details><details class="fq rv"><summary>내시경은 당일에도 되나요?</summary><p>위내시경은 아침 금식을 하셨다면 당일 가능한 경우가 있습니다. 대장내시경은 장 정결이 필요해 예약제로만 합니다.</p></details><details class="fq rv"><summary>검진 결과는 언제 나오나요?</summary><p>기본 혈액검사는 당일, 종합검진 결과지는 약 1주 뒤 상담과 함께 드립니다.</p></details><details class="fq rv"><summary>주차는 얼마나 무료인가요?</summary><p>진료, 검진 고객은 건물 지하주차장 2시간 무료입니다. 접수대에서 차량 번호를 말씀해 주세요.</p></details></div></div>
+</section>
+<section class="band tint">
+  <div class="wrap split">
+    <div class="map rv"><svg viewBox="0 0 600 420" aria-hidden="true"><rect width="600" height="420" fill="#e6f0ee"/><path d="M0 250h600M300 0v420M0 90l600 70" stroke="#fff" stroke-width="26"/><rect x="330" y="150" width="120" height="76" rx="10" fill="#0f766e"/><text x="390" y="195" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" font-family="Pretendard,sans-serif">샘플병원</text><circle cx="250" cy="300" r="14" fill="#f59e0b"/><text x="250" y="336" text-anchor="middle" fill="#334155" font-size="16" font-family="Pretendard,sans-serif">OO역 2번 출구</text><path d="M250 286 C 270 230, 320 230, 330 200" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 8"/></svg><p class="fine">실제 제작 시 네이버 · 카카오 지도를 넣습니다.</p></div>
+    <div>
+      <span class="kick rv">Location</span><h2 class="h2 rv d1">오시는 길</h2>
+      <ul class="lc rv d2"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>주소</b><span>경기도 OO시 OO로 000, 2층 진료 · 3층 검진센터 (예시)</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="14" rx="2.5"/><path d="M5 11h14M8.5 20.5v-3M15.5 20.5v-3M8.5 14.5h.01M15.5 14.5h.01"/></svg><div><b>지하철 · 버스</b><span>OO역 2번 출구 도보 3분. OO정류장 하차 (예시)</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5V12l1.8-4.5h10.4L19 12v4.5M5 16.5h14M5 16.5v2M19 16.5v2M7.5 13.5h.01M16.5 13.5h.01"/></svg><div><b>주차</b><span>건물 지하 1~2층. 진료, 검진 시 2시간 무료</span></div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 6.1A1.5 1.5 0 0 1 5 4.5z"/></svg><div><b>전화</b><span><a href="tel:0310000000">031-000-0000</a></span></div></li></ul>
+      <div class="acts rv d3"><a class="btn" href="#" onclick="return false">네이버 지도 (예시)</a><a class="btn ln" href="#" onclick="return false">카카오맵 (예시)</a></div>
+    </div>
+  </div>
+</section>
+<nav class="pnav wrap" aria-label="페이지 이동"><a href="notice.html"><small>이전</small><b>공지 · 건강정보</b></a><a href="index.html"><small>다음</small><b>홈</b></a></nav></main>
+<footer class="ft">
+  <div class="wrap">
+    <div class="ftop">
+      <div class="fbr"><a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0f766e"/><path d="M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7z" fill="#fff"/><circle cx="20" cy="20" r="3.2" fill="#5eead4"/></svg><span>샘플병원<small>내과 · 건강검진센터</small></span></a>
+        <dl><dt>평일</dt><dd>09:00 - 18:30</dd><dt>토요일</dt><dd>09:00 - 13:00</dd><dt>점심</dt><dd>13:00 - 14:00</dd><dt>휴진</dt><dd>일요일, 공휴일</dd></dl>
+        <a class="ftel" href="tel:0310000000">031-000-0000</a></div>
+      <div class="fcols"><div><h4>병원 소개</h4><ul><li><a href="about.html">인사말 · 병원 소개</a></li><li><a href="doctors.html">의료진</a></li><li><a href="facility.html">병원 둘러보기</a></li></ul></div><div><h4>진료 안내</h4><ul><li><a href="clinic.html">진료 과목</a></li><li><a href="checkup.html">건강검진</a></li><li><a href="endoscopy.html">내시경 · 초음파</a></li><li><a href="price.html">비급여 안내</a></li></ul></div><div><h4>소식</h4><ul><li><a href="notice.html">공지 · 건강정보</a></li></ul></div><div><h4>예약 · 오시는 길</h4><ul><li><a href="visit.html">진료시간 · 오시는 길</a></li></ul></div></div>
+    </div>
+    <div class="fbot"><p>샘플병원 (가상) · 대표원장 홍길동 (가상) · 경기도 OO시 OO로 000, 2~3층 · 사업자등록번호 000-00-00000 (예시)</p><p class="note">이 사이트는 pagemate82가 병원 홈페이지 제작 예시로 만든 가상의 병원입니다. 병원명, 의료진, 주소, 연락처, 진료비는 모두 예시이며 의료 정보로 사용할 수 없습니다. 사진은 Unsplash 무료 라이선스 이미지입니다.</p></div>
+  </div>
+</footer>
+<a class="fab" href="visit.html#reserve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0"/></svg><span>예약</span></a>
+<nav class="mbar" aria-label="빠른 연락"><a href="tel:0310000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.5l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 6.1A1.5 1.5 0 0 1 5 4.5z"/></svg>전화</a><a href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5A.5.5 0 0 1 6.5 20V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h3.5"/></svg>카톡 상담</a><a href="visit.html#reserve" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0"/></svg>예약</a><a href="visit.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>오시는 길</a></nav>
+<script src="main.js"></script>
+</body>
+</html>
