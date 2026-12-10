@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>색 조합 비교 | 홈페이지 디자인 모음 | pagemate82</title>
+<meta name="description" content="같은 홈페이지 디자인에 색 조합만 바꿔서 나란히 비교해 보세요. 디자인마다 업종에 맞는 색 조합 6가지를 준비했습니다.">
+<link rel="canonical" href="https://pagemate82.com/designs/colors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pagemate82">
+<meta property="og:title" content="색 조합 비교 | pagemate82">
+<meta property="og:description" content="같은 디자인, 다른 색. 두 조합을 나란히 놓고 골라 보세요.">
+<meta property="og:url" content="https://pagemate82.com/designs/colors/">
+<meta property="og:image" content="https://pagemate82.com/designs/shots/orzo6-pc.jpg">
+<meta name="theme-color" content="#f1f6f4">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f1f6f4;--paper:#fff;--ink:#0b221d;--soft:#3a4d47;--faint:#5c6e68;--line:#d4e2dc;--ac:#17704f;--tint:#dcefe7;--forest:#0f2d26}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.22;font-weight:800}p{margin:0}
+.wrap{max-width:1480px;margin:0 auto;padding:0 max(3vw,16px)}
+header{position:sticky;top:0;z-index:5;background:rgba(241,246,244,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px "Plus Jakarta Sans",Pretendard,sans-serif;letter-spacing:-.02em}.logo img{width:28px;height:28px}
+.hl{display:flex;gap:6px;align-items:center}
+.hl a{font-size:14.5px;font-weight:700;padding:9px 14px;border-radius:10px;color:var(--soft)}
+.hl a.k{background:#fee500;color:#191600}
+.intro{padding:34px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.intro h1{font-size:clamp(28px,4vw,42px)}
+.intro p{color:var(--soft);margin-top:10px;max-width:44em}
+.intro small{display:block;color:var(--faint);font-size:13.5px;margin-top:8px}
+.designs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px}
+.designs button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 14px;font-size:14.5px;font-weight:700;color:var(--soft);text-align:left;line-height:1.3}
+.designs button i{display:block;font:800 11.5px "Plus Jakarta Sans",sans-serif;font-style:normal;color:var(--faint);letter-spacing:.02em}
+.designs button.on{background:var(--forest);border-color:var(--forest);color:#fff}.designs button.on i{color:#9fd8bf}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:0 0 14px}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--soft)}
+.seg button.on{background:var(--ink);color:#fff}
+.bar .sp{flex:1}
+.ghost{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--soft)}
+.ghost:hover{border-color:var(--ac);color:var(--ac)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panes.one{grid-template-columns:1fr}
+.panes.one .pane:not(.show){display:none}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tag{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;font:800 14px "Plus Jakarta Sans",sans-serif}
+.pane[data-p="b"] .tag{background:var(--ac)}
+.ph b{display:block;font-size:15.5px;line-height:1.3}
+.strip{display:flex;gap:3px;margin-top:5px}
+.strip span{width:22px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+.ph .nav{margin-left:auto;display:flex;gap:4px}
+.ph .nav button{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);border-radius:9px;font-size:16px;font-weight:700;color:var(--soft)}
+.stage{position:relative;height:min(72vh,820px);background:#e8eeeb;overflow:hidden}
+.stage iframe{position:absolute;top:0;left:0;border:0;background:#fff;transform-origin:0 0}
+.stage.mo iframe{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 14px 40px -18px rgba(0,0,0,.35)}
+.list{padding:26px 0 18px}
+.list h2{font-size:22px}
+.list>p{color:var(--soft);margin:6px 0 16px;font-size:15px}
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pal{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pal.a{box-shadow:inset 0 0 0 2px var(--ink)}.pal.b{box-shadow:inset 0 0 0 2px var(--ac)}.pal.a.b{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--ac)}
+.pal h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.pal h3 em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ac);background:var(--tint);padding:2px 8px;border-radius:99px}
+.pal p{font-size:14px;color:var(--soft)}
+.sw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.sw li{font-size:11.5px;line-height:1.3;color:var(--faint)}
+.sw span{display:block;height:30px;border-radius:7px;border:1px solid rgba(0,0,0,.08);margin-bottom:4px}
+.sw code{display:block;font:11.5px ui-monospace,Menlo,monospace;color:var(--soft)}
+.pick{display:flex;gap:6px;margin-top:auto}
+.pick button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px;font-size:14px;font-weight:700;color:var(--soft)}
+.pick button.on[data-to="a"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pick button.on[data-to="b"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.foot{padding:20px 0 60px;color:var(--faint);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--ac);font-weight:700}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){
+ .hl a:not(.k){display:none}
+ .lay{display:none}
+ .stage{height:70vh}
+ .pals{grid-template-columns:1fr}
+ .intro{padding:24px 0 12px}.intro small{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/"><img src="/mark.svg" alt="">pagemate82</a><nav class="hl"><a href="/designs/">디자인 모음</a><a class="k" href="https://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카톡 문의</a></nav></div></header>
+<main class="wrap">
+<section class="intro">
+<div>
+<h1>같은 디자인, 색만 바꿔 보기</h1>
+<p>디자인을 고르고, 아래 색 조합에서 A와 B를 정해 나란히 비교해 보세요. 화면 안에서 스크롤하거나 다른 페이지로 넘어가도 색이 유지됩니다.</p>
+<small>사진은 그대로 두고 색만 바뀝니다. 실제 제작 때는 고른 조합을 바탕으로 글자 대비와 세부 색을 다시 맞춥니다.</small>
+</div>
+</section>
+<nav class="designs" id="designs" aria-label="디자인 선택"></nav>
+<div class="bar">
+<div class="seg" id="view"><button data-v="pc">PC 화면</button><button data-v="mo">폰 화면</button></div>
+<div class="seg lay" id="lay"><button data-l="two">나란히</button><button data-l="one">하나씩</button></div>
+<div class="seg" id="which"><button data-w="a">A 보기</button><button data-w="b">B 보기</button></div>
+<span class="sp"></span>
+<button class="ghost" id="swap" type="button">A, B 바꾸기</button>
+<button class="ghost" id="copy" type="button">이 비교 링크 복사</button>
+</div>
+<section class="panes" id="panes">
+<div class="pane" data-p="a"><div class="ph"><span class="tag">A</span><div><b></b><div class="strip"></div></div><div class="nav"><button type="button" data-d="-1" aria-label="A 이전 조합">&lsaquo;</button><button type="button" data-d="1" aria-label="A 다음 조합">&rsaquo;</button></div></div><div class="stage"><iframe title="A 조합 미리보기"></iframe></div></div>
+<div class="pane" data-p="b"><div class="ph"><span class="tag">B</span><div><b></b><div class="strip"></div></div><div class="nav"><button type="button" data-d="-1" aria-label="B 이전 조합">&lsaquo;</button><button type="button" data-d="1" aria-label="B 다음 조합">&rsaquo;</button></div></div><div class="stage"><iframe title="B 조합 미리보기"></iframe></div></div>
+</section>
+<section class="list">
+<h2 id="lt">색 조합</h2>
+<p>조합마다 어울리는 가게를 적어 두었습니다. 마음에 드는 조합 이름이나 번호를 카톡으로 알려 주세요.</p>
+<div class="pals" id="pals"></div>
+</section>
+<div class="foot"><span>모든 예시는 가상의 가게로 만든 디자인입니다.</span><a href="/designs/">디자인 모음 전체 보기</a></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+var D=[{"id": "cafe3", "no": "01", "name": "온결 커피 로스터스", "biz": "카페", "url": "https://lee23298729-cmd.github.io/ongyeol-coffee/", "keys": ["#fbf8f4", "#f3ebe1", "#f6efe7", "#21160f", "#5e4d42", "#8a776b", "#e6dbcf", "#2b1b14", "#3d2a20", "#b8332a", "#962820"], "labels": ["바탕", "면", "크림", "글자", "보조 글자", "흐린 글자", "선", "짙은 면", "짙은 면 2", "강조", "강조 진하게"], "pals": [{"name": "로스트 브라운 + 체리", "note": "지금 디자인. 원두 로스팅 톤에 체리 빨강 강조.", "c": ["#fbf8f4", "#f3ebe1", "#f6efe7", "#21160f", "#5e4d42", "#8a776b", "#e6dbcf", "#2b1b14", "#3d2a20", "#b8332a", "#962820"]}, {"name": "먹색 + 패키지 주황", "note": "원두 봉투 색 하나를 강조로. 동네 로스터리를 또렷하게.", "c": ["#f7f5f1", "#eceae6", "#eceae6", "#1a1a18", "#585755", "#7b7a77", "#dcdbd7", "#1f1f1d", "#3a3a38", "#c0470f", "#a13c0d"]}, {"name": "크림 + 남색 봉투", "note": "크림 바탕에 남색 면. 오래된 로스터리 같은 단정함.", "c": ["#f8f7ef", "#edece6", "#edece6", "#14233b", "#545e6d", "#78808a", "#ddded9", "#17375b", "#334f6f", "#b23a26", "#963120"]}, {"name": "병 초록 + 오트", "note": "초록 타일 바, 식물 많은 매장에 어울림.", "c": ["#f4f3ec", "#e9e8e2", "#e9e8e2", "#16211b", "#545c56", "#787d77", "#d9dad3", "#1d3527", "#384d41", "#2f6a45", "#27593a"]}, {"name": "흰 벽 + 에스프레소", "note": "색을 거의 빼고 사진이 색을 내게. 미니멀 매장용.", "c": ["#fafaf9", "#eeeeed", "#eeeeed", "#141312", "#545453", "#797978", "#dededd", "#141312", "#302f2e", "#3a3734", "#312e2c"]}, {"name": "버건디 + 오트밀", "note": "디저트, 와인 겸업 카페처럼 무게 있는 분위기.", "c": ["#f5f0ea", "#ebe5e0", "#ebe5e0", "#2a1418", "#635253", "#837574", "#ddd6d1", "#3b1219", "#532e35", "#8c2232", "#761d2a"]}]}, {"id": "academy", "no": "03", "name": "윤슬 수학영어학원", "biz": "학원", "url": "/portfolio/yunseul-academy/", "keys": ["#f5f7fc", "#13235b", "#0c1840", "#141a2e", "#4f5873", "#7c849c", "#e3e7f1", "#ff6b4a", "#e9532f", "#ffc93c", "#e8eeff"], "labels": ["면", "남색", "남색 진하게", "글자", "보조 글자", "흐린 글자", "선", "강조", "강조 진하게", "노랑", "하늘 면"], "pals": [{"name": "남색 + 코랄", "note": "지금 디자인. 입시학원 남색에 코랄 강조, 노랑 포인트.", "c": ["#f5f7fc", "#13235b", "#0c1840", "#141a2e", "#4f5873", "#7c849c", "#e3e7f1", "#ff6b4a", "#e9532f", "#ffc93c", "#e8eeff"]}, {"name": "짙은 초록 + 형광 노랑", "note": "교재 표지 같은 초록. 남색 학원들 사이에서 눈에 띔.", "c": ["#f3f4f3", "#143d2b", "#305444", "#121c17", "#545c58", "#7a807d", "#e3e4e3", "#23803a", "#1d6c31", "#f5d000", "#ecefee"]}, {"name": "먹색 + 파랑", "note": "군더더기 없는 관리형 학원. 성적표 같은 신뢰감.", "c": ["#f3f3f4", "#1b1d22", "#36383d", "#15171b", "#57585b", "#7c7d7f", "#e3e3e4", "#1d5bd8", "#184cb5", "#ffcf33", "#ededed"]}, {"name": "흰 바탕 + 단일 빨강", "note": "간판 빨강 하나만. 단과 학원, 공부방에 강함.", "c": ["#f4f3f3", "#231a1a", "#3d3535", "#1a1414", "#5a5656", "#7f7b7b", "#e4e3e3", "#d7262f", "#b52027", "#d7262f", "#ededed"]}, {"name": "교재 하늘 + 남색", "note": "초등, 영어 학원처럼 밝고 가벼운 쪽.", "c": ["#f3f4f5", "#0f2f57", "#2c486b", "#10223a", "#536071", "#798391", "#e2e4e7", "#1a70ae", "#165e92", "#ffd34d", "#eceef2"]}, {"name": "벽돌 + 머스터드", "note": "오래된 동네 학원의 따뜻한 간판 느낌.", "c": ["#f4f3f3", "#3d1d14", "#543830", "#22140f", "#605652", "#837b79", "#e4e3e2", "#c4412b", "#a53724", "#e8b14a", "#efedec"]}]}, {"id": "orzo6", "no": "04", "name": "비스트로 오르조", "biz": "레스토랑", "url": "https://lee23298729-cmd.github.io/orzo-bistro/", "keys": ["#f7f4ef", "#fbf3e8", "#1d1c1a", "#5f5b55", "#8b867e", "#e8e3dc", "#d2412c", "#b53422", "#5d6b3b", "#47522c"], "labels": ["면", "크림", "글자", "보조 글자", "흐린 글자", "선", "토마토", "토마토 진하게", "올리브", "올리브 진하게"], "pals": [{"name": "토마토 + 올리브", "note": "지금 디자인. 이탈리안 빨강과 올리브.", "c": ["#f7f4ef", "#fbf3e8", "#1d1c1a", "#5f5b55", "#8b867e", "#e8e3dc", "#d2412c", "#b53422", "#5d6b3b", "#47522c"]}, {"name": "먹 + 옹기", "note": "한식 다이닝, 솥밥집. 옹기 갈색과 짙은 쑥색.", "c": ["#f4f4f4", "#f4f4f4", "#1c1a19", "#5c5a59", "#807f7e", "#e4e4e3", "#8a4b2a", "#743f23", "#3e4a3d", "#323b31"]}, {"name": "와인 + 무화과", "note": "와인바, 저녁 위주 비스트로.", "c": ["#f4f3f3", "#f4f3f3", "#221418", "#605659", "#837b7e", "#e4e3e3", "#7d1f35", "#691a2d", "#8a6a3a", "#6e552e"]}, {"name": "지중해 블루 + 사프란", "note": "해산물, 스페인, 그리스 요리.", "c": ["#f3f4f4", "#f3f4f4", "#18202b", "#595e66", "#7e8288", "#e3e4e6", "#24508f", "#1e4378", "#b8861f", "#936b19"]}, {"name": "초콜릿 + 피스타치오", "note": "브런치, 디저트 비중 높은 곳.", "c": ["#f4f4f3", "#f4f4f3", "#261a14", "#635a56", "#857f7b", "#e5e4e3", "#5a3424", "#4c2c1e", "#71832f", "#5a6926"]}, {"name": "차콜 단색 + 레몬", "note": "오마카세, 파인다이닝처럼 절제된 쪽.", "c": ["#f4f4f4", "#f4f4f4", "#1d1d1b", "#5c5c5b", "#80807f", "#e4e4e4", "#2e2e2c", "#272725", "#a88a12", "#866e0e"]}]}, {"id": "salon", "no": "06", "name": "살롱 시엘", "biz": "미용실", "url": "https://lee23298729-cmd.github.io/salon-ciel/", "keys": ["#f1ece6", "#f8f5f1", "#e3d6c6", "#2a211c", "#6b5d53", "#b9aea3", "#ddd3c8", "#8a6a52"], "labels": ["바탕", "카드", "면", "글자", "보조 글자", "흐린 글자", "선", "강조"], "pals": [{"name": "리넨 + 모카", "note": "지금 디자인. 리넨 바탕에 모카 갈색.", "c": ["#f1ece6", "#f8f5f1", "#e3d6c6", "#2a211c", "#6b5d53", "#b9aea3", "#ddd3c8", "#8a6a52"]}, {"name": "대리석 + 금속", "note": "흰 대리석, 거울 금속 인테리어 살롱.", "c": ["#f2f2f0", "#fafafa", "#e4e3df", "#1f2023", "#5a5b5c", "#aeafae", "#d9d9d7", "#7d6a3f"]}, {"name": "초콜릿 + 금색", "note": "고급 컬러 전문점. 짙은 갈색에 금색 포인트.", "c": ["#f2e6d8", "#faf6f1", "#e6d4bf", "#342c24", "#696056", "#b5aa9e", "#dbd0c2", "#8f6f34"]}, {"name": "올리브 + 리넨", "note": "내추럴, 두피 케어 중심 살롱.", "c": ["#eeede4", "#f9f9f6", "#dedcc9", "#23251c", "#5c5d54", "#adada4", "#d6d5cc", "#5a633b"]}, {"name": "회청 + 흰 타일", "note": "남성 커트, 바버샵. 차갑고 단정함.", "c": ["#eef1f2", "#f9fafa", "#d9e0e5", "#1d2a33", "#586268", "#abb1b5", "#d5d9db", "#45607a"]}, {"name": "와인 + 로즈 그레이", "note": "네일, 속눈썹 등 뷰티샵 겸업.", "c": ["#f2ecec", "#faf8f8", "#e5d6d7", "#2b1a1d", "#635557", "#b2a9aa", "#dad3d3", "#7a2e3b"]}]}, {"id": "laptop", "no": "07", "name": "바른노트북", "biz": "수리 · 판매", "url": "https://lee23298729-cmd.github.io/bareun-laptop/", "keys": ["#132a4a", "#1d3a63", "#eef2f7", "#5b6779", "#dfe5ee", "#14a37f", "#0f8a6b"], "labels": ["남색", "남색 2", "면", "보조 글자", "선", "강조", "강조 진하게"], "pals": [{"name": "남색 + 그린", "note": "지금 디자인. 남색에 초록 강조.", "c": ["#132a4a", "#1d3a63", "#eef2f7", "#5b6779", "#dfe5ee", "#14a37f", "#0f8a6b"]}, {"name": "커팅매트 초록 + 먹", "note": "작업대 초록 매트에서 뽑은 색. 수리점다운 느낌.", "c": ["#1b1f1d", "#363a38", "#eef1ee", "#5b5e5c", "#e4e4e4", "#2f7d4a", "#27693e"]}, {"name": "ESD 주황 + 차콜", "note": "정전기 방지 매트 주황. 공구, 부품 가게에 잘 맞음.", "c": ["#23262b", "#3d4044", "#f1f1f0", "#616366", "#e5e5e6", "#c24e0c", "#a3420a"]}, {"name": "간판 빨강 + 회색", "note": "큰길 간판처럼 멀리서도 보이는 빨강.", "c": ["#26282c", "#404245", "#f0f1f2", "#636467", "#e5e5e6", "#c8282e", "#a82227"]}, {"name": "코발트 + 회백", "note": "중고 판매 비중 높을 때. 깔끔한 쇼핑몰 느낌.", "c": ["#172033", "#333b4b", "#eef1f6", "#585e6c", "#e3e4e7", "#2456c9", "#1e48a9"]}, {"name": "카키 + 크림", "note": "오래 한 동네 수리점. 투박하고 믿음직함.", "c": ["#2c3123", "#454a3d", "#f3f2ea", "#676b61", "#e6e6e5", "#5f7029", "#505e22"]}]}, {"id": "bom", "no": "08", "name": "봄결 꽃방", "biz": "꽃집", "url": "/designs/samples/bomgyeol/", "keys": ["#f6f1e6", "#fffdf8", "#23352b", "#5d6b61", "#8aa38b", "#e6ece2", "#b4553a", "#9b4630", "#d9c3a0", "#e2dccd"], "labels": ["바탕", "카드", "글자", "보조 글자", "세이지", "세이지 면", "강조", "강조 진하게", "크래프트", "선"], "pals": [{"name": "크림 + 세이지 + 테라코타", "note": "지금 디자인. 포장지 크래프트와 세이지.", "c": ["#f6f1e6", "#fffdf8", "#23352b", "#5d6b61", "#8aa38b", "#e6ece2", "#b4553a", "#9b4630", "#d9c3a0", "#e2dccd"]}, {"name": "미나리 초록", "note": "초록 단색. 식물, 화분 비중 높은 가게.", "c": ["#f4f6ef", "#fbfcf9", "#1d2a1e", "#596359", "#8fa87d", "#e0e6d8", "#3f7a2f", "#356627", "#d3d8bf", "#daded6"]}, {"name": "라넌큘러스 주황", "note": "봄 꽃 색 하나로 밝게. 선물용 꽃다발 위주.", "c": ["#fbfaf8", "#fefdfd", "#2a2420", "#65605c", "#e2a57f", "#f6e9e0", "#c24a17", "#a33e13", "#eadcc8", "#e2e0de"]}, {"name": "흰 바탕 + 먹", "note": "사진이 색을 내게. 꽃 사진이 좋을 때 가장 강함.", "c": ["#fafaf8", "#fdfdfd", "#1c1c1a", "#5a5a58", "#9d9d95", "#e7e7e4", "#1c1c1a", "#181816", "#dcdad4", "#dfdfdd"]}, {"name": "보자기 남색 + 쑥", "note": "전통 보자기 포장. 어버이날, 명절 선물 강조.", "c": ["#f5f6f2", "#fcfcfa", "#1b2233", "#585d68", "#9dab80", "#e3e7db", "#2c4377", "#253864", "#d9d6c4", "#dbdddb"]}, {"name": "자두 + 로즈 그레이", "note": "웨딩, 행사 꽃. 차분하고 고급스러움.", "c": ["#f7f2f2", "#fcfafa", "#2a1a22", "#63565c", "#b58d9b", "#eadee1", "#8a2c4a", "#74253e", "#e3d3d3", "#ded8d9"]}]}, {"id": "pila", "no": "09", "name": "숨 필라테스 시안 A", "biz": "필라테스", "url": "/designs/samples/sum-pilates/", "keys": ["#f2efea", "#fbfaf7", "#1c2738", "#5f6776", "#dfe4ea", "#d9714a", "#e2ded6"], "labels": ["바탕", "카드", "글자", "보조 글자", "면", "강조", "선"], "pals": [{"name": "스톤 + 살구", "note": "지금 디자인. 스톤 바탕에 살구 강조.", "c": ["#f2efea", "#fbfaf7", "#1c2738", "#5f6776", "#dfe4ea", "#d9714a", "#e2ded6"]}, {"name": "옥스블러드 + 크림", "note": "짙은 와인색 하나로. 프라이빗 1:1 스튜디오.", "c": ["#fbf6f0", "#fefcfa", "#3a120a", "#70524a", "#efe3d8", "#6b1d0e", "#e4dbd4"]}, {"name": "라임 + 차콜", "note": "쨍한 라임. 그룹 수업, 젊은 회원층.", "c": ["#f4f5f0", "#fbfcfa", "#1c1e1a", "#585a56", "#e4ebcf", "#4f6f00", "#dadbd6"]}, {"name": "차가운 회청", "note": "재활, 체형교정 중심. 병원 같은 신뢰.", "c": ["#eef1f3", "#f9fafb", "#18232e", "#545d65", "#dbe3ea", "#3e5b73", "#d4d8db"]}, {"name": "와인 + 살구 그레이", "note": "여성 전용, 산전산후 필라테스.", "c": ["#f5f0ee", "#fcfaf9", "#2a171b", "#635456", "#ebdcd8", "#7b2333", "#ddd6d5"]}, {"name": "흰 바탕 + 검정", "note": "사진과 영상이 주인공. 강사 사진이 좋을 때.", "c": ["#fafafa", "#fdfdfd", "#161616", "#565656", "#ececec", "#161616", "#dfdfdf"]}]}, {"id": "pilb", "no": "10", "name": "숨 필라테스 시안 B", "biz": "필라테스", "url": "/designs/samples/sum-pilates/hero-b.html", "keys": ["#f2efea", "#fbfaf7", "#1c2738", "#5f6776", "#dfe4ea", "#d9714a", "#e2ded6"], "labels": ["바탕", "카드", "글자", "보조 글자", "면", "강조", "선"], "pals": [{"name": "스톤 + 살구", "note": "지금 디자인. 스톤 바탕에 살구 강조.", "c": ["#f2efea", "#fbfaf7", "#1c2738", "#5f6776", "#dfe4ea", "#d9714a", "#e2ded6"]}, {"name": "옥스블러드 + 크림", "note": "짙은 와인색 하나로. 프라이빗 1:1 스튜디오.", "c": ["#fbf6f0", "#fefcfa", "#3a120a", "#70524a", "#efe3d8", "#6b1d0e", "#e4dbd4"]}, {"name": "라임 + 차콜", "note": "쨍한 라임. 그룹 수업, 젊은 회원층.", "c": ["#f4f5f0", "#fbfcfa", "#1c1e1a", "#585a56", "#e4ebcf", "#4f6f00", "#dadbd6"]}, {"name": "차가운 회청", "note": "재활, 체형교정 중심. 병원 같은 신뢰.", "c": ["#eef1f3", "#f9fafb", "#18232e", "#545d65", "#dbe3ea", "#3e5b73", "#d4d8db"]}, {"name": "와인 + 살구 그레이", "note": "여성 전용, 산전산후 필라테스.", "c": ["#f5f0ee", "#fcfaf9", "#2a171b", "#635456", "#ebdcd8", "#7b2333", "#ddd6d5"]}, {"name": "흰 바탕 + 검정", "note": "사진과 영상이 주인공. 강사 사진이 좋을 때.", "c": ["#fafafa", "#fdfdfd", "#161616", "#565656", "#ececec", "#161616", "#dfdfdf"]}]}, {"id": "hospital", "no": "11", "name": "샘플병원", "biz": "내과 의원", "url": "/portfolio/sample-hospital/", "keys": ["#faf8f4", "#f3f0ea", "#1d2230", "#4a4f5c", "#6b7080", "#e3ded4", "#2350a0", "#183a78", "#c8a165"], "labels": ["바탕", "면", "글자", "보조 글자", "흐린 글자", "선", "코발트", "코발트 진하게", "브라스"], "pals": [{"name": "코발트 + 아이보리 + 브라스", "note": "지금 디자인. 코발트에 따뜻한 아이보리.", "c": ["#faf8f4", "#f3f0ea", "#1d2230", "#4a4f5c", "#6b7080", "#e3ded4", "#2350a0", "#183a78", "#c8a165"]}, {"name": "먹 + 회백 + 와인", "note": "원장 철학 중심 의원. 차분하고 묵직함.", "c": ["#f7f6f3", "#ecebe8", "#1c1c1e", "#59595a", "#7c7c7c", "#dddcd9", "#7a2734", "#66212c", "#a98b5a"]}, {"name": "짙은 녹 + 오크", "note": "한의원, 통증의학과. 나무 인테리어와 맞음.", "c": ["#f6f5f0", "#ebeae5", "#17211d", "#555c58", "#797e7a", "#dbdcd7", "#2f5641", "#274837", "#b58a4f"]}, {"name": "남색 + 흰 리넨", "note": "가장 무난한 신뢰. 검진센터, 내과.", "c": ["#f8f8f6", "#ecedec", "#121a2b", "#525864", "#777c84", "#dcddde", "#1e3a6d", "#19315c", "#b9975b"]}, {"name": "차콜 + 테라", "note": "피부과, 치과처럼 세련된 쪽.", "c": ["#f5f4f1", "#eae9e6", "#1f1f1f", "#5b5b5a", "#7d7d7b", "#dbdad8", "#3b3b3b", "#323232", "#b5573a"]}, {"name": "슬레이트 블루 + 돌", "note": "소아과, 이비인후과. 부드럽고 차분함.", "c": ["#f3f4f3", "#e8eae9", "#1b2229", "#575d62", "#7a7e82", "#d9dbdb", "#3c5a73", "#324c61", "#9c8f7a"]}]}, {"id": "school", "no": "12", "name": "샘플학교", "biz": "초등학교", "url": "/portfolio/sample-school/", "keys": ["#fbfaf5", "#f3f1e8", "#1c2533", "#414b5c", "#667085", "#e6e2d6", "#1d3a6e", "#13284d", "#ffc845"], "labels": ["바탕", "면", "글자", "보조 글자", "흐린 글자", "선", "교표 남색", "남색 진하게", "노랑"], "pals": [{"name": "남색 + 개나리", "note": "지금 디자인. 교표 남색에 노랑.", "c": ["#fbfaf5", "#f3f1e8", "#1c2533", "#414b5c", "#667085", "#e6e2d6", "#1d3a6e", "#13284d", "#ffc845"]}, {"name": "크림슨 + 남색", "note": "교표 빨강이 있는 학교. 사립, 국제학교 느낌.", "c": ["#fbfaf7", "#f0efed", "#1d2233", "#5b5e6a", "#7f8189", "#e0e0df", "#a51e2d", "#8b1926", "#e3b23c"]}, {"name": "교목 초록 + 겨자", "note": "숲, 운동장 큰 학교. 교목이 소나무, 은행나무일 때.", "c": ["#f9faf5", "#eeefea", "#18231c", "#575f59", "#7b827b", "#dee0db", "#24603a", "#1e5131", "#e8b935"]}, {"name": "하늘 + 개나리", "note": "병설유치원, 저학년 중심으로 밝게.", "c": ["#fafbfc", "#eff0f2", "#172433", "#57606b", "#7b838b", "#dfe1e4", "#1f6aad", "#1a5991", "#ffd23f"]}, {"name": "벽돌 + 아이보리", "note": "붉은 벽돌 교사, 오래된 학교 역사 강조.", "c": ["#fbf8f2", "#f0ede7", "#241a16", "#605854", "#837c77", "#e1ddd8", "#9c3b22", "#83321d", "#f0c35a"]}, {"name": "먹 + 은행잎", "note": "중고등학교처럼 단정하고 진지하게.", "c": ["#f8f8f6", "#ededeb", "#1c1d20", "#5a5a5c", "#7d7d7e", "#dededc", "#2a2c30", "#232528", "#f2b134"]}]}];
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var q=new URLSearchParams(location.search);
+var S={d:q.get('d')||D[0].id,a:+q.get('a')||0,b:q.get('b')!=null?+q.get('b'):1,v:q.get('v')||(innerWidth<820?'mo':'pc'),l:q.get('l')||'two',w:'a'};
+if(!D.some(function(x){return x.id==S.d}))S.d=D[0].id;
+var cur=function(){return D.filter(function(x){return x.id==S.d})[0]};
+var panes={a:$('[data-p="a"]'),b:$('[data-p="b"]')};
+
+$('#designs').innerHTML=D.map(function(d){return '<button type="button" data-id="'+d.id+'"><i>No.'+d.no+' · '+d.biz+'</i>'+d.name+'</button>'}).join('');
+
+function mapOf(i){var d=cur(),m={};if(i>0)d.keys.forEach(function(k,j){m[k]=d.pals[i].c[j]});return m}
+function send(p){var f=$('iframe',panes[p]);try{f.contentWindow.postMessage({type:'pm-palette',map:mapOf(S[p])},'*')}catch(e){}}
+addEventListener('message',function(e){
+ if(!e.data||e.data.type!='pm-palette-ready')return;
+ ['a','b'].forEach(function(p){if(e.source===$('iframe',panes[p]).contentWindow)send(p)});
+});
+
+function fit(){
+ ['a','b'].forEach(function(p){
+  var st=$('.stage',panes[p]),f=$('iframe',st),W=st.clientWidth,H=st.clientHeight;if(!W)return;
+  var mo=S.v=='mo',fw=mo?390:1280,s=mo?Math.min(1,(W-24)/fw,(H-24)/700):W/fw;
+  st.classList.toggle('mo',mo);
+  f.style.width=fw+'px';
+  f.style.height=(mo?(H-24)/s:H/s)+'px';
+  f.style.transform='translate('+(mo?(W-fw*s)/2:0)+'px,'+(mo?12:0)+'px) scale('+s+')';
+ });
+}
+function stripHTML(c){return c.filter(function(x,i){return c.indexOf(x)==i}).map(function(x){return '<span style="background:'+x+'"></span>'}).join('')}
+function head(p){var d=cur(),i=S[p],pl=d.pals[i];$('.ph b',panes[p]).textContent=(i+1)+'. '+pl.name;$('.strip',panes[p]).innerHTML=stripHTML(pl.c)}
+function load(){
+ var d=cur();
+ ['a','b'].forEach(function(p){var f=$('iframe',panes[p]);if(f.dataset.src!=d.url){f.dataset.src=d.url;f.src=d.url}});
+}
+function render(full){
+ var d=cur();
+ S.a=Math.max(0,Math.min(d.pals.length-1,S.a));S.b=Math.max(0,Math.min(d.pals.length-1,S.b));
+ $$('#designs button').forEach(function(b){b.classList.toggle('on',b.dataset.id==S.d)});
+ $$('#view button').forEach(function(b){b.classList.toggle('on',b.dataset.v==S.v)});
+ var one=S.l=='one'||innerWidth<820;
+ $$('#lay button').forEach(function(b){b.classList.toggle('on',b.dataset.l==(one?'one':'two'))});
+ $('#which').style.display=one?'':'none';
+ $$('#which button').forEach(function(b){b.classList.toggle('on',b.dataset.w==S.w)});
+ $('#panes').classList.toggle('one',one);
+ panes.a.classList.toggle('show',S.w=='a');panes.b.classList.toggle('show',S.w=='b');
+ if(full){
+  $('#lt').textContent='No.'+d.no+' '+d.name+' 색 조합 '+d.pals.length+'가지';
+  $('#pals').innerHTML=d.pals.map(function(pl,i){
+   return '<article class="pal" data-i="'+i+'"><h3>'+(i+1)+'. '+pl.name+(i==0?'<em>지금 디자인</em>':'')+'</h3><p>'+pl.note+'</p><ul class="sw">'+
+    pl.c.map(function(c,j){return '<li><span style="background:'+c+'"></span>'+d.labels[j]+'<code>'+c+'</code></li>'}).join('')+
+    '</ul><div class="pick"><button type="button" data-to="a">A에 보기</button><button type="button" data-to="b">B에 보기</button></div></article>'}).join('');
+ }
+ $$('.pal').forEach(function(el){var i=+el.dataset.i;el.classList.toggle('a',i==S.a);el.classList.toggle('b',i==S.b);
+  $$('.pick button',el).forEach(function(b){b.classList.toggle('on',S[b.dataset.to]==i)})});
+ head('a');head('b');
+ history.replaceState(null,'','?d='+S.d+'&a='+S.a+'&b='+S.b+'&v='+S.v+(S.l=='one'?'&l=one':''));
+ load();fit();
+}
+$('#designs').onclick=function(e){var b=e.target.closest('button');if(!b||b.dataset.id==S.d)return;S.d=b.dataset.id;S.a=0;S.b=1;render(true)};
+$('#view').onclick=function(e){var b=e.target.closest('button');if(b){S.v=b.dataset.v;render()}};
+$('#lay').onclick=function(e){var b=e.target.closest('button');if(b){S.l=b.dataset.l;render()}};
+$('#which').onclick=function(e){var b=e.target.closest('button');if(b){S.w=b.dataset.w;render()}};
+$('#swap').onclick=function(){var t=S.a;S.a=S.b;S.b=t;render();send('a');send('b')};
+$('#pals').onclick=function(e){var b=e.target.closest('.pick button');if(!b)return;var p=b.dataset.to;S[p]=+b.closest('.pal').dataset.i;
+ if(innerWidth<820||S.l=='one'){S.w=p;window.scrollTo({top:$('#panes').getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}
+ render();send(p)};
+$$('.ph .nav').forEach(function(n){n.onclick=function(e){var b=e.target.closest('button');if(!b)return;var p=n.closest('.pane').dataset.p,L=cur().pals.length;S[p]=(S[p]+ +b.dataset.d+L)%L;render();send(p)}});
+var toast=function(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},1800)};
+$('#copy').onclick=function(){var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast('링크를 복사했습니다')},function(){prompt('아래 링크를 복사하세요',u)})};
+addEventListener('resize',function(){render()});
+render(true);
+</script>
+</body>
+</html>
