@@ -6,7 +6,7 @@ const onS=()=>{nav.classList.toggle("sc",scrollY>10);const hb=hero.getBoundingCl
 addEventListener("scroll",onS,{passive:true});onS();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -40px 0px"});
 $$(".rv").forEach(el=>io.observe(el));
-const links=$$(".links a"),secs=links.map(a=>$(a.getAttribute("href")));
+const links=$$(".links a[href^=\"#\"]"),secs=links.map(a=>$(a.getAttribute("href")));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
 secs.forEach(s=>s&&so.observe(s));
 $$(".qa").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)$$(".qa").forEach(o=>{if(o!==d)o.open=false})}));
