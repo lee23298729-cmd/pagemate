@@ -78,7 +78,7 @@ section{scroll-margin-top:var(--s5)}
 .pc{display:none}
 
 /* 1 첫 화면 (폰: 사진 위, 연두 면 아래) */
-.hero{display:grid;background:var(--leaf)}
+.hero{position:relative;display:grid;background:var(--leaf)}
 .hero-photo{position:relative;height:46svh;overflow:hidden}
 .hero-photo img{animation:settle 1.6s var(--ease) both}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
@@ -210,12 +210,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
          srcset="https://images.unsplash.com/photo-1544928147-9e66f653d177?w=640&q=75&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1544928147-9e66f653d177?w=1080&q=75&auto=format&fit=crop 1080w, https://images.unsplash.com/photo-1544928147-9e66f653d177?w=1600&q=75&auto=format&fit=crop 1600w"
          sizes="(min-width:64rem) 58vw, 100vw" width="1600" height="1067" fetchpriority="high" decoding="async"
          alt="나무 작업대 위에서 초록 잎을 가위로 다듬는 손">
+  </div>
+  <div class="hero-panel">
     <div class="top">
       <a class="mark" href="#top">봄결 꽃방</a>
       <nav aria-label="주 메뉴"><a href="#price">가격</a><a href="#sub">구독</a><a href="#book">예약</a><a href="#visit">오시는 길</a></nav>
     </div>
-  </div>
-  <div class="hero-panel">
     <div class="hero-body">
       <p class="info">평촌 학원가 골목 꽃집 · 화–토 10:00–20:00</p>
       <h1>오늘 들어온 <br class="pc">꽃으로,<br>예산에 맞춰 <br class="pc">묶어 드려요</h1>
