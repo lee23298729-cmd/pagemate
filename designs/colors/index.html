@@ -153,7 +153,7 @@ function stripHTML(c){return c.filter(function(x,i){return c.indexOf(x)==i}).map
 function head(p){var d=cur(),i=S[p],pl=d.pals[i];$('.ph b',panes[p]).textContent=(i+1)+'. '+pl.name;$('.strip',panes[p]).innerHTML=stripHTML(pl.c)}
 function load(){
  var d=cur();
- ['a','b'].forEach(function(p){var f=$('iframe',panes[p]);if(f.dataset.src!=d.url){f.dataset.src=d.url;f.src=d.url}});
+ ['a','b'].forEach(function(p){var f=$('iframe',panes[p]);if(f.dataset.src!=d.url){f.dataset.src=d.url;f.src=d.url+(/^https?:/.test(d.url)?'?pal=1':'')}});
 }
 function render(full){
  var d=cur();
