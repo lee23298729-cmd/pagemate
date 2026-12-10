@@ -61,6 +61,9 @@
   add('img-weight', '이미지 장당 300KB 이하', !heavy.length, heavy.map(r => r.name.split('/').pop().slice(0, 30) + ' ' + Math.round((r.encodedBodySize || r.transferSize) / 1024) + 'KB').join(', '));
   const pngPhoto = imgs.filter(i => /\.png(\?|$)/i.test(i.currentSrc || i.src) && i.naturalWidth > 600);
   add('img-format', '사진은 webp/jpg (큰 png 없음)', !pngPhoto.length, `${pngPhoto.length}장`, 'warn');
+  const photos = imgs.filter(i => i.alt && !i.closest('a,button,header,nav,footer') && !/\.svg(\?|$)/i.test(i.src) && i.getBoundingClientRect().width >= 120);
+  const noZoom = photos.filter(i => !i.classList.contains('pmz-on') && !i.hasAttribute('data-nozoom'));
+  add('img-zoom', '사진 클릭 확대 (zoom.js)', !photos.length || (window.__pmZoom && !noZoom.length), window.__pmZoom ? `확대 안 되는 사진 ${noZoom.length}장` : `zoom.js 없음, 본문 사진 ${photos.length}장`);
 
   // 5. 글자
   const small = texts.filter(e => parseFloat(cs(e).fontSize) < 14);
