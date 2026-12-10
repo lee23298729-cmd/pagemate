@@ -243,6 +243,6 @@ footer{padding:0 0 40px;color:var(--faint);font-size:13px}
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('.card').forEach(c=>c.hidden=f!=='all'&&c.dataset.cat!==f)});
 (()=>{const fit=()=>document.querySelectorAll('.scr.live').forEach(s=>{const f=s.querySelector('iframe'),w=+s.dataset.w,k=s.clientWidth/w;if(!k)return;f.style.width=w+'px';f.style.height=Math.ceil(s.clientHeight/k)+'px';f.style.transform=`scale(${k})`});addEventListener('resize',fit);fit();setTimeout(fit,600)})();
 </script>
-<script src="/zoom.js?v=1" defer></script>
+<script src="/zoom.js?v=2" defer></script>
 </body>
 </html>

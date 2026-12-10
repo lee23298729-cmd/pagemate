@@ -5,8 +5,8 @@
 (function () {
   if (window.__pmZoom) return; window.__pmZoom = 1;
   var css = '.pmz-on{cursor:zoom-in}.pmz-on:focus-visible{outline:3px solid #fff;outline-offset:-3px;box-shadow:0 0 0 6px rgba(0,0,0,.55)}'
-    + '.pmz{position:fixed;inset:0;z-index:2147483000;background:rgba(10,12,14,.94);display:flex;flex-direction:column;opacity:0;transition:opacity .22s ease;-webkit-tap-highlight-color:transparent}'
-    + '.pmz.show{opacity:1}.pmz[hidden]{display:none}'
+    + '.pmz{position:fixed;inset:0;z-index:2147483000;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;color:inherit;background:rgba(10,12,14,.94);display:flex;flex-direction:column;opacity:0;transition:opacity .22s ease;-webkit-tap-highlight-color:transparent}'
+    + '.pmz.show{opacity:1}.pmz[hidden]{display:none}.pmz::backdrop{background:transparent}'
     + '.pmz-st{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:56px 16px 16px;overscroll-behavior:contain}'
     + '.pmz-st img{display:block;max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);width:auto;height:auto;margin:auto;border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.5);transform:scale(.97);transition:transform .25s ease,opacity .2s;cursor:zoom-in;user-select:none;-webkit-user-drag:none}'
     + '.pmz.show .pmz-st img{transform:none}.pmz-st img.ld{opacity:.25}'
@@ -56,13 +56,14 @@
   var ico = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var box, pic, cap, num, list = [], idx = 0, back = null, sx = 0, sy = 0;
   function build() {
-    box = document.createElement('div'); box.className = 'pmz'; box.hidden = true;
+    box = document.createElement('dialog'); box.className = 'pmz'; box.hidden = true;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '사진 크게 보기');
     box.innerHTML = '<div class="pmz-st"><img alt=""></div><p class="pmz-cap"></p>'
       + '<div class="pmz-bar"><span class="pmz-n"></span><button type="button" class="pmz-x" aria-label="닫기">' + ico('M6 6l12 12M18 6L6 18') + '</button></div>'
       + '<button type="button" class="pmz-pv" aria-label="이전 사진">' + ico('M15 5l-7 7 7 7') + '</button>'
       + '<button type="button" class="pmz-nx" aria-label="다음 사진">' + ico('M9 5l7 7-7 7') + '</button>';
     document.body.appendChild(box);
+    box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
     pic = box.querySelector('.pmz-st img'); cap = box.querySelector('.pmz-cap'); num = box.querySelector('.pmz-n');
     box.querySelector('.pmz-x').onclick = close;
     box.querySelector('.pmz-pv').onclick = function () { go(-1); };
@@ -110,6 +111,7 @@
     back = document.activeElement;
     show();
     box.hidden = false;
+    if (box.showModal && !box.open) box.showModal();
     document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(function () { box.classList.add('show'); });
     box.querySelector('.pmz-x').focus({ preventScroll: true });
@@ -118,7 +120,7 @@
     if (!box || box.hidden) return;
     box.classList.remove('show');
     document.documentElement.style.overflow = '';
-    setTimeout(function () { box.hidden = true; pic.removeAttribute('src'); }, 200);
+    setTimeout(function () { if (box.classList.contains('show')) return; box.hidden = true; if (box.open) box.close(); pic.removeAttribute('src'); }, 200);
     if (back && back.focus) back.focus({ preventScroll: true });
   }
   function go(d) { if (list.length < 2) return; idx = (idx + d + list.length) % list.length; show(); }

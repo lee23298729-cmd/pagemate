@@ -340,6 +340,6 @@ const cur=document.createElement("span");cur.className="cur";cur.setAttribute("a
 let k=0;const tick=()=>{const s=cs[k++];s.classList.add("on");s.after(cur);if(k<cs.length)setTimeout(tick,s.textContent===","?380:120);else setTimeout(()=>cur.remove(),2400)};setTimeout(tick,500);
 }
 </script>
-<script src="/zoom.js?v=1" defer></script>
+<script src="/zoom.js?v=2" defer></script>
 </body>
 </html>
