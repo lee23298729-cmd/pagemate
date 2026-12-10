@@ -13,7 +13,7 @@
     + '.pmz.tall .pmz-st{align-items:flex-start}.pmz.tall .pmz-st img{max-height:none;width:min(100%,520px)}'
     + '.pmz.big .pmz-st{align-items:flex-start;justify-content:flex-start}.pmz.big .pmz-st img{max-width:none;max-height:none;width:auto;cursor:zoom-out}'
     + '.pmz-bar{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 18px;color:#e9ecef;font:600 14px/1 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:linear-gradient(rgba(10,12,14,.85),rgba(10,12,14,0));pointer-events:none}'
-    + '.pmz-bar>*{pointer-events:auto}.pmz-n{letter-spacing:.04em;opacity:.8}'
+    + '.pmz-bar>*{pointer-events:auto}.pmz-x{margin-left:auto}.pmz-n{letter-spacing:.04em;opacity:.8}'
     + '.pmz button{appearance:none;border:0;background:rgba(255,255,255,.1);color:#fff;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .15s}'
     + '.pmz button:hover{background:rgba(255,255,255,.22)}.pmz button:focus-visible{outline:2px solid #fff;outline-offset:2px}'
     + '.pmz button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
