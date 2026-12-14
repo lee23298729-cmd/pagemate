@@ -3,7 +3,8 @@
 (async () => {
   const $$ = s => [...document.querySelectorAll(s)];
   const cs = e => getComputedStyle(e);
-  const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && cs(e).visibility !== 'hidden'; };
+  const vis = e => { const r = e.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0) || cs(e).visibility === 'hidden' || r.right <= 0 || r.left >= innerWidth || e.closest('[inert],[aria-hidden=true],dialog:not([open])')) return false;
+    for (let n = e; n && n !== document.body; n = n.parentElement) if (+cs(n).opacity === 0) return false; return true; };
   const meta = n => document.querySelector(`meta[name="${n}"],meta[property="${n}"]`)?.content || '';
   const out = []; const add = (id, label, pass, detail = '', level = 'fail') => out.push({ id, label, pass: !!pass, level: pass ? 'ok' : level, detail });
   const W = innerWidth;
@@ -42,15 +43,21 @@
   // 4. 이미지
   const imgs = $$('img'); const fold = innerHeight;
   const noAlt = imgs.filter(i => !i.hasAttribute('alt'));
-  const badAlt = imgs.filter(i => /이미지|사진|image|photo|img/i.test(i.alt || '') && (i.alt || '').length < 12);
-  add('alt', '모든 img에 alt (의미 있는 문장)', !noAlt.length && !badAlt.length, `alt 없음 ${noAlt.length}, 성의 없는 alt ${badAlt.length}`);
+  const badAlt = imgs.filter(i => /이미지|사진|배너|image|photo|img|banner|hero|carousel|slide|untitled|^\s*\S+\.(jpe?g|png|webp)\s*$/i.test(i.alt || '') && (i.alt || '').length < 20);
+  const altCount = {}; imgs.filter(i => i.alt).forEach(i => altCount[i.alt] = (altCount[i.alt] || 0) + 1); const dupAlt = Object.entries(altCount).filter(([, n]) => n > 1);
+  add('alt', '모든 img에 alt (의미 있는 문장, 같은 alt 반복 없음)', !noAlt.length && !badAlt.length && !dupAlt.length, `alt 없음 ${noAlt.length}, 성의 없는 alt ${badAlt.length}${badAlt.length ? ' (' + badAlt.slice(0, 2).map(i => i.alt).join(', ') + ')' : ''}, 같은 alt 반복 ${dupAlt.map(([a, n]) => a.slice(0, 12) + ' x' + n).join(', ') || 0}`);
+  const brokenImg = imgs.filter(i => i.complete && i.currentSrc && !i.naturalWidth && !i.dataset.envStub);
+  add('img-broken', '안 뜨는 이미지 없음', !brokenImg.length, brokenImg.slice(0, 3).map(i => (i.currentSrc || i.src).split('/').pop().slice(0, 40)).join(', '));
+  const squashed = imgs.filter(i => vis(i) && i.naturalWidth && /^(fill)$/.test(cs(i).objectFit)).filter(i => { const r = i.getBoundingClientRect(); return Math.abs((r.width / r.height) / (i.naturalWidth / i.naturalHeight) - 1) > .04; });
+  add('img-squash', '사진 찌그러짐 없음 (object-fit)', !squashed.length, squashed.slice(0, 3).map(i => (i.currentSrc || i.src).split('/').pop().slice(0, 30)).join(', '));
   const noWH = imgs.filter(i => !(i.getAttribute('width') && i.getAttribute('height')) && cs(i).aspectRatio === 'auto');
   add('img-wh', '모든 img에 width/height (화면 밀림 방지)', !noWH.length, noWH.slice(0, 3).map(i => (i.currentSrc || i.src).split('/').pop().slice(0, 40)).join(', '));
   const below = imgs.filter(i => i.getBoundingClientRect().top > fold * 1.2);
   const eager = below.filter(i => i.loading !== 'lazy');
   add('lazy', '첫 화면 아래 이미지 loading=lazy', !eager.length, `${eager.length}/${below.length} 장이 lazy 아님`);
   const lcp = imgs.filter(i => i.getBoundingClientRect().top < fold && vis(i)).sort((a, b) => b.width * b.height - a.width * a.height)[0];
-  add('lcp-img', '첫 화면 큰 이미지는 lazy 아님 + fetchpriority=high', !lcp || (lcp.loading !== 'lazy' && lcp.fetchPriority === 'high'), lcp ? (lcp.currentSrc || lcp.src).split('/').pop().slice(0, 40) : '첫 화면 이미지 없음', 'warn');
+  add('lcp-lazy', '첫 화면 큰 이미지에 loading=lazy 없음', !lcp || lcp.loading !== 'lazy', lcp ? (lcp.currentSrc || lcp.src).split('/').pop().slice(0, 40) : '첫 화면 이미지 없음');
+  add('lcp-img', '첫 화면 큰 이미지 fetchpriority=high', !lcp || lcp.fetchPriority === 'high', lcp ? (lcp.currentSrc || lcp.src).split('/').pop().slice(0, 40) : '첫 화면 이미지 없음', 'warn');
   const big = imgs.filter(i => vis(i) && i.naturalWidth && i.naturalWidth > i.getBoundingClientRect().width * devicePixelRatio * 2.2 && i.naturalWidth > 900);
   add('img-oversize', '보이는 크기보다 과하게 큰 이미지 없음 (srcset)', !big.length, big.slice(0, 3).map(i => `${i.naturalWidth}px→${Math.round(i.getBoundingClientRect().width)}px`).join(', '), 'warn');
   const bgPhotos = $$('body *').filter(e => /url\((?!["']?data:)[^)]*\.(jpe?g|png|webp)/i.test(cs(e).backgroundImage));
@@ -75,6 +82,9 @@
   add('body-lh', '본문 행간 1.5 이상', !pTight.length, `${pTight.length}개`);
   const pLong = ps.filter(e => e.getBoundingClientRect().width / parseFloat(cs(e).fontSize) > 40);
   add('measure', '본문 한 줄 40자 이하', !pLong.length, pLong.slice(0, 3).map(e => Math.round(e.getBoundingClientRect().width / parseFloat(cs(e).fontSize)) + '자').join(', '));
+  // 2026-12-14 도담 비교 시험에서 눈으로만 잡힌 것: 폰에서 표 첫 칸이 한 글자 폭으로 눌려 세로로 쪼개짐
+  const narrow = $$('th, td').filter(e => vis(e) && /[가-힣]{4,}/.test(e.textContent) && e.getBoundingClientRect().width < parseFloat(cs(e).fontSize) * 2.5);
+  add('cell-narrow', '표 칸이 눌려 글자가 세로로 쪼개지지 않음', !narrow.length, narrow.slice(0, 3).map(e => e.textContent.trim().slice(0, 8) + ' ' + Math.round(e.getBoundingClientRect().width) + 'px').join(', '));
   const kb = texts.filter(e => cs(e).wordBreak !== 'keep-all' && /[가-힣]{6,}/.test(e.textContent));
   add('keep-all', '한글 word-break: keep-all', !kb.length, `${kb.length}곳`);
   const fams = new Set(texts.map(e => cs(e).fontFamily.split(',')[0].replace(/["']/g, '').trim()));
@@ -93,11 +103,15 @@
   add('widow', '제목, 버튼 끝 한 글자 줄바꿈 없음', !widows.length, widows.slice(0, 4).map(e => e.textContent.trim().slice(0, 14)).join(' / '));
 
   // 6. 대비
-  const parse = c => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : [0, 0, 0, 0]; };
+  const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), pc = {};
+  // 어떤 색 표기(rgb, color(srgb ..), oklch)든 캔버스로 rgba 숫자로 바꾼다
+  const parse = c => { if (pc[c]) return pc[c]; const m = c.match(/^rgba?\(([^)]+)\)$/); if (m) { const v = m[1].split(/[ ,/]+/).map(Number); return pc[c] = [v[0], v[1], v[2], v[3] === undefined ? 1 : v[3]]; }
+    cv.clearRect(0, 0, 1, 1); cv.fillStyle = '#000'; cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return pc[c] = [d[0], d[1], d[2], d[3] / 255]; };
   const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
   const bgOf = e => { let layers = []; for (let n = e; n; n = n.parentElement) { const c = cs(n); if (c.backgroundImage !== 'none' && !/gradient/.test(c.backgroundImage)) return null; const p = parse(c.backgroundColor); const a = p[3] === undefined ? 1 : p[3]; if (a > 0) { layers.push([...p.slice(0, 3), a]); if (a >= 1) break; } }
     let base = [255, 255, 255]; for (const l of layers.reverse()) base = base.map((v, i) => v * (1 - l[3]) + l[i] * l[3]); return base; };
-  const imgBehind = e => { const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; if (y < 0 || y > innerHeight) return false; return document.elementsFromPoint(x, y).some(n => n.tagName === 'IMG' || n.tagName === 'VIDEO'); };
+  const media = $$('img,video,canvas,svg,picture,iframe').filter(m => { const r = m.getBoundingClientRect(); return r.width >= 40 && r.height >= 40 && !m.closest('svg svg'); }).map(m => [m, m.getBoundingClientRect()]);
+  const imgBehind = e => { const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; return media.some(([m, mr]) => !e.contains(m) && !m.contains(e) && x > mr.left && x < mr.right && y > mr.top && y < mr.bottom); };
   const lowC = [], unknown = [];
   texts.forEach(e => {
     const c = cs(e); const fg = parse(c.color); const bg = bgOf(e);
@@ -111,9 +125,18 @@
   add('contrast-photo', '사진 위 글자는 스크린샷으로 직접 확인', !unknown.length, unknown.length ? `${unknown.length}곳 자동 판정 불가: ` + unknown.slice(0, 3).map(e => e.textContent.trim().slice(0, 10)).join(', ') : '', 'warn');
 
   // 7. 터치 영역 (문단 속 링크 제외)
-  const taps = $$('a[href],button,input,select,summary,[role=button]').filter(e => vis(e) && !e.closest('p, td, dd, li p'))
-    .filter(e => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; });
-  add('tap', '버튼, 링크 44x44px 이상', !taps.length, taps.slice(0, 5).map(e => `${(e.textContent.trim() || e.getAttribute('aria-label') || e.tagName).slice(0, 10)}(${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)})`).join(', '));
+  const tapAll = $$('a[href],button,input:not([type=hidden]),select,summary,[role=button]').filter(e => vis(e) && !e.closest('p, td, dd, li p'));
+  const sz = e => { const r = e.getBoundingClientRect(); return `${(e.textContent.trim() || e.getAttribute('aria-label') || e.tagName).slice(0, 10)}(${Math.round(r.width)}x${Math.round(r.height)})`; };
+  const isBtn = e => e.tagName === 'BUTTON' || /btn|button|cta/i.test(e.className) || cs(e).backgroundColor !== 'rgba(0, 0, 0, 0)' || e.getAttribute('role') === 'button';
+  const tiny = tapAll.filter(e => { const r = e.getBoundingClientRect(); return r.height < 24 || r.width < 24; });
+  const smallBtn = tapAll.filter(e => !tiny.includes(e) && isBtn(e)).filter(e => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; });
+  const smallLink = tapAll.filter(e => !tiny.includes(e) && !smallBtn.includes(e)).filter(e => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; });
+  add('tap', '터치 24px 미만 없음, 버튼은 44x44 이상 (WCAG 2.2 2.5.8)', !tiny.length && !smallBtn.length, [...tiny, ...smallBtn].slice(0, 5).map(sz).join(', '));
+  add('tap-link', '글자 링크도 44px 높이 권장 (메뉴, 푸터)', !smallLink.length, smallLink.slice(0, 5).map(sz).join(', '), 'warn');
+  const rects = tapAll.map(e => [e, e.getBoundingClientRect()]); const over = [];
+  const fixedIn = e => { for (let n = e; n; n = n.parentElement) if (/fixed|sticky/.test(cs(n).position)) return true; return false; };
+  rects.forEach(([a, ra], i) => rects.slice(i + 1).forEach(([b, rb]) => { if (a.contains(b) || b.contains(a) || fixedIn(a) !== fixedIn(b)) return; const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top); if (x > 2 && y > 2) over.push(`${sz(a)} + ${sz(b)}`); }));
+  add('tap-overlap', '버튼, 링크끼리 겹치지 않음', !over.length, over.slice(0, 3).join(' / '));
   let focusRules = 0, reduced = 0, layoutAnim = 0, sheetsBlocked = 0, hoverGuard = 0;
   for (const ss of document.styleSheets) { let rules; try { rules = ss.cssRules; } catch (e) { sheetsBlocked++; continue; }
     const walk = rs => { for (const r of rs) { if (r.conditionText) { if (/reduced-motion/.test(r.conditionText)) reduced++; if (/hover:\s*hover/.test(r.conditionText)) hoverGuard++; }
@@ -125,6 +148,34 @@
   const moving = $$('body *').some(e => { const c = cs(e); return c.animationName !== 'none' || parseFloat(c.transitionDuration) > 0; }) || $$('[class*=reveal]').length;
   add('reduced-motion', '움직임이 있으면 prefers-reduced-motion 대응', !moving || reduced > 0, `움직임 ${moving ? '있음' : '없음'}, 대응 규칙 ${reduced}`);
   add('layout-anim', 'width/height/top/margin 전환 없음 (transform, opacity만)', !layoutAnim, `${layoutAnim}곳`, 'warn');
+
+  let vhRules = 0, pxRoot = false;
+  for (const ss of document.styleSheets) { let rules; try { rules = ss.cssRules; } catch (e) { continue; }
+    const walk = rs => { for (const r of rs) { if (r.style) { if (/(^|\s)100vh/.test(r.style.minHeight + ' ' + r.style.height)) vhRules++; if (/^(html|:root)$/.test((r.selectorText || '').trim()) && /px$/.test(r.style.fontSize)) pxRoot = true; } if (r.cssRules) walk(r.cssRules); } }; walk(rules); }
+  add('vh', '첫 화면 높이 100vh 대신 svh/dvh (폰 주소창에 가림)', !vhRules, `100vh 규칙 ${vhRules}개`, 'warn');
+  add('root-px', 'html 글자 크기를 px로 고정하지 않음 (폰 큰 글씨 설정 존중)', !pxRoot, pxRoot ? 'html{font-size:..px} 있음, 100% 또는 rem 사용' : '', 'warn');
+  // 글자 잘림: overflow hidden 상자 안에서 글자가 넘침 (말줄임 의도 제외)
+  const clipped = texts.filter(e => { const c = cs(e); if (c.animationName !== 'none' || cs(e.parentElement).animationName !== 'none' || c.whiteSpace === 'nowrap' && c.overflowX !== 'visible' && e.closest('[aria-hidden=true],marquee')) return false; return /hidden|clip/.test(c.overflowX + c.overflowY) && c.textOverflow !== 'ellipsis' && !c.webkitLineClamp?.match(/\d/) && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 4); });
+  add('clip', '글자 잘림 없음 (고정 높이, overflow hidden)', !clipped.length, clipped.slice(0, 3).map(e => e.textContent.trim().slice(0, 14)).join(' / '));
+  // 폼
+  const fields = $$('input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea').filter(vis);
+  const noLabel = fields.filter(f => !(f.labels && f.labels.length) && !f.getAttribute('aria-label') && !f.getAttribute('aria-labelledby') && !f.title);
+  add('form-label', '입력칸마다 label (WebAIM 100만 사이트 48% 실패 항목)', !noLabel.length, noLabel.slice(0, 3).map(f => f.name || f.type).join(', '));
+  const smallInput = W < 800 ? fields.filter(f => parseFloat(cs(f).fontSize) < 16) : [];
+  add('input-16', '폰 입력칸 글자 16px 이상 (아이폰 자동 확대 방지)', !smallInput.length, smallInput.slice(0, 3).map(f => `${f.name || f.type}(${cs(f).fontSize})`).join(', '));
+  const ids = {}; $$('[id]').forEach(e => ids[e.id] = (ids[e.id] || 0) + 1); const dupId = Object.entries(ids).filter(([, n]) => n > 1).map(([k]) => k);
+  add('dup-id', 'id 중복 없음 (앵커, label 연결이 깨짐)', !dupId.length, dupId.slice(0, 5).join(', '));
+  // 고정 헤더가 앵커 도착 위치를 가림 (WCAG 2.2 2.4.11)
+  const hdr = $$('header,[class*=header],nav').filter(e => vis(e) && /fixed|sticky/.test(cs(e).position) && e.getBoundingClientRect().top <= 1).sort((a, b) => b.offsetHeight - a.offsetHeight)[0];
+  if (hdr) { const hH = hdr.getBoundingClientRect().height; const pad = parseFloat(cs(document.documentElement).scrollPaddingTop) || 0;
+    const targets = [...new Set($$('a[href^="#"]').map(a => a.getAttribute('href').slice(1)).filter(Boolean))].map(id => document.getElementById(decodeURIComponent(id))).filter(Boolean).filter(t => !/^(main|content)$/.test(t.id));
+    const hidden = targets.filter(t => pad + (parseFloat(cs(t).scrollMarginTop) || 0) < hH - 4);
+    add('anchor-cover', '고정 헤더가 앵커 도착 제목을 가리지 않음 (scroll-margin-top)', !hidden.length, hidden.length ? `헤더 ${Math.round(hH)}px, 여유 부족: #${hidden.slice(0, 4).map(t => t.id).join(' #')}` : ''); }
+  // 하단 고정 바가 마지막 내용을 가림
+  const bar = $$('body *').filter(e => vis(e) && cs(e).position === 'fixed' && e.getBoundingClientRect().bottom >= innerHeight - 2 && e.getBoundingClientRect().height < innerHeight / 3 && e.getBoundingClientRect().width > W / 2)[0];
+  if (bar) { const y0 = scrollY; scrollTo(0, document.documentElement.scrollHeight); await new Promise(r => setTimeout(r, 150));
+    const barTop = bar.getBoundingClientRect().top; const last = texts.filter(e => !bar.contains(e) && vis(e)).map(e => e.getBoundingClientRect()).filter(r => r.bottom > barTop && r.top < innerHeight);
+    scrollTo(0, y0); add('bottom-bar', '하단 고정 바가 맨 끝 내용을 가리지 않음', !last.length, last.length ? `끝까지 내려도 ${last.length}줄이 바 뒤에 숨음 (body padding-bottom 필요)` : ''); }
 
   // 8. 간격 체계
   const sp = {}; let tot = 0, on4 = 0;
@@ -192,6 +243,10 @@
   const jsLib = res.filter(r => /jquery|swiper|slick|gsap|aos|bootstrap|fontawesome/i.test(r.name)).map(r => r.name.split('/').pop());
   add('no-lib', '무거운 라이브러리 없음 (jQuery, 슬라이더, 아이콘 폰트)', !jsLib.length, jsLib.join(', '));
 
+  const fontHosts = [...new Set(res.filter(r => /\.(woff2?|ttf|otf)(\?|$)/i.test(r.name) || /fonts\.googleapis|pretendard|font/i.test(r.name)).map(r => new URL(r.name).origin))].filter(o => o !== location.origin);
+  const hinted = $$('link[rel~=preconnect],link[rel~=preload]').map(l => { try { return new URL(l.href).origin; } catch (e) { return ''; } });
+  const noHint = fontHosts.filter(o => !hinted.includes(o));
+  add('font-hint', '외부 글꼴 서버에 preconnect (Web Almanac: 22%만 함)', !noHint.length, noHint.join(', '), 'warn');
   const fails = out.filter(x => x.level === 'fail'), warns = out.filter(x => x.level === 'warn');
   return { width: W, url: location.href, fails: fails.length, warns: warns.length, spacing: { pct4: pct, kinds: Object.keys(sp).length }, totalKB: Math.round(total / 1024), checks: out };
 })()

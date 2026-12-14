@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도담 펫살롱 비교 시험 | 예전 절차 vs 새 절차</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="같은 기획안으로 예전 절차와 새 절차(차별화 2개, 3D 1개)로 만든 가상 예시 사이트 비교 결과.">
+<style>
+:root{--bg:#f3f5f7;--ink:#18202a;--ink-2:#4a5560;--ac:#1d5579;--line:#d4dbe1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1100px;margin:0 auto;padding:48px 20px 96px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.25;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:24px;margin:64px 0 16px;letter-spacing:-.01em}
+p,li{max-width:40em}a{color:var(--ac)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--ac);border-radius:6px;text-decoration:none;font-weight:600}
+.links a.main{background:var(--ac);color:#f6f9fb}
+table{border-collapse:collapse;width:100%;background:#fbfcfd;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}.wrap{overflow-x:auto}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);margin-top:16px}
+.note{color:var(--ink-2);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>도담 펫살롱 비교 시험: 예전 절차 vs 새 절차</h1>
+<p>같은 기획안(가상 애견 미용, 호텔 5페이지)을 예전 절차(v-old)와 새 절차(v-new: 차별화 리서치 2개 채택, 시안 5개 중 선택, 새 규칙 R28~R46, 3D 소품 1개)로 각각 끝까지 만들어 비교했어요. 상호, 주소, 전화번호는 포트폴리오용 가상 예시예요.</p>
+<div class="links"><a class="main" href="../dodam-new/">v-new 새 절차 사이트</a><a href="../dodam-old/">v-old 예전 절차 사이트</a><a href="../dodam-new/grooming.html">v-new 미용 가격 찾기</a><a href="../dodam-new/hotel.html">v-new 호텔 입실 확인 + 3D</a></div>
+
+<h2>숫자 (자동 점검 4폭, 82항목, 실제 네트워크 기준)</h2>
+<div class="wrap"><table>
+<thead><tr><th>항목</th><th>v-old</th><th>v-new</th></tr></thead>
+<tbody>
+<tr><td>점검 실패 (5페이지 합)</td><td>5 (전부 예시 전화번호)</td><td>5 (같음)</td></tr>
+<tr><td>홈 전송량, 폰 390</td><td>338KB, 요청 17 (글꼴 236KB)</td><td>161KB, 요청 7 (글꼴 137KB)</td></tr>
+<tr><td>호텔 전송량, PC 1440</td><td>313KB</td><td>665KB (3D 자동 로드 포함)</td></tr>
+<tr><td>호텔 전송량, 폰 390</td><td>313KB</td><td>173KB (3D는 정지 이미지만)</td></tr>
+<tr><td>LCP (로컬)</td><td>192~588ms</td><td>200~324ms</td></tr>
+<tr><td>CLS 최대</td><td>0.005</td><td>0.048</td></tr>
+<tr><td>차별화 장치 실제 동작</td><td>없음</td><td>15/15 통과</td></tr>
+</tbody></table></div>
+<p class="note">v-new 첫 빌드는 글꼴 505KB, 요청 35개로 오히려 무거웠어요. 검수에서 잡아 사이트에 쓰인 글자만 받는 방식으로 고쳤고, 이 방법은 새 규칙으로 추가했어요(v-old에는 미적용).</p>
+
+<h2>정직한 평가</h2>
+<ul>
+<li>나아진 것: 손님 질문 두 개(우리 애 얼마? 호텔 맡길 수 있어?)에 사이트가 직접 답해요. 첫 화면에 어디, 언제, 자격 증명이 다 있고, 하늘색 한 장 면이라 "이 가게"로 보여요.</li>
+<li>과해진 것: 3D 뼈다귀는 정보 가치가 거의 없고, 폰에선 정지 이미지와 거의 같아 보이며, PC 호텔 페이지 무게를 두 배로 만들어요. 이번 가게엔 빼거나 고객 선택 옵션이 맞아요.</li>
+<li>과해진 것: 미용 가격 결과 상자의 예약 버튼과 폰 하단 예약 바가 같은 행동으로 두 번 보여요. 폰 미용 페이지가 한 화면 길어졌어요.</li>
+<li>두 버전 모두 자동 점검 점수는 같아요. 차이는 직접 눌러 보는 검수와 눈 점검에서 나왔어요.</li>
+</ul>
+
+<h2>홈 첫 화면 (PC, 태블릿, 폰)</h2>
+<img src="before-after.jpg" width="2064" height="2649" alt="홈 첫 화면을 1440, 768, 390, 360 폭에서 예전 절차와 새 절차로 나란히 비교한 화면" loading="lazy">
+<h2>미용 가격(폰), 호텔(PC)</h2>
+<img src="before-after-pages.jpg" width="1664" height="4036" alt="미용 가격 페이지 폰 화면과 호텔 페이지 PC 전체 화면을 두 절차로 나란히 비교" loading="lazy">
+<h2>새 절차에만 있는 것: 눌러 본 화면</h2>
+<img src="diff-demo.jpg" width="1328" height="2484" alt="미용 가격 찾기 결과, 호텔 입실 확인 결과 두 가지, 3D 뼈다귀 정지 이미지와 누른 뒤 화면" loading="lazy">
+<p class="note">2026-12-14 pagemate82 AI 팀 내부 시험. 사진은 두 버전 모두 "사진 자리"로 두었어요(이번 작업 환경에서 사진 서버 접속 불가). 3D 모델은 직접 만든 것이라 외부 라이선스가 없어요.</p>
+</main>
+</body>
+</html>
