@@ -1,4 +1,4 @@
-(()=>{
+(()=>{document.documentElement.classList.add("js");
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nav=$("#nav"),fab=$("#kfab"),bench=$("#try"),fin=$("#contact");
 const lg=$(".logo .mark");if(lg)lg.classList.add("play");
