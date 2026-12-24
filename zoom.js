@@ -147,6 +147,6 @@
       e.preventDefault(); open(e.target);
     }
   });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
-  window.addEventListener('load', mark);
+  // once loaded, sizes are already known: measuring earlier forces an extra layout
+  if (document.readyState === 'complete') mark(); else window.addEventListener('load', mark);
 })();
