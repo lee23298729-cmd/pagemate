@@ -308,3 +308,6 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .links a{min-width:44px;justify-content:center}
 
 .about{padding-top:0}.about .also{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);align-items:center;font-size:15px;color:var(--soft);margin:0}.about .also span{font-weight:700;color:var(--ink)}.about .also a{min-height:44px;display:inline-flex;align-items:center;color:var(--forest)}
+
+/* lay out sections only when they come near the screen */
+.sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
