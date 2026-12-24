@@ -19,9 +19,12 @@
 <meta name="theme-color" content="#fbfcfa">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500&family=Gothic+A1:wght@400;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
+<link rel="preload" href="/fonts/p-hah-500.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/p-ga1-400.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Hahmlet;font-weight:500;font-display:swap;src:url(/fonts/p-hah-500.woff2?v=1) format("woff2")}
+@font-face{font-family:"Gothic A1";font-weight:400;font-display:swap;src:url(/fonts/p-ga1-400.woff2?v=1) format("woff2")}
+@font-face{font-family:"Gothic A1";font-weight:700;font-display:swap;src:url(/fonts/p-ga1-700.woff2?v=1) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(/fonts/pjs-800.woff2?v=2) format("woff2")}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -190,7 +193,7 @@ dt{font-weight:700;margin-top:18px}
 dd{margin:4px 0 0;color:var(--soft)}
 .note{font-size:14px;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:14px;color:var(--soft)}
-footer a{margin-right:14px}
+footer a{display:inline-block;padding:8px 0;margin-right:14px}
 @media (max-width:520px){header nav a:not(:last-child){display:none}th,td{padding:10px 6px;font-size:15px}}
 </style>
 </head>
@@ -201,7 +204,7 @@ footer a{margin-right:14px}
   <p class="k">최종 수정 <time datetime="2026-12-19">2026년 12월 19일</time> · pagemate82 정찰가 기준</p>
   <h1>가게 홈페이지 제작 비용,<br><mark>페이지 수</mark>로 정해집니다.</h1>
   <p class="lead">한 줄 요약: 1페이지 18만원, 2~4페이지 70만원, 5~7페이지 88만원, 8~12페이지 106만원이고 모두 부가세 포함입니다. 만든 뒤 매달 내는 돈은 기본적으로 없습니다.</p>
-  <div class="btns"><a class="btn k" href="http://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a><a class="btn p" href="/#pricing">가격표 보기</a></div>
+  <div class="btns"><a class="btn k" href="https://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a><a class="btn p" href="/#pricing">가격표 보기</a></div>
 </div></div>
 
 <section><div class="w">
@@ -260,7 +263,7 @@ footer a{margin-right:14px}
   <h2>이 글을 쓴 곳</h2>
   <p>pagemate82는 경기도 안양 평촌에서 운영하는 가게 홈페이지 제작 서비스입니다. 이 페이지의 금액은 pagemate82의 실제 판매 가격이며, 가격이 바뀌면 이 페이지와 날짜를 함께 고칩니다. 다른 업체의 가격은 업체마다 다르니 각 업체에 확인해 주세요.</p>
   <p class="note">같은 이름으로 활동하는 곳: <a href="https://kmong.com/gig/895593" target="_blank" rel="noopener">크몽</a> · <a href="https://soomgo.com/profile/users/19574258" target="_blank" rel="noopener">숨고</a> · <a href="https://www.instagram.com/pamemate82/" target="_blank" rel="noopener">인스타그램</a> · <a href="https://pf.kakao.com/_xmxbxbxmX" target="_blank" rel="noopener">카카오톡 채널</a></p>
-  <div class="btns" style="margin-top:28px"><a class="btn k" href="http://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a><a class="btn" href="mailto:pagemate82@naver.com">메일 문의</a></div>
+  <div class="btns" style="margin-top:28px"><a class="btn k" href="https://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카카오톡으로 문의</a><a class="btn" href="mailto:pagemate82@naver.com">메일 문의</a></div>
 </div></section>
 </main>
 <footer><div class="w"><a href="/">pagemate82 홈</a><a href="/anyang/">안양 홈페이지 제작</a><a href="/designs/">디자인 모음</a><a href="mailto:pagemate82@naver.com">pagemate82@naver.com</a><br>&copy; 2026 pagemate82</div></footer>

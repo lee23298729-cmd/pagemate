@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nav=$("#nav"),fab=$("#kfab"),hero=$(".hero"),fin=$("#contact");
 const lg=$(".logo .mark");if(lg)lg.classList.add("play");
 const onS=()=>{nav.classList.toggle("sc",scrollY>10);const hb=hero.getBoundingClientRect().bottom,ft=fin.getBoundingClientRect().top;fab.classList.toggle("on",hb<0&&ft>innerHeight*.6)};
-addEventListener("scroll",onS,{passive:true});onS();
+addEventListener("scroll",onS,{passive:true});requestAnimationFrame(onS);
 const links=$$(".links a[href^=\"#\"]"),secs=links.map(a=>$(a.getAttribute("href")));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
 secs.forEach(s=>s&&so.observe(s));

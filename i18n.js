@@ -15,6 +15,6 @@ const set=l=>{
   window.PM_LANG=l;dispatchEvent(new Event("pmlang"));
 };
 let l="ko";try{l=localStorage.getItem("pm_lang")||"ko"}catch(e){}
-set(l);
+if(l==="ko"){sel.value=l;window.PM_LANG=l}else set(l); // ko is already in the HTML: skip rewriting every text node
 sel.addEventListener("change",()=>{set(sel.value);try{localStorage.setItem("pm_lang",sel.value)}catch(e){}});
 })();

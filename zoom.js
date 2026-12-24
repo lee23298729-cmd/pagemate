@@ -43,8 +43,8 @@
     });
   }
   function mark() {
-    [].forEach.call(document.querySelectorAll('img:not(.pmz-on)'), function (img) {
-      if (!ok(img)) return;
+    // measure every photo first, then write: mixing the two forces a layout per photo
+    [].filter.call(document.querySelectorAll('img:not(.pmz-on)'), ok).forEach(function (img) {
       img.classList.add('pmz-on'); img.tabIndex = 0; img.setAttribute('role', 'button');
       img.setAttribute('aria-label', (img.alt || '사진') + ' 크게 보기');
     });

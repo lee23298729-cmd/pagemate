@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>색 조합 비교 | 홈페이지 디자인 모음 | pagemate82</title>
-<meta name="description" content="같은 홈페이지 디자인에 색 조합만 바꿔서 나란히 비교해 보세요. 디자인마다 업종에 맞는 색 조합 6가지를 준비했습니다.">
+<title>홈페이지 색 조합 비교, 업종별 색 고르는 법 | pagemate82</title>
+<meta name="description" content="같은 홈페이지 디자인에 색 조합만 바꿔서 나란히 비교해 보세요. 디자인마다 업종에 맞는 색 조합 6가지와 카페, 학원, 병원, 미용실, 꽃집별로 색 고르는 법을 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://pagemate82.com/designs/colors/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="pagemate82">
@@ -16,8 +17,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"pagemate82","item":"https://pagemate82.com/"},{"@type":"ListItem","position":2,"name":"홈페이지 디자인 모음","item":"https://pagemate82.com/designs/"},{"@type":"ListItem","position":3,"name":"색 조합 비교","item":"https://pagemate82.com/designs/colors/"}]}</script>
 <meta name="theme-color" content="#f1f6f4">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap">
+<link rel="preload" href="/fonts/pretendard-sub.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Pretendard;font-weight:400 800;font-display:swap;src:url(/fonts/pretendard-sub.woff2?v=1) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(/fonts/pjs-800.woff2?v=2) format("woff2")}</style>
 <style>
 :root{color-scheme:light;--bg:#f1f6f4;--paper:#fff;--ink:#0b221d;--soft:#3a4d47;--faint:#5c6e68;--line:#d4e2dc;--ac:#17704f;--tint:#dcefe7;--forest:#0f2d26}
 *{box-sizing:border-box;min-width:0}
@@ -36,7 +38,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .intro h1{font-size:clamp(28px,4vw,42px)}
 .intro p{color:var(--soft);margin-top:10px;max-width:44em}
 .intro small{display:block;color:var(--faint);font-size:13.5px;margin-top:8px}
-.designs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px}
+.designs{min-height:78px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 14px}
 .designs button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 14px;font-size:14.5px;font-weight:700;color:var(--soft);text-align:left;line-height:1.3}
 .designs button i{display:block;font:800 11.5px "Plus Jakarta Sans",sans-serif;font-style:normal;color:var(--faint);letter-spacing:.02em}
 .designs button.on{background:var(--forest);border-color:var(--forest);color:#fff}.designs button.on i{color:#9fd8bf}
@@ -65,6 +67,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .list{padding:26px 0 18px}
 .list h2{font-size:22px}
 .list>p{color:var(--soft);margin:6px 0 16px;font-size:15px}
+.guide dl{margin:14px 0;display:grid;grid-template-columns:9em 1fr;gap:10px 18px;font-size:15px}.guide dt{font-weight:700}.guide dd{margin:0;color:var(--soft)}.guide a{color:var(--ac);font-weight:700}
+@media (max-width:560px){.guide dl{grid-template-columns:1fr;gap:2px}.guide dd{margin-bottom:12px}}
 .pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .pal{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .pal.a{box-shadow:inset 0 0 0 2px var(--ink)}.pal.b{box-shadow:inset 0 0 0 2px var(--ac)}.pal.a.b{box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--ac)}
@@ -93,7 +97,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/"><img src="/mark.svg" alt="">pagemate82</a><nav class="hl"><a href="/designs/">디자인 모음</a><a class="k" href="https://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카톡 문의</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><img src="/mark.svg" alt="" width="28" height="28">pagemate82</a><nav class="hl"><a href="/designs/">디자인 모음</a><a class="k" href="https://pf.kakao.com/_xmxbxbxmX/chat" target="_blank" rel="noopener">카톡 문의</a></nav></div></header>
 <main class="wrap">
 <section class="intro">
 <div>
@@ -121,7 +125,18 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 <p>조합마다 어울리는 가게를 적어 두었습니다. 마음에 드는 조합 이름이나 번호를 카톡으로 알려 주세요.</p>
 <div class="pals" id="pals"></div>
 </section>
-<div class="foot"><span>모든 예시는 가상의 가게로 만든 디자인입니다.</span><a href="/designs/">디자인 모음 전체 보기</a></div>
+<section class="list guide">
+<h2>업종별로 색 고르는 법</h2>
+<dl>
+<dt>카페, 베이커리</dt><dd>베이지와 갈색을 바탕에 두고 강조색은 한 가지만 씁니다. 음식 사진이 많으면 바탕을 더 연하게 해야 사진이 삽니다.</dd>
+<dt>학원, 학교</dt><dd>남색처럼 차분한 색을 넓게 쓰고, 상담 신청 버튼에만 밝은 색을 씁니다. 학부모가 눌러야 할 곳이 바로 보입니다.</dd>
+<dt>병원, 의원</dt><dd>흰색에 가까운 바탕과 파랑이나 초록 한 가지가 무난합니다. 진료 시간과 전화 버튼은 글자와 바탕의 명암 차이를 크게 둡니다.</dd>
+<dt>미용실, 꽃집</dt><dd>연한 분홍, 연보라, 세이지처럼 부드러운 색이 어울립니다. 연한 색 위의 글자는 진한 색으로 써야 폰에서도 읽힙니다.</dd>
+<dt>수리점, 매장</dt><dd>짙은 색 하나와 또렷한 버튼 색 하나면 충분합니다. 가격표가 가장 먼저 읽히도록 주변 색을 줄입니다.</dd>
+</dl>
+<p>색을 정한 뒤 드는 비용은 <a href="/cost/">홈페이지 제작 비용</a>에서, 디자인 전체는 <a href="/designs/">디자인 모음</a>에서 볼 수 있습니다.</p>
+</section>
+<div class="foot"><span>모든 예시는 가상의 가게로 만든 디자인입니다.</span><a href="/designs/">디자인 모음 전체 보기</a><a href="/cost/">홈페이지 제작 비용</a><a href="/anyang/">안양 홈페이지 제작</a></div>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -156,7 +171,7 @@ function stripHTML(c){return c.filter(function(x,i){return c.indexOf(x)==i}).map
 function head(p){var d=cur(),i=S[p],pl=d.pals[i];$('.ph b',panes[p]).textContent=(i+1)+'. '+pl.name;$('.strip',panes[p]).innerHTML=stripHTML(pl.c)}
 function load(){
  var d=cur();
- ['a','b'].forEach(function(p){var f=$('iframe',panes[p]);if(f.dataset.src!=d.url){f.dataset.src=d.url;f.src=d.url+(/^https?:/.test(d.url)?'?pal=1':'')}});
+ ['a','b'].forEach(function(p){if(!panes[p].offsetParent)return;var f=$('iframe',panes[p]);if(f.dataset.src!=d.url){f.dataset.src=d.url;f.src=d.url+(/^https?:/.test(d.url)?'?pal=1':'')}});
 }
 function render(full){
  var d=cur();
