@@ -20,7 +20,7 @@ const dates=()=>{plans.classList.toggle("isfast",fast.checked);$$(".plan").forEa
 fast.addEventListener("change",dates);
 addEventListener("pmlang",dates);dates();
 
-/* ---- 문의 칸: 제작 질문지(구글 설문지)로 보냄. 질문지 문항을 바꾸면 entry 번호 확인 ---- */
+/* ---- 문의 칸: 제작 질문지(구글 설문지)로 보냄. 필수 문항이 하나라도 빠지면 구글이 400으로 버리는데 no-cors라 화면에는 안 보임. 질문지를 고치면 시험 문의를 보내 응답 시트 확인 ---- */
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfdAaG4fVbFMxchdDGMxMpIDn7RZCRBNX0Yzy7TBJWBiEzOuA/formResponse";
 const af=$("#askf"),err=$("#askf .err"),t0=Date.now();
 af.addEventListener("submit",async e=>{
@@ -30,7 +30,8 @@ af.addEventListener("submit",async e=>{
   try{
     if(!v("website")&&Date.now()-t0>3000)await fetch(FORM,{method:"POST",mode:"no-cors",signal:AbortSignal.timeout(15000),body:new URLSearchParams({
       "entry.1053439294":"[사이트 간단 문의]","entry.1054627749":v("biz"),
-      "entry.1982872049":mail?"-":to,"entry.1748699929":mail?to:"-","entry.1374553862":v("q")})});
+      "entry.1982872049":mail?"-":to,"entry.1748699929":mail?to:"-","entry.1374553862":v("q"),
+      "entry.1863713776":"__other_option__","entry.1863713776.other_option_response":"간단 문의"})});
     af.hidden=true;$("#askok").hidden=false;$("#askok").focus();
   }catch(x){err.hidden=false}
   bt.disabled=false;
