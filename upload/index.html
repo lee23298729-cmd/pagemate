@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 예약 올리기 | pagemate82</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Hahmlet:wght@500&display=swap">
+<style>
+:root{--paper:#fbfcfa;--ink:#0b221d;--soft:#3a4d47;--line:#d4e2dc;--forest:#163d34;--mark:#f3dc5a;--bad:#a3341f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 'Gothic A1',sans-serif;word-break:keep-all}
+main{max-width:860px;margin:0 auto;padding:56px 22px 96px}
+h1{font:500 clamp(32px,6vw,46px)/1.25 Hahmlet,serif;letter-spacing:-.02em}
+.lead{color:var(--soft);margin:14px 0 44px;max-width:36em}
+section{border-top:1px solid var(--line);padding:30px 0}
+h2{font-size:21px;font-weight:700;margin-bottom:6px}
+section>p{color:var(--soft);margin-bottom:16px}
+button,.pick{font:700 17px 'Gothic A1',sans-serif;min-height:52px;padding:0 26px;border-radius:10px;border:1.5px solid var(--forest);background:none;color:var(--forest);cursor:pointer;display:inline-flex;align-items:center}
+button.go{background:var(--forest);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.pick:focus-within,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=text]{font:400 16px 'Gothic A1',sans-serif;width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin:6px 0 12px}
+#drop{border:2px dashed var(--line);border-radius:14px;padding:34px 22px;text-align:center}
+#drop.on{border-color:var(--forest);background:#eef5f1}
+#drop p{margin-top:10px;color:var(--soft);font-size:15px}
+.v{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.v img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--line);display:block}
+.when{display:inline-block;background:var(--mark);font-weight:700;padding:1px 9px;border-radius:5px}
+.v h3{font-size:18px;line-height:1.45;margin:7px 0 4px;overflow-wrap:anywhere}
+.v small{color:var(--soft);font-size:14.5px;display:block}
+.v pre{font:400 14.5px/1.6 'Gothic A1',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);margin-top:8px}
+progress{width:100%;height:10px;margin-top:12px;accent-color:var(--forest)}
+.st{font-weight:700;margin-top:6px}.bad{color:var(--bad)}
+summary{cursor:pointer;font-weight:700}
+ol{padding-left:22px;margin:12px 0}li{margin:7px 0}code{background:#e9f1ed;border-radius:5px;padding:2px 6px;font-size:15px;overflow-wrap:anywhere}
+a{color:#17704f}
+@media(max-width:600px){main{padding-top:36px}.v{grid-template-columns:1fr}.v img{max-width:280px}}
+</style>
+</head>
+<body><main>
+<h1>유튜브 예약 올리기</h1>
+<p class="lead">날짜 이름으로 된 폴더를 고르면, 그 날짜 오후 5시 30분에 공개되도록 유튜브에 예약합니다. 제목, 설명, 태그, 썸네일은 폴더 안 파일에서 읽습니다.</p>
+
+<section>
+<h2>1. 유튜브 연결</h2>
+<p id="who">올릴 채널의 구글 계정으로 로그인합니다.</p>
+<button id="login" class="go">유튜브 연결하기</button>
+<details id="setup" style="margin-top:20px"><summary>처음 한 번만 하는 설정</summary>
+<ol>
+<li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">구글 클라우드</a>에서 새 프로젝트를 만듭니다. 이름은 아무거나 괜찮습니다.</li>
+<li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>에서 사용을 누릅니다.</li>
+<li><a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">구글 인증 플랫폼</a>에서 시작하기를 누르고, 대상은 외부로 고릅니다. 앱 게시는 누르지 않습니다.</li>
+<li><a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">대상</a>의 테스트 사용자에 유튜브 채널 계정의 메일을 추가합니다.</li>
+<li><a href="https://console.cloud.google.com/auth/clients/create" target="_blank" rel="noopener">클라이언트 만들기</a>에서 유형은 웹 애플리케이션, 승인된 자바스크립트 원본은 <code>https://pagemate82.com</code>으로 넣습니다.</li>
+<li>만들어진 클라이언트 ID를 아래 칸에 붙여 넣습니다. 클라이언트 보안 비밀번호는 필요 없으니 넣지 마세요.</li>
+</ol>
+<label for="cid">클라이언트 ID</label>
+<input type="text" id="cid" autocomplete="off" spellcheck="false" placeholder="000000-xxxx.apps.googleusercontent.com">
+<button id="save">저장</button>
+</details>
+</section>
+
+<section>
+<h2>2. 폴더 고르기</h2>
+<p>날짜 폴더 하나도 되고, 날짜 폴더 여러 개가 든 큰 폴더도 됩니다.</p>
+<div id="drop"><label class="pick">폴더 고르기<input type="file" id="dir" webkitdirectory multiple></label><p>폴더를 여기로 끌어다 놓아도 됩니다.</p></div>
+<div id="list"></div>
+</section>
+
+<section>
+<h2>3. 예약하기</h2>
+<p id="sum">폴더를 고르면 여기서 한 번에 예약합니다.</p>
+<button id="go" class="go" disabled>예약 올리기</button>
+</section>
+</main>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="app.js"></script>
+</body></html>
