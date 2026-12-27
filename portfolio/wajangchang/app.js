@@ -18,7 +18,7 @@ const views = {
 <div class="dock"><div class="pick" role="group" aria-label="몬스터 고르기">${HERO.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}" aria-label="${c.name}" style="${vars(c)}"><img src="art/m-${c.id}.webp" alt="" width="820" height="820"></button>`).join('')}</div><a class="btn" id="see" href="#/card/dragon">화르륵 카드 보기</a></div></section>
 <section class="quilt" id="shop"><div class="bar"><h2>어떤 놈을 데려갈까요</h2><div class="filter" role="group" aria-label="등급">${['전체', '와장창', '레어', '노멀'].map((t, i) => `<button type="button" data-t="${[-1, 2, 1, 0][i]}">${t}</button>`).join('')}</div></div><div class="tiles" id="tiles"></div></section>
 <div class="run" aria-hidden="true"><div>${[0, 1].map(() => CARDS.map(c => `<span style="color:${c.c}">${c.name}</span>`).join('')).join('')}</div></div>
-<section class="safe"><div class="wrap"><img src="art/m-ninja.webp" alt="" width="820" height="820" loading="lazy"><div><h2>화면에서만 깨져요.<br>카드는 멀쩡하게 가요.</h2><ul><li><b>슬리브, 단단한 케이스, 상자</b>까지 세 겹으로 싸서 보내요.</li><li><b>3일 안에</b> 출발하고 배송비는 가격에 들어 있어요.</li><li><b>7일 안에</b> 마음이 바뀌면 환불해 드려요.</li></ul><a class="btn" href="#/guide">배송과 환불 보기</a></div></div></section>`;
+<section class="safe" aria-label="배송과 환불"><div class="wrap"><img src="art/m-ninja.webp" alt="" width="820" height="820" loading="lazy"><div><ul><li><b>슬리브, 단단한 케이스, 상자</b>까지 세 겹으로 싸서 보내요.</li><li><b>3일 안에</b> 출발하고 배송비는 가격에 들어 있어요.</li><li><b>7일 안에</b> 마음이 바뀌면 환불해 드려요.</li></ul><a class="btn" href="#/guide">배송과 환불 보기</a></div></div></section>`;
     fill(); hero();
   },
   card(id) {
