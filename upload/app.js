@@ -31,7 +31,7 @@ a{color:#17704f}
 </style>`);
 document.body.insertAdjacentHTML('beforeend', `<main>
 <h1>유튜브 예약 올리기</h1>
-<p class="lead">날짜 이름으로 된 폴더를 고르면, 그 날짜 오후 5시 30분에 공개되도록 유튜브에 예약합니다. 로그인된 구글 계정의 채널에 올라가고, 제목, 설명, 태그, 썸네일은 폴더 안 파일에서 읽습니다. 폴더에 쇼츠가 있으면 같은 시각에 함께 예약합니다. 이미 올린 영상은 "올리기" 표시를 끄세요.</p>
+<p class="lead">날짜 이름으로 된 폴더를 고르면, 그 날짜 오후 5시 30분에 공개되도록 유튜브에 예약합니다. 로그인된 구글 계정의 채널에 올라가고, 제목, 설명, 태그, 썸네일은 폴더 안 파일에서 읽습니다. 폴더에 쇼츠가 있으면 3시간 뒤인 오후 8시 30분에 함께 예약합니다. 이미 올린 영상은 "올리기" 표시를 끄세요.</p>
 
 <section>
 <h2>1. 폴더 고르기</h2>
@@ -47,7 +47,7 @@ document.body.insertAdjacentHTML('beforeend', `<main>
 </section>
 </main>`);
 
-const TIME = '17:30:00+09:00';           // 공개 시각 (한국)
+const TIME = '17:30:00+09:00', SHORT = '20:30:00+09:00';   // 공개 시각 (한국): 롱폼, 쇼츠
 const CHUNK = 16 * 1024 * 1024;
 const API = 'https://www.googleapis.com/upload/youtube/v3/';
 const $ = id => document.getElementById(id);
@@ -92,7 +92,7 @@ async function read(files) {
       const tags = await txt(/태그\.txt$/) || await txt(/^태그\.txt$/, by[d]);
       const it = { d, k, video, title, thumb: get(/썸네일.*\.(jpe?g|png)$/i), desc: await txt(/설명\.txt$/), tags: tags.split(/[,\n]/).map(s => s.trim().replace(/^#/, '')).filter(Boolean) };
       it.key = 'yt_' + d + (k ? '_s' + k : '');
-      it.at = new Date(`${d}T${TIME}`);
+      it.at = new Date(`${d}T${k ? SHORT : TIME}`);
       it.err = check(it); it.done = localStorage[it.key] || '';
       items.push(it);
     }
