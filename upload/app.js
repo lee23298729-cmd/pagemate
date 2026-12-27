@@ -1,27 +1,60 @@
+// 이 파일은 구글 앱스 스크립트 웹앱 안에서 돌아갑니다.
+document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700&family=Hahmlet:wght@500&display=swap"><style>
+:root{--paper:#fbfcfa;--ink:#0b221d;--soft:#3a4d47;--line:#d4e2dc;--forest:#163d34;--mark:#f3dc5a;--bad:#a3341f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 'Gothic A1',sans-serif;word-break:keep-all}
+main{max-width:860px;margin:0 auto;padding:56px 22px 96px}
+h1{font:500 clamp(32px,6vw,46px)/1.25 Hahmlet,serif;letter-spacing:-.02em}
+.lead{color:var(--soft);margin:14px 0 44px;max-width:36em}
+section{border-top:1px solid var(--line);padding:30px 0}
+h2{font-size:21px;font-weight:700;margin-bottom:6px}
+section>p{color:var(--soft);margin-bottom:16px}
+button,.pick{font:700 17px 'Gothic A1',sans-serif;min-height:52px;padding:0 26px;border-radius:10px;border:1.5px solid var(--forest);background:none;color:var(--forest);cursor:pointer;display:inline-flex;align-items:center}
+button.go{background:var(--forest);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.pick:focus-within,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+#drop{border:2px dashed var(--line);border-radius:14px;padding:34px 22px;text-align:center}
+#drop.on{border-color:var(--forest);background:#eef5f1}
+#drop p{margin-top:10px;color:var(--soft);font-size:15px}
+.v{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.v img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--line);display:block}
+.when{display:inline-block;background:var(--mark);font-weight:700;padding:1px 9px;border-radius:5px}
+.v h3{font-size:18px;line-height:1.45;margin:7px 0 4px;overflow-wrap:anywhere}
+.v small{color:var(--soft);font-size:14.5px;display:block}
+.v pre{font:400 14.5px/1.6 'Gothic A1',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);margin-top:8px}
+progress{width:100%;height:10px;margin-top:12px;accent-color:var(--forest)}
+.st{font-weight:700;margin-top:6px}.bad{color:var(--bad)}
+summary{cursor:pointer;font-weight:700}
+a{color:#17704f}
+@media(max-width:600px){main{padding-top:36px}.v{grid-template-columns:1fr}.v img{max-width:280px}}
+</style>`);
+document.body.insertAdjacentHTML('beforeend', `<main>
+<h1>유튜브 예약 올리기</h1>
+<p class="lead">날짜 이름으로 된 폴더를 고르면, 그 날짜 오후 5시 30분에 공개되도록 유튜브에 예약합니다. 로그인된 구글 계정의 채널에 올라가고, 제목, 설명, 태그, 썸네일은 폴더 안 파일에서 읽습니다.</p>
+
+<section>
+<h2>1. 폴더 고르기</h2>
+<p>날짜 폴더 하나도 되고, 날짜 폴더 여러 개가 든 큰 폴더도 됩니다.</p>
+<div id="drop"><label class="pick">폴더 고르기<input type="file" id="dir" webkitdirectory multiple></label><p>폴더를 여기로 끌어다 놓아도 됩니다.</p></div>
+<div id="list"></div>
+</section>
+
+<section>
+<h2>2. 예약하기</h2>
+<p id="sum">폴더를 고르면 여기서 한 번에 예약합니다.</p>
+<button id="go" class="go" disabled>예약 올리기</button>
+</section>
+</main>`);
+
 const TIME = '17:30:00+09:00';           // 공개 시각 (한국)
-const CLIENT_ID = '';                    // 구글에 등록한 뒤 여기에 넣음
 const CHUNK = 16 * 1024 * 1024;
 const API = 'https://www.googleapis.com/upload/youtube/v3/';
 const $ = id => document.getElementById(id);
-let token = '', tokenEnd = 0, items = [], busy = false;
+let token = '', items = [], busy = false;
 
-function say(s, bad) { $('who').textContent = s; $('who').className = bad ? 'bad' : ''; }
-
-$('login').onclick = () => {
-  if (!CLIENT_ID) return say('구글 등록을 기다리는 중입니다. 등록이 끝나면 바로 쓸 수 있습니다.', true);
-  if (!window.google) return say('구글 로그인 도구를 불러오지 못했습니다. 새로고침해 주세요.', true);
-  google.accounts.oauth2.initTokenClient({
-    client_id: CLIENT_ID,
-    scope: 'https://www.googleapis.com/auth/youtube.upload',
-    callback: r => {
-      if (r.error) return say('연결하지 못했습니다: ' + (r.error_description || r.error), true);
-      if (!google.accounts.oauth2.hasGrantedAllScopes(r, 'https://www.googleapis.com/auth/youtube.upload')) return say('동영상 올리기 권한에 체크하고 다시 연결해 주세요.', true);
-      token = r.access_token; tokenEnd = Date.now() + r.expires_in * 1000 - 60000;
-      say('로그인됐습니다. 약 1시간 동안 유지됩니다.'); refresh();
-    },
-    error_callback: e => say(e.type === 'popup_failed_to_open' ? '팝업이 막혔습니다. 주소창 옆에서 팝업을 허용해 주세요.' : '로그인 창이 닫혔습니다. 다시 눌러 주세요.', true),
-  }).requestAccessToken();
-};
+// 구글 앱스 스크립트가 로그인된 계정의 올리기 권한을 건네줌
+const login = () => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no).token());
 
 // ---- 폴더 읽기
 $('dir').onchange = e => load([...e.target.files].map(f => [f.webkitRelativePath || f.name, f]));
@@ -86,14 +119,14 @@ function draw() {
 }
 function status(it, s, bad) { it.st.textContent = s; it.st.className = 'st' + (bad ? ' bad' : ''); }
 function link(it, extra) {
-  status(it, extra ? extra + ' ' : '예약했습니다. ', !!extra);
+  status(it, extra ? extra + ' ' : (it.ch ? it.ch + ' 채널에 ' : '') + '예약했습니다. ', !!extra);
   const a = el('a', '스튜디오에서 확인'); a.href = `https://studio.youtube.com/video/${it.done}/edit`; a.target = '_blank'; a.rel = 'noopener'; it.st.append(a);
 }
 const todo = () => items.filter(i => !i.err && !i.done);
 function refresh() {
-  const n = todo().length; $('go').disabled = busy || !n || !token;
+  const n = todo().length; $('go').disabled = busy || !n;
   $('go').textContent = n ? `영상 ${n}개 예약 올리기` : '예약 올리기';
-  $('sum').textContent = busy ? '올리는 중입니다. 이 창을 닫지 마세요.' : !items.length ? '폴더를 고르면 여기서 한 번에 예약합니다.' : !n ? '새로 예약할 영상이 없습니다.' : !token ? '먼저 위에서 구글로 로그인해 주세요.' : '날짜와 제목을 확인하고 누르세요. 지금은 비공개로 올라가고, 예약한 시각에 공개됩니다.';
+  $('sum').textContent = busy ? '올리는 중입니다. 이 창을 닫지 마세요.' : !items.length ? '폴더를 고르면 여기서 한 번에 예약합니다.' : !n ? '새로 예약할 영상이 없습니다.' : '날짜와 제목을 확인하고 누르세요. 지금은 비공개로 올라가고, 예약한 시각에 공개됩니다.';
 }
 
 // ---- 올리기
@@ -107,7 +140,7 @@ function send(method, url, headers, body, prog) {
 }
 function why(x) {
   let r = ''; try { const e = JSON.parse(x.responseText).error; r = e.errors?.[0]?.reason || e.message; } catch {}
-  return { quotaExceeded: '오늘 올릴 수 있는 개수를 넘었습니다. 내일 다시 눌러 주세요.', uploadLimitExceeded: '이 채널이 오늘 올릴 수 있는 개수를 넘었습니다.', youtubeSignupRequired: '이 구글 계정에는 유튜브 채널이 없습니다.', authError: '로그인이 끝났습니다. 구글 로그인을 다시 눌러 주세요.' }[r] || `유튜브가 거절했습니다 (${x.status} ${r})`;
+  return { quotaExceeded: '오늘 올릴 수 있는 개수를 넘었습니다. 내일 다시 눌러 주세요.', uploadLimitExceeded: '이 채널이 오늘 올릴 수 있는 개수를 넘었습니다.', youtubeSignupRequired: '이 구글 계정에는 유튜브 채널이 없습니다.', authError: '로그인이 끝났습니다. 이 페이지를 새로고침해 주세요.' }[r] || `유튜브가 거절했습니다 (${x.status} ${r})`;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function upload(it) {
@@ -132,7 +165,7 @@ async function upload(it) {
       status(it, '연결이 끊겨 다시 잇는 중입니다.'); await wait(Math.min(60000, 1000 * 2 ** fail));
     }
   }
-  const v = JSON.parse(x.responseText);
+  const v = JSON.parse(x.responseText); it.ch = v.snippet?.channelTitle;
   it.done = localStorage['yt_' + it.d] = v.id; it.bar.value = 1;
   if (!it.thumb) return link(it);
   status(it, '썸네일 넣는 중');
@@ -142,8 +175,7 @@ async function upload(it) {
 $('go').onclick = async () => {
   busy = true; refresh();
   for (const it of todo()) {
-    if (Date.now() > tokenEnd) { token = ''; say('로그인 시간이 끝났습니다. 다시 연결한 뒤 이어서 눌러 주세요.', true); break; }
-    try { await upload(it); } catch (e) { status(it, e.message === 'net' ? '인터넷 연결을 확인해 주세요.' : e.message, true); }
+    try { token = await login(); await upload(it); } catch (e) { status(it, e.message === 'net' ? '인터넷 연결을 확인해 주세요.' : e.message, true); }
   }
   busy = false; refresh();
 };
