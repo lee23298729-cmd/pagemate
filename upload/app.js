@@ -46,7 +46,8 @@ drop.ondrop = async e => {
   load(out);
 };
 
-async function load(files) {
+const load = files => read(files).catch(() => { $('list').replaceChildren(el('p', '폴더 안 파일을 읽지 못했습니다. 폴더를 다시 골라 주세요.', 'st bad')); });
+async function read(files) {
   if (busy) return;
   const by = {};
   for (const [p, f] of files) {
