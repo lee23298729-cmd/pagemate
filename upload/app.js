@@ -1,29 +1,23 @@
 const TIME = '17:30:00+09:00';           // 공개 시각 (한국)
+const CLIENT_ID = '';                    // 구글에 등록한 뒤 여기에 넣음
 const CHUNK = 16 * 1024 * 1024;
 const API = 'https://www.googleapis.com/upload/youtube/v3/';
 const $ = id => document.getElementById(id);
 let token = '', tokenEnd = 0, items = [], busy = false;
 
-$('cid').value = localStorage.yt_cid || '';
-$('setup').open = !localStorage.yt_cid;
-$('save').onclick = () => {
-  const v = $('cid').value.trim();
-  if (!/\.apps\.googleusercontent\.com$/.test(v)) return say('클라이언트 ID는 .apps.googleusercontent.com 으로 끝나야 합니다.', true);
-  localStorage.yt_cid = v; $('setup').open = false; say('저장했습니다. 이제 유튜브 연결하기를 누르세요.');
-};
 function say(s, bad) { $('who').textContent = s; $('who').className = bad ? 'bad' : ''; }
 
 $('login').onclick = () => {
-  if (!localStorage.yt_cid) { $('setup').open = true; return say('먼저 아래 설정을 한 번만 해 주세요.', true); }
+  if (!CLIENT_ID) return say('구글 등록을 기다리는 중입니다. 등록이 끝나면 바로 쓸 수 있습니다.', true);
   if (!window.google) return say('구글 로그인 도구를 불러오지 못했습니다. 새로고침해 주세요.', true);
   google.accounts.oauth2.initTokenClient({
-    client_id: localStorage.yt_cid,
+    client_id: CLIENT_ID,
     scope: 'https://www.googleapis.com/auth/youtube.upload',
     callback: r => {
       if (r.error) return say('연결하지 못했습니다: ' + (r.error_description || r.error), true);
       if (!google.accounts.oauth2.hasGrantedAllScopes(r, 'https://www.googleapis.com/auth/youtube.upload')) return say('동영상 올리기 권한에 체크하고 다시 연결해 주세요.', true);
       token = r.access_token; tokenEnd = Date.now() + r.expires_in * 1000 - 60000;
-      say('연결됐습니다. 약 1시간 동안 유지됩니다.'); refresh();
+      say('로그인됐습니다. 약 1시간 동안 유지됩니다.'); refresh();
     },
     error_callback: e => say(e.type === 'popup_failed_to_open' ? '팝업이 막혔습니다. 주소창 옆에서 팝업을 허용해 주세요.' : '로그인 창이 닫혔습니다. 다시 눌러 주세요.', true),
   }).requestAccessToken();
@@ -99,7 +93,7 @@ const todo = () => items.filter(i => !i.err && !i.done);
 function refresh() {
   const n = todo().length; $('go').disabled = busy || !n || !token;
   $('go').textContent = n ? `영상 ${n}개 예약 올리기` : '예약 올리기';
-  $('sum').textContent = busy ? '올리는 중입니다. 이 창을 닫지 마세요.' : !items.length ? '폴더를 고르면 여기서 한 번에 예약합니다.' : !n ? '새로 예약할 영상이 없습니다.' : !token ? '먼저 위에서 유튜브를 연결해 주세요.' : '날짜와 제목을 확인하고 누르세요. 지금은 비공개로 올라가고, 예약한 시각에 공개됩니다.';
+  $('sum').textContent = busy ? '올리는 중입니다. 이 창을 닫지 마세요.' : !items.length ? '폴더를 고르면 여기서 한 번에 예약합니다.' : !n ? '새로 예약할 영상이 없습니다.' : !token ? '먼저 위에서 구글로 로그인해 주세요.' : '날짜와 제목을 확인하고 누르세요. 지금은 비공개로 올라가고, 예약한 시각에 공개됩니다.';
 }
 
 // ---- 올리기
@@ -113,7 +107,7 @@ function send(method, url, headers, body, prog) {
 }
 function why(x) {
   let r = ''; try { const e = JSON.parse(x.responseText).error; r = e.errors?.[0]?.reason || e.message; } catch {}
-  return { quotaExceeded: '오늘 올릴 수 있는 개수를 넘었습니다. 내일 다시 눌러 주세요.', uploadLimitExceeded: '이 채널이 오늘 올릴 수 있는 개수를 넘었습니다.', youtubeSignupRequired: '이 구글 계정에는 유튜브 채널이 없습니다.', authError: '로그인이 끝났습니다. 유튜브 연결하기를 다시 눌러 주세요.' }[r] || `유튜브가 거절했습니다 (${x.status} ${r})`;
+  return { quotaExceeded: '오늘 올릴 수 있는 개수를 넘었습니다. 내일 다시 눌러 주세요.', uploadLimitExceeded: '이 채널이 오늘 올릴 수 있는 개수를 넘었습니다.', youtubeSignupRequired: '이 구글 계정에는 유튜브 채널이 없습니다.', authError: '로그인이 끝났습니다. 구글 로그인을 다시 눌러 주세요.' }[r] || `유튜브가 거절했습니다 (${x.status} ${r})`;
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function upload(it) {

@@ -23,7 +23,6 @@ button.go{background:var(--forest);color:#fff}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,.pick:focus-within,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-input[type=text]{font:400 16px 'Gothic A1',sans-serif;width:100%;height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin:6px 0 12px}
 #drop{border:2px dashed var(--line);border-radius:14px;padding:34px 22px;text-align:center}
 #drop.on{border-color:var(--forest);background:#eef5f1}
 #drop p{margin-top:10px;color:var(--soft);font-size:15px}
@@ -36,7 +35,6 @@ input[type=text]{font:400 16px 'Gothic A1',sans-serif;width:100%;height:52px;pad
 progress{width:100%;height:10px;margin-top:12px;accent-color:var(--forest)}
 .st{font-weight:700;margin-top:6px}.bad{color:var(--bad)}
 summary{cursor:pointer;font-weight:700}
-ol{padding-left:22px;margin:12px 0}li{margin:7px 0}code{background:#e9f1ed;border-radius:5px;padding:2px 6px;font-size:15px;overflow-wrap:anywhere}
 a{color:#17704f}
 @media(max-width:600px){main{padding-top:36px}.v{grid-template-columns:1fr}.v img{max-width:280px}}
 </style>
@@ -46,22 +44,9 @@ a{color:#17704f}
 <p class="lead">날짜 이름으로 된 폴더를 고르면, 그 날짜 오후 5시 30분에 공개되도록 유튜브에 예약합니다. 제목, 설명, 태그, 썸네일은 폴더 안 파일에서 읽습니다.</p>
 
 <section>
-<h2>1. 유튜브 연결</h2>
-<p id="who">올릴 채널의 구글 계정으로 로그인합니다.</p>
-<button id="login" class="go">유튜브 연결하기</button>
-<details id="setup" style="margin-top:20px"><summary>처음 한 번만 하는 설정</summary>
-<ol>
-<li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">구글 클라우드</a>에서 새 프로젝트를 만듭니다. 이름은 아무거나 괜찮습니다.</li>
-<li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>에서 사용을 누릅니다.</li>
-<li><a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">구글 인증 플랫폼</a>에서 시작하기를 누르고, 대상은 외부로 고릅니다. 앱 게시는 누르지 않습니다.</li>
-<li><a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">대상</a>의 테스트 사용자에 유튜브 채널 계정의 메일을 추가합니다.</li>
-<li><a href="https://console.cloud.google.com/auth/clients/create" target="_blank" rel="noopener">클라이언트 만들기</a>에서 유형은 웹 애플리케이션, 승인된 자바스크립트 원본은 <code>https://pagemate82.com</code>으로 넣습니다.</li>
-<li>만들어진 클라이언트 ID를 아래 칸에 붙여 넣습니다. 클라이언트 보안 비밀번호는 필요 없으니 넣지 마세요.</li>
-</ol>
-<label for="cid">클라이언트 ID</label>
-<input type="text" id="cid" autocomplete="off" spellcheck="false" placeholder="000000-xxxx.apps.googleusercontent.com">
-<button id="save">저장</button>
-</details>
+<h2>1. 구글 로그인</h2>
+<p id="who">구글 계정으로 로그인하면, 그 계정의 유튜브 채널에 예약됩니다.</p>
+<button id="login" class="go">구글로 로그인</button>
 </section>
 
 <section>
