@@ -31,7 +31,7 @@ a{color:#17704f}
 </style>`);
 document.body.insertAdjacentHTML('beforeend', `<main>
 <h1>유튜브 예약 올리기</h1>
-<p class="lead">날짜 이름으로 된 폴더를 고르면, 그 날짜 오후 5시 30분에 공개되도록 유튜브에 예약합니다. 로그인된 구글 계정의 채널에 올라가고, 제목, 설명, 태그, 썸네일은 폴더 안 파일에서 읽습니다.</p>
+<p class="lead">날짜 이름으로 된 폴더를 고르면, 그 날짜 오후 5시 30분에 공개되도록 유튜브에 예약합니다. 로그인된 구글 계정의 채널에 올라가고, 제목, 설명, 태그, 썸네일은 폴더 안 파일에서 읽습니다. 폴더에 쇼츠가 있으면 같은 시각에 함께 예약합니다. 이미 올린 영상은 "올리기" 표시를 끄세요.</p>
 
 <section>
 <h2>1. 폴더 고르기</h2>
@@ -83,11 +83,19 @@ async function read(files) {
   }
   items = [];
   for (const d of Object.keys(by).sort()) {
-    const get = re => by[d].find(([n]) => re.test(n))?.[1], txt = async re => { const f = get(re); return f ? (await f.text()).replace(/^\uFEFF/, '').trim() : ''; };
-    const it = { d, video: get(/\.(mp4|mov|webm)$/i), thumb: get(/썸네일.*\.(jpe?g|png)$/i), title: await txt(/제목\.txt$/), desc: await txt(/설명\.txt$/), tags: (await txt(/태그\.txt$/)).split(/[,\n]/).map(s => s.trim().replace(/^#/, '')).filter(Boolean) };
-    it.at = new Date(`${d}T${TIME}`);
-    it.err = check(it); it.done = localStorage['yt_' + d] || '';
-    items.push(it);
+    const nums = [...new Set(by[d].map(([n]) => n.match(/^쇼츠(\d+)[._]/)?.[1]).filter(Boolean))].sort((a, b) => a - b);
+    for (const k of ['', ...nums]) {
+      const own = by[d].filter(([n]) => k ? n.startsWith(`쇼츠${k}.`) || n.startsWith(`쇼츠${k}_`) : !n.startsWith('쇼츠'));
+      const get = (re, l = own) => l.find(([n]) => re.test(n))?.[1], txt = async (re, l) => { const f = get(re, l); return f ? (await f.text()).replace(/^\uFEFF/, '').trim() : ''; };
+      const video = get(/\.(mp4|mov|webm)$/i), title = await txt(/제목\.txt$/);
+      if (!k && nums.length && !video && !title) continue;
+      const tags = await txt(/태그\.txt$/) || await txt(/^태그\.txt$/, by[d]);
+      const it = { d, k, video, title, thumb: get(/썸네일.*\.(jpe?g|png)$/i), desc: await txt(/설명\.txt$/), tags: tags.split(/[,\n]/).map(s => s.trim().replace(/^#/, '')).filter(Boolean) };
+      it.key = 'yt_' + d + (k ? '_s' + k : '');
+      it.at = new Date(`${d}T${TIME}`);
+      it.err = check(it); it.done = localStorage[it.key] || '';
+      items.push(it);
+    }
   }
   draw();
 }
@@ -108,11 +116,12 @@ function draw() {
   if (!items.length) L.append(el('p', '날짜 이름(예: 2026-12-30)으로 된 폴더를 찾지 못했습니다.', 'st bad'));
   for (const it of items) {
     const v = el('div', '', 'v'), a = el('div'), b = el('div'), img = el('img'); img.alt = '';
-    if (it.thumb) { img.src = URL.createObjectURL(it.thumb); a.append(img); } else a.append(el('small', '썸네일 없음'));
-    b.append(el('span', isNaN(it.at) ? it.d : it.at.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' }), 'when'), el('h3', it.title || '제목 없음'));
+    if (it.thumb) { img.src = URL.createObjectURL(it.thumb); a.append(img); } else a.append(el('small', it.k ? '쇼츠 ' + it.k : '썸네일 없음'));
+    b.append(el('span', isNaN(it.at) ? it.d : it.at.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' }), 'when'), el('h3', (it.k ? '[쇼츠 ' + it.k + '] ' : '') + (it.title || '제목 없음')));
     b.append(el('small', `${it.video ? Math.round(it.video.size / 1048576) + 'MB' : '영상 없음'}, 태그 ${it.tags.length}개`));
     const det = el('details'); det.append(el('summary', '설명과 태그 보기'), el('pre', it.desc + '\n\n' + it.tags.join(', '))); b.append(det);
-    it.bar = el('progress'); it.bar.max = 1; it.bar.hidden = true; it.st = el('p', '', 'st'); b.append(it.bar, it.st); v.append(a, b); L.append(v);
+    it.bar = el('progress'); it.bar.max = 1; it.bar.hidden = true; it.st = el('p', '', 'st'); b.append(it.bar, it.st); if (!it.done && !it.err) { const c = el('input'), l = el('label', ' 올리기'); c.type = 'checkbox'; c.checked = true; c.onchange = () => { it.skip = !c.checked; refresh(); }; l.prepend(c); b.append(l); }
+    v.append(a, b); L.append(v);
     if (it.done) link(it); else if (it.err) status(it, it.err, true);
   }
   refresh();
@@ -122,7 +131,7 @@ function link(it, extra) {
   status(it, extra ? extra + ' ' : (it.ch ? it.ch + ' 채널에 ' : '') + '예약했습니다. ', !!extra);
   const a = el('a', '스튜디오에서 확인'); a.href = `https://studio.youtube.com/video/${it.done}/edit`; a.target = '_blank'; a.rel = 'noopener'; it.st.append(a);
 }
-const todo = () => items.filter(i => !i.err && !i.done);
+const todo = () => items.filter(i => !i.err && !i.done && !i.skip);
 function refresh() {
   const n = todo().length; $('go').disabled = busy || !n;
   $('go').textContent = n ? `영상 ${n}개 예약 올리기` : '예약 올리기';
@@ -166,7 +175,7 @@ async function upload(it) {
     }
   }
   const v = JSON.parse(x.responseText); it.ch = v.snippet?.channelTitle;
-  it.done = localStorage['yt_' + it.d] = v.id; it.bar.value = 1;
+  it.done = localStorage[it.key] = v.id; it.bar.value = 1;
   if (!it.thumb) return link(it);
   status(it, '썸네일 넣는 중');
   const t = await send('POST', `${API}thumbnails/set?videoId=${v.id}&uploadType=media`, { ...auth, 'Content-Type': it.thumb.type || 'image/jpeg' }, it.thumb).catch(() => null);
