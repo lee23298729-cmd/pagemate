@@ -304,3 +304,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 @media (max-width:860px){.work.wide{display:flex}.work.wide .frames{height:290px}.work.wide h3{font-size:24px}}
 @media (max-width:520px){.work.wide .frames{height:240px}}
 @media (min-width:861px){.work.wide:hover .frames .pc img{transform:translateY(calc(-100% + 390px))}}
+.ckb{background:var(--marker);color:var(--ink)}
+.ckb .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s5);padding-top:var(--s3);padding-bottom:var(--s3)}
+.ckb p{margin:0;font-size:16px}
+.ckb .tl:hover{text-decoration-color:var(--ink)}
