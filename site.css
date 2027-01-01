@@ -51,19 +51,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav.sc{border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:var(--s5);height:64px}
 .logo{min-height:44px;display:flex;align-items:center;gap:8px;font-family:var(--num);font-weight:800;font-size:18px;letter-spacing:-.01em}
-.logo .mark{width:34px;height:34px}
+.logo .mark{width:34px;height:34px}.logo b{white-space:nowrap}
 .links{display:flex;gap:var(--s5);margin-left:auto;font-size:14.5px;font-weight:700;color:var(--soft)}
-.links a{padding:8px 0;border-bottom:2px solid transparent}
+.links a{white-space:nowrap;padding:8px 0;border-bottom:2px solid transparent}
 .links a:hover,.links a.on{color:var(--ink);border-color:var(--ink)}
 .nr{display:flex;align-items:center;gap:var(--s2)}
 .lang{position:relative;display:flex;align-items:center;gap:4px;height:44px;padding:0 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--white)}
 .lang svg{width:18px;height:18px;flex:none;color:var(--soft)}
 .lang select{appearance:none;border:0;background:none;font-size:16px;font-weight:700;padding-right:4px;cursor:pointer;height:100%}
 .lang select:focus-visible{outline:3px solid #1d6fd6;outline-offset:6px;border-radius:2px}
-@media (max-width:1060px){.links{display:none}.nr{margin-left:auto}}
+@media (max-width:1320px){.links{gap:var(--s4)}}
+@media (max-width:1200px){.links{display:none}.nr{margin-left:auto}}
 @media (max-width:520px){.nav .wrap{gap:var(--s2);padding:0 var(--s4)}.logo b{font-size:16px}.nr .btn.kakao span{display:none}.nr .btn.kakao{width:44px;padding:0}
  .lang{width:44px;justify-content:center;padding:0}.lang select{position:absolute;inset:0;opacity:0;width:100%}}
 
+@media (max-width:380px){.nr{gap:6px}.nr .btn:not(.kakao){padding:0 8px;font-size:13px}.logo{gap:6px}.logo .mark{width:30px;height:30px}.logo b{font-size:15px}}
 /* hero */
 .hero{padding:var(--s7) 0 var(--s6)}
 .kick{font-size:16px;font-weight:700;color:var(--soft);margin-bottom:var(--s4)}
@@ -320,8 +322,9 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 @media (max-width:860px){.work.wide{display:flex}.work.wide .frames{height:290px}.work.wide h3{font-size:24px}}
 @media (max-width:520px){.work.wide .frames{height:240px}}
 @media (min-width:861px){.work.wide:hover .frames .pc img{transform:translateY(calc(-100% + 390px))}}
-.ckb{background:var(--marker);color:var(--ink)}
-.ckb .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s5);padding-top:var(--s3);padding-bottom:var(--s3)}
-.ckb p{margin:0;font-size:16px}
+.ckb{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s5);margin-top:var(--s5);padding:var(--s2) var(--s4);background:var(--marker);color:var(--ink);border-radius:var(--r)}
+.ckb p{margin:0;font-size:16px;font-weight:700}
+@media (max-width:520px){.ckb{gap:0 var(--s5)}.ckb p{flex:1 1 100%}}
+.renew .ck{margin-top:var(--s5)}
 .ckb .tl:hover{text-decoration-color:var(--ink)}
 :is(html:lang(ja),html:lang(zh)) *{word-break:normal;overflow-wrap:anywhere}
