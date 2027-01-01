@@ -24,7 +24,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 .v small{color:var(--soft);font-size:14.5px;display:block}
 .v pre{font:400 14.5px/1.6 'Gothic A1',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);margin-top:8px}
 progress{width:100%;height:10px;margin-top:12px;accent-color:var(--forest)}
-.st{font-weight:700;margin-top:6px}.bad{color:var(--bad)}
+.st{font-weight:700;margin-top:6px}.rel{margin-top:10px}.rel .pick{text-decoration:none;color:var(--forest);margin-bottom:6px}.rel small{font-weight:400}.rel small.bad{color:var(--bad)}.bad{color:var(--bad)}
 summary{cursor:pointer;font-weight:700}
 a{color:#17704f}
 @media(max-width:600px){main{padding-top:36px}.v{grid-template-columns:1fr}.v img{max-width:280px}}
@@ -130,6 +130,15 @@ function status(it, s, bad) { it.st.textContent = s; it.st.className = 'st' + (b
 function link(it, extra) {
   status(it, extra ? extra + ' ' : (it.ch ? it.ch + ' 채널에 ' : '') + '예약했습니다. ', !!extra);
   const a = el('a', '스튜디오에서 확인'); a.href = `https://studio.youtube.com/video/${it.done}/edit`; a.target = '_blank'; a.rel = 'noopener'; it.st.append(a);
+  const full = it.k && items.find(i => i.d === it.d && !i.k);
+  if (!full?.title) return;
+  // 쇼츠의 "관련 동영상"은 API에 없어서 스튜디오에서 고름
+  const go = el('a', '롱폼 연결하기', 'pick'); go.href = a.href; go.target = '_blank'; go.rel = 'noopener';
+  go.onclick = () => { navigator.clipboard?.writeText(full.title).catch(() => {}); };
+  const box = el('div', '', 'rel');
+  box.append(go, el('small', `열린 화면의 "관련 동영상"에서 이 롱폼을 고르고 저장: ${full.title}`));
+  if (full.at > Date.now()) box.append(el('small', `롱폼이 공개되는 ${full.at.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })} 뒤에 고를 수 있습니다.`, 'bad'));
+  it.st.append(box);
 }
 const todo = () => items.filter(i => !i.err && !i.done && !i.skip);
 function refresh() {
