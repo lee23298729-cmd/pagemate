@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한단국수 메뉴와 영업시간 (가상 예시)</title>
+<meta name="description" content="한단국수의 메뉴, 영업시간, 예약, 오시는 길. pagemate82가 만든 가게 QR 페이지 예시이고, 실제 가게가 아닙니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한단국수 메뉴와 영업시간">
+<meta property="og:description" content="가게 QR 페이지 예시 (가상의 가게)">
+<meta property="og:url" content="https://pagemate82.com/q/handan/">
+<meta property="og:image" content="https://pagemate82.com/q/handan/garak.webp">
+<meta name="theme-color" content="#1b4aa0">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="bhs.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BHS;font-display:swap;src:url(bhs.woff2) format("woff2")}
+@font-face{font-family:GA;font-weight:400;font-display:swap;src:url(g4.woff2) format("woff2")}
+@font-face{font-family:GA;font-weight:700;font-display:swap;src:url(g7.woff2) format("woff2")}
+:root{color-scheme:light;--blue:#1b4aa0;--red:#c9241a;--noodle:#f2dc9e;--ink:#14203a;--soft:#4a556d;--line:#dbe1ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#e9eef7;color:var(--ink);font:400 17px/1.6 GA,system-ui,sans-serif;word-break:keep-all}
+.page{max-width:480px;margin:0 auto;background:#fff;min-height:100vh}
+a{color:inherit}
+.demo{margin:0;padding:8px 20px;background:var(--ink);color:#fff;font-size:14px;text-align:center}
+.demo a{display:inline-block;padding:4px 0}
+.top{padding:44px 0 36px;background:repeating-linear-gradient(90deg,#f2dc9e 0 7px,#dfc27a 7px 8px,#f8e9bd 8px 13px,#e6cd8a 13px 14px)}
+.band{background:var(--blue);color:#fff;padding:22px 20px 20px;border-bottom:8px solid var(--red);text-align:center}
+.band p{margin:0;font-size:15px}
+h1{margin:2px 0 4px;font:400 60px/1.1 BHS,sans-serif;letter-spacing:-.01em}
+.now{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.now b{font-size:19px;color:var(--blue)}.now.off b{color:var(--red)}
+.now span{color:var(--soft);font-size:15px;text-align:right}
+nav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-bottom:2px solid var(--ink)}
+nav a{display:grid;place-items:center;min-height:50px;text-decoration:none;font-weight:700;font-size:16px}
+nav a+a{border-left:1px solid var(--line)}
+section{padding:34px 20px 10px}
+h2{margin:0 0 14px;font:400 28px/1.2 BHS,sans-serif;color:var(--blue)}
+h3{margin:28px 0 4px;font-size:16px;color:var(--red)}
+figure{margin:0 0 8px}
+figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+ul{list-style:none;margin:0;padding:0}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.menu b{font-size:18px}.menu .p{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.menu small{grid-column:1/-1;font-size:15px;color:var(--soft)}
+.big{padding-top:10px}.big b,.big .p{font-size:22px!important}
+.fine{font-size:14px;color:var(--soft);margin:16px 0 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+th{width:32%}
+tr.today th,tr.today td{font-weight:700;color:var(--blue)}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;border:2px solid var(--blue);border-radius:4px;background:#fff;color:var(--blue);font:700 17px GA,sans-serif;text-decoration:none;cursor:pointer}
+.b.f{background:var(--blue);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+p{margin:0 0 8px}
+footer{margin-top:36px;padding:22px 20px 34px;background:var(--ink);color:#fff;font-size:14px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));margin:0;padding:14px 18px;background:var(--ink);color:#fff;border-radius:4px;font-size:15px;text-align:center}
+#msg:empty{display:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:340px){h1{font-size:50px}nav a{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="page">
+<p class="demo"><a href="/qr/">가상의 가게로 만든 QR 페이지 예시입니다</a></p>
+<header class="top"><div class="band"><p>아침마다 우려내는 멸치 국물</p><h1>한단국수</h1><p>평촌역 근처, 걸어서 5분</p></div></header>
+<div class="now" id="now"><b>오늘 영업시간</b><span>아래 표를 확인해 주세요</span></div>
+<nav aria-label="바로 가기"><a href="#menu">메뉴</a><a href="#time">시간</a><a href="#book">예약</a><a href="#way">지도</a></nav>
+<main>
+<section id="menu">
+  <h2>메뉴</h2>
+  <figure><img src="garak.webp" width="1000" height="1000" alt="송송 썬 파와 고춧가루를 올린 가락국수"></figure>
+  <ul class="menu"><li class="big"><b>멸치 가락국수</b><span class="p">8,000원</span><small>굵은 면, 파 듬뿍. 처음 오셨다면 이걸로 드세요.</small></li></ul>
+  <h3>국수</h3>
+  <ul class="menu">
+    <li><b>잔치국수</b><span class="p">7,000원</span></li>
+    <li><b>비빔국수</b><span class="p">8,000원</span><small>맵기를 줄여 드립니다. 주문할 때 말씀해 주세요.</small></li>
+    <li><b>들깨칼국수</b><span class="p">9,500원</span></li>
+    <li><b>콩국수</b><span class="p">10,000원</span><small>6월부터 8월까지만 합니다.</small></li>
+    <li><b>곱빼기</b><span class="p">+1,500원</span></li>
+  </ul>
+  <h3>곁들임</h3>
+  <ul class="menu">
+    <li><b>김치전</b><span class="p">9,000원</span></li>
+    <li><b>고기만두</b><span class="p">6,000원</span><small>5개</small></li>
+    <li><b>주먹밥</b><span class="p">3,000원</span></li>
+  </ul>
+  <h3>마실 것</h3>
+  <ul class="menu">
+    <li><b>식혜</b><span class="p">3,500원</span></li>
+    <li><b>막걸리</b><span class="p">5,000원</span></li>
+  </ul>
+  <p class="fine">원산지: 배추김치(배추, 고춧가루 국내산), 돼지고기(만두, 국내산), 콩(국내산)</p>
+</section>
+<section id="time">
+  <h2>영업시간</h2>
+  <table>
+    <tr data-d="2 3 4 5 6"><th scope="row">화~토</th><td>11:00~15:00<br>17:00~20:30</td></tr>
+    <tr data-d="0"><th scope="row">일</th><td>11:00~15:00</td></tr>
+    <tr data-d="1"><th scope="row">월</th><td>쉽니다</td></tr>
+  </table>
+  <p class="fine">주문은 문 닫기 30분 전까지 받습니다.</p>
+</section>
+<section id="book">
+  <h2>예약</h2>
+  <p>4명부터 예약을 받습니다. 그보다 적으면 바로 오시면 됩니다.</p>
+  <button class="b f" type="button" data-m="예시라서 전화는 걸리지 않습니다. 실제 페이지에서는 가게로 전화가 걸립니다.">전화로 예약하기</button>
+  <button class="b" type="button" data-m="예시라서 예약은 열리지 않습니다. 실제 페이지에서는 가게의 네이버 예약이 열립니다.">네이버로 예약하기</button>
+</section>
+<section id="way">
+  <h2>오시는 길</h2>
+  <p>평촌역 2번 출구에서 걸어서 5분, 1층입니다. 주차는 건물 뒤에 2대까지 됩니다.</p>
+  <div class="two"><a class="b f" href="https://map.naver.com/p/search/%ED%8F%89%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener">네이버 지도</a><a class="b f" href="https://map.kakao.com/link/search/%ED%8F%89%EC%B4%8C%EC%97%AD" target="_blank" rel="noopener">카카오맵</a></div>
+  <p class="fine">가상의 가게라서 지도는 평촌역으로 열립니다.</p>
+</section>
+</main>
+<footer>한단국수는 pagemate82가 만든 가상의 가게입니다. 메뉴와 가격, 위치는 모두 지어낸 내용입니다. 사진은 <a href="https://unsplash.com/photos/noodle-soup-on-black-bowl-1zlLiOT81Jw" target="_blank" rel="noopener">Youjeen Cho, Unsplash</a></footer>
+</div>
+<p id="msg" role="status"></p>
+<script>
+// 요일(0=일): 여는 시간대, 분 단위
+const H={0:[[660,900]],1:[],2:[[660,900],[1020,1230]]};[3,4,5,6].forEach(d=>H[d]=H[2]);
+const f=m=>String(m/60|0).padStart(2,0)+':'+String(m%60).padStart(2,0);
+function now(){
+  const t=new Date(Date.now()+324e5),d=t.getUTCDay(),m=t.getUTCHours()*60+t.getUTCMinutes(); // 한국 시간
+  document.querySelectorAll('[data-d]').forEach(r=>r.classList.toggle('today',r.dataset.d.split(' ').includes(''+d)));
+  const on=H[d].find(([a,b])=>m>=a&&m<b),next=H[d].find(([a])=>m<a),el=document.getElementById('now');
+  let s,n;
+  if(on){s='지금 영업 중';n=f(on[1])+'까지'}
+  else if(next){s=m<660?'아직 열기 전':'쉬는 시간';n=f(next[0])+'에 엽니다'}
+  else{s=H[d].length?'오늘 영업 끝':'오늘은 쉬는 날';n=((d+1)%7===1?'화요일':'내일')+' 11:00에 엽니다'}
+  el.classList.toggle('off',!on);el.children[0].textContent=s;el.children[1].textContent=n;
+}
+now();setInterval(now,30000);
+let k;const g=document.getElementById('msg');
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{g.textContent=b.dataset.m;clearTimeout(k);k=setTimeout(()=>g.textContent='',4000)}));
+</script>
+<script src="/zoom.js?v=4" defer></script>
+</body>
+</html>
